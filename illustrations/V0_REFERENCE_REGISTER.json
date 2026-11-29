@@ -1,0 +1,27 @@
+{
+  "F": {
+    "title": "Advanced Packaging Fundamentals for Semiconductor Engineers (2025)",
+    "location": "PDF pp. 7–10, Package types and Advanced-package components",
+    "url": ""
+  },
+  "G": {
+    "title": "A Review of Glass Substrate Technologies",
+    "location": "§2 TGV, metallization and RDL",
+    "url": "https://www.mdpi.com/2674-0729/4/3/37"
+  },
+  "M7": {
+    "title": "Lu & Wong, Materials for Advanced Packaging (2009)",
+    "location": "Ch. 7, PDF pp. 263, 274, organic build-up and SAP",
+    "url": ""
+  },
+  "M8": {
+    "title": "Materials for Advanced Packaging",
+    "location": "Ch. 8, PDF p. 296, Cu foil and PCB",
+    "url": ""
+  },
+  "TGV": {
+    "title": "Process Integration and Reliability Challenges of Through-Glass Vias for Glass-Based Advanced Packaging",
+    "location": "Via formation, seed, Cu filling and defects",
+    "url": "https://www.mdpi.com/2072-666X/17/6/720"
+  }
+}

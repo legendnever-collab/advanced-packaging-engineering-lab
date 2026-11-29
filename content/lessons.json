@@ -1,0 +1,122 @@
+[
+  {
+    "id": "proc-tgv",
+    "title": "TGV Formation",
+    "subtitle": "양면을 잇는 Hole을 만들고, 깊이 방향의 형상이 후속 Seed 증착을 허용하는지 판정한다.",
+    "materialIds": [
+      "mat-glass",
+      "mat-seed"
+    ],
+    "failureIds": [
+      "fail-crack",
+      "fail-void"
+    ],
+    "referenceIds": [
+      "ref-sle",
+      "ref-tgv"
+    ],
+    "sections": [
+      {
+        "title": "공정 전후의 단면",
+        "text": "입력은 양면이 막힌 절연 Glass core다. Selective Laser Etching(SLE) 후에는 양면이 연결된 빈 Hole이 남는다. 이때는 전류 경로가 없다. 후속 공정에서 측벽에 Adhesion/Seed layer를 형성하고 Cu를 성장시켜 전기적으로 연결한다."
+      },
+      {
+        "title": "Selective Laser Etching의 원리",
+        "text": "Published Data · Kim 등의 연구에서는 Ultrafast laser로 Glass 내부에 국부 변질부를 만든 뒤, Wet etch에서 변질부가 더 빠르게 제거되는 특성을 이용했다. Etchant의 종류와 농도에 따라 Taper가 달라졌다. 결과를 옮길 때 Glass 조성과 광학계, 식각 조건을 함께 확인한다. [ref-sle]"
+      },
+      {
+        "title": "장비와 소재 선택",
+        "text": "Laser station은 Beam-shaping optics, Objective, 위치 결정 Stage로 조사 궤적을 만든다. 유리 내부에서는 굴절과 수차가 깊이별 집광에 영향을 준다. Wet bench는 Etchant가 변질부에 도달하고 반응 생성물이 빠져나가는 경로를 제공한다. Glass 선정 때는 두께, 광 투과, 변질부 식각 선택비와 후속 금속화 호환성을 함께 본다."
+      },
+      {
+        "title": "Process Flow",
+        "text": "Glass grade와 기준면 기록 → Panel 위치별 기준 마크 정렬 → 깊이 방향으로 Laser modification → 선택 식각으로 관통 → 세정·건조 → 입구·중앙·출구 형상 및 균열 검사 → Seed용 Coupon 확보. Photonics의 Laser-written waveguide에서 조사 궤적을 제어한 경험을 활용할 수 있다. 여기서 평가할 출력은 식각 후의 빈 공간과 측벽이다."
+      },
+      {
+        "title": "공정 변수와 Process Window",
+        "text": "Laser focus, 조사량, 궤적 간격이 변질의 연속성에 영향을 준다. 식각 선택비가 유한하므로 관통 이후에도 배경 Glass가 깎일 수 있다. 식각을 늘리면 미관통 지점이 줄면서 입구가 넓어질 수 있다. 최소 내경과 옆 Via까지 남은 Glass 폭, 후속 Seed coverage를 같은 위치에서 비교한다."
+      },
+      {
+        "title": "측정값을 읽는 방법",
+        "text": "Aspect ratio는 Glass 두께를 명시한 기준 직경으로 나눈 값이다. 교육용 비교에서는 최소 내경을 사용한다. 양면에서 식각하면 중앙에 Neck이 생길 수 있어 입구·출구 직경만으로는 가장 좁은 위치를 알기 어렵다. Taper angle은 수직축 또는 표면 중 어느 방향을 기준으로 했는지 측정 기록에 남긴다."
+      },
+      {
+        "title": "Failure Mechanism",
+        "text": "Research Hypothesis · 특정 위치의 미관통은 깊이 방향 Modification 단절 또는 식각 접근성 저하로 설명할 수 있다. Rim의 균열은 가공·취급 중 생긴 결함에서 시작해 후속 열·기계 하중으로 자랄 수 있다. Plating 이후에 처음 발견됐더라도 가공 직후의 보관 Coupon과 대조해야 기점을 좁힐 수 있다."
+      },
+      {
+        "title": "Inspection 및 Reliability",
+        "text": "Educational Example · 세정 후 투과광과 양면 현미경으로 위치를 기록하고 대표 단면에서 Neck·측벽·균열을 본다. 절단·연마 중 생긴 결함은 전처리 이미지와 대조한다. Seed 후에는 중앙 및 양 끝의 피복을 별도로 관찰한다. Thermal cycling 전후 같은 위치를 추적해 초기 결함과 성장량을 구분한다."
+      },
+      {
+        "title": "DOE와 Engineering Decision",
+        "text": "Educational Example · 같은 Glass lot에서 Laser 조사 조건과 식각 종료 시점을 교차하고, 위치·처리 순서를 분산한다. 응답은 관통 여부, 최소 내경, 입구 확장, 균열 위치다. 관통이 확보된 후보들에 동일한 Seed 공정을 적용한다. 중앙 피복이 불안정하면 직경 확대에 앞서 Via 형상과 증착 방향의 영향을 분리한다."
+      },
+      {
+        "title": "Technical Glossary",
+        "text": "Modified zone은 Laser로 식각 반응성이 변화한 영역이다. Selectivity는 같은 조건에서 변질부와 비변질부의 식각 속도 비다. Breakthrough는 양면이 처음 연결된 상태다. Neck은 깊이 방향으로 내경이 가장 좁은 구간이다."
+      }
+    ]
+  },
+  {
+    "id": "proc-plate",
+    "title": "Cu Electroplating",
+    "subtitle": "Seed가 형성된 Through via를 채우면서 입구 폐쇄, 내부 Void와 표면 Overburden을 함께 관리한다.",
+    "materialIds": [
+      "mat-glass",
+      "mat-seed",
+      "mat-cu"
+    ],
+    "failureIds": [
+      "fail-void",
+      "fail-crack"
+    ],
+    "referenceIds": [
+      "ref-fill",
+      "ref-tgv",
+      "ref-ectc"
+    ],
+    "sections": [
+      {
+        "title": "공정 전후의 단면",
+        "text": "입력은 전원 접점부터 Hole 측벽까지 이어지는 Seed와 양쪽이 열린 Via다. 이 예시는 Solid Cu fill 경로를 따른다. 목표 단면은 Via 안이 Cu로 채워지고 양면에 Overburden이 남은 상태다. 이 과잉 Cu는 후속 평탄화 때 제거한다."
+      },
+      {
+        "title": "전하 전달과 물질 수송",
+        "text": "Cathode에 연결한 Seed 표면에서 Cu²⁺ + 2e⁻ → Cu 환원이 진행된다. 전류와 시간이 결정하는 총 전하량은 전체 석출량과 관련된다. 국부 성장률에는 전류 분포, Cu 이온의 공급, 첨가제 흡착이 개입한다. 같은 총 전하를 사용해도 표면과 Via 내부에 분배되는 Cu의 양은 달라질 수 있다."
+      },
+      {
+        "title": "Plating cell과 소재",
+        "text": "Rectifier가 Anode와 Panel cathode 사이의 전류를 제어하고 Bath의 유동이 표면 근처 물질 전달을 바꾼다. 접점과 Seed가 전류를 공급하며, 전해액은 Cu 이온을 운반한다. Glass는 절연체이므로 접착층과 전도성 Seed의 역할을 구분한다. 깊은 측벽의 Seed 피복과 접점 저항을 별도로 확인한다."
+      },
+      {
+        "title": "Process Flow",
+        "text": "Seed coupon 확인 → Via 내부까지 Wetting 확보 → Cathode 접속 → 전해 도금 → 중간 정지 Coupon에서 성장 형상 관찰 → 도금 종료·세정 → Fill·표면 두께·저항 측정 → 평탄화로 인계. Wetting이 불완전하면 갇힌 기포가 국부적으로 전해액의 접촉을 막을 수 있다."
+      },
+      {
+        "title": "양단 개방 Via의 성장",
+        "text": "Published Data · Ultrathin glass의 TGV 연구에서는 특정 첨가제와 DC 조건에서 중앙에 Cu bridge가 형성됐다. 이후 양측 입구 쪽으로 채워지는 Butterfly fill이 관찰됐다. 처음부터 바닥이 있는 Blind via와는 성장 시작 위치가 다르다. 해당 Coupon에서 얻은 결과는 그 형상과 Bath에 적용된다. [ref-fill]"
+      },
+      {
+        "title": "Process Window와 Trade-off",
+        "text": "Current density, 접점 배치, 유동, 첨가제 상태, Via 형상이 깊이별 석출 속도를 바꾼다. 입구의 성장이 지나치게 빠르면 내부 공간이 남은 채 입구가 닫힌다. 같은 Fill에 필요한 표면 Overburden이 늘어나면 후속 평탄화의 제거량도 증가한다. 도금 시간과 충전율에 더해 표면 두께 분포를 함께 비교한다."
+      },
+      {
+        "title": "Failure Mechanism",
+        "text": "Research Hypothesis · Via 중앙의 빈 공간은 입구 Pinch-off, 국부 Seed 단절, 불완전 Wetting에서 시작할 수 있다. Early-stop 단면에서 입구 두께만 먼저 증가하면 성장 불균일을, 측벽 특정 구간에 석출이 없으면 Seed 또는 Wetting 문제를 우선 검토한다. 최종 단면 한 장으로 원인을 확정하기 어렵다."
+      },
+      {
+        "title": "Inspection 및 Reliability",
+        "text": "Educational Example · 중심·가장자리에서 표면 Cu 두께와 단면 형상을 비교한다. X-ray CT의 검출 한계는 Voxel size, 금속 Artifact와 결함 방향에 따라 달라져 대표 단면과 대조한다. Daisy-chain resistance로 전기 경로를 점검한 뒤 Thermal cycling 전후 저항 변화와 Via protrusion 또는 계면 손상을 추적한다. 전류 우회 경로가 있으면 작은 Void가 초기 저항에서 드러나지 않을 수 있다."
+      },
+      {
+        "title": "DOE와 Engineering Decision",
+        "text": "Educational Example · 같은 Seed lot와 Via 형상에서 전류 조건과 유동 조건을 교차한다. Coupon 위치를 분산하고, 동일 누적 전하에서 Early-stop 단면을 비교해 성장 경로를 본다. 응답은 내부 Void의 위치·단면 면적, 입구/중앙 두께, 표면 Overburden이다. Seed 단절이 반복되면 Fresh seed 대조군으로 원인을 분리한 뒤 Bath 변경 여부를 결정한다."
+      },
+      {
+        "title": "Technical Glossary",
+        "text": "Throwing power는 위치에 따른 전착 두께의 균일성을 나타내며 비교할 두 지점과 산식을 명시한다. Seam은 성장면이 만나 남은 선형 경계이고 Void는 비어 있는 체적이다. Overburden은 충전 뒤 평면 위에 남은 금속이다. Daisy chain은 여러 접속부를 직렬 연결해 전기적 연속성을 평가하는 구조다."
+      }
+    ]
+  }
+]

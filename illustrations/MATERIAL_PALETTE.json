@@ -1,0 +1,17 @@
+{
+  "si": "#517AA6",
+  "glass": "#A7D5E1",
+  "cu": "#C38C48",
+  "diel": "#8EB19A",
+  "solder": "#A4ABB4",
+  "pr": "#A897C9",
+  "core": "#7D8D61",
+  "cer": "#DED0B4",
+  "bar": "#737E8A",
+  "gold": "#D9B84C",
+  "uf": "#D2B49C",
+  "mask": "#397B67",
+  "crack": "#C65353",
+  "void": "#374151",
+  "laser": "#DC5656"
+}

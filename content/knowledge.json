@@ -1,0 +1,381 @@
+{
+  "architectures": [
+    {
+      "id": "pcb",
+      "name": "PCB",
+      "level": "System board",
+      "core": "Glass-fiber reinforced epoxy laminate",
+      "via": "Plated through-hole / HDI microvia",
+      "function": "Discrete component와 Package를 보드에서 연결하고 전원·신호를 분배한다.",
+      "trade": "층수와 배선 밀도를 올리면 Lamination 정합과 Via 신뢰성 검증의 부담이 커진다.",
+      "assetId": "A001-01",
+      "referenceIds": [
+        "ref-fund",
+        "ref-materials"
+      ]
+    },
+    {
+      "id": "fcbga",
+      "name": "FC-BGA",
+      "level": "Package substrate",
+      "core": "Organic core + build-up dielectric (대표적인 Core-based 구조)",
+      "via": "Core through-hole + build-up microvia",
+      "function": "Die 쪽 미세 Flip-chip bump 배열을 Board 쪽 BGA 배열로 재배치한다.",
+      "trade": "Fan-out과 전원층을 확장할수록 Build-up layer 간 정합, Warpage, Microvia 접속을 함께 관리해야 한다.",
+      "assetId": "A003-01",
+      "referenceIds": [
+        "ref-fund",
+        "ref-lg"
+      ]
+    },
+    {
+      "id": "silicon",
+      "name": "Silicon Interposer",
+      "level": "Die-to-die interconnect",
+      "core": "Silicon + insulating liner + dielectric RDL",
+      "via": "Through-silicon via (TSV)",
+      "function": "고밀도 Die-to-die 배선 및 수직 접속을 제공한다. 여기서는 Passive full interposer를 비교한다.",
+      "trade": "미세 배선과 Wafer 공정 기반을 활용할 수 있다. TSV 절연·박화·후면 노출과 대면적 제조 비용을 함께 평가한다.",
+      "assetId": "A004-01",
+      "referenceIds": [
+        "ref-fund",
+        "ref-materials"
+      ]
+    },
+    {
+      "id": "glass",
+      "name": "Glass Interposer",
+      "level": "Die-to-die interconnect",
+      "core": "Insulating glass core + dielectric RDL",
+      "via": "Through-glass via (TGV)",
+      "function": "절연 Glass 양면의 RDL을 TGV로 연결하고 Die 사이 신호와 수직 I/O를 전달한다.",
+      "trade": "Glass 조성으로 열팽창 특성을 선택할 수 있다. 취성, Via 측벽의 금속 피복과 Cu–Glass 열변형을 검증해야 한다.",
+      "assetId": "A005-01",
+      "referenceIds": [
+        "ref-tgv",
+        "ref-ectc"
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "id": "mat-glass",
+      "name": "Glass core",
+      "role": "전기 절연과 기계적 지지를 제공한다. 조성·두께·열이력이 CTE와 Laser modification·식각 거동에 영향을 준다."
+    },
+    {
+      "id": "mat-seed",
+      "name": "Adhesion / Seed",
+      "role": "Glass–metal 접착과 전착의 전류 공급 경로를 형성한다. 실제 적층에서는 접착층과 전도층의 기능을 구분한다."
+    },
+    {
+      "id": "mat-cu",
+      "name": "Copper",
+      "role": "Via fill과 RDL의 전도 경로를 이룬다. 계면 구속이 있으면 Glass와의 자유 열팽창 차이가 국부 변형으로 이어질 수 있다."
+    },
+    {
+      "id": "mat-dielectric",
+      "name": "Build-up dielectric",
+      "role": "서로 다른 Cu 배선층을 절연하고 Contact opening을 정의한다. 재료 선정에는 접착, 열이력, 현상·경화 적합성을 함께 고려한다."
+    }
+  ],
+  "steps": [
+    {
+      "id": "proc-core",
+      "title": "Glass Core",
+      "ko": "기판 준비",
+      "input": "Incoming glass panel",
+      "output": "기준면과 검사 위치가 기록된 Glass core",
+      "text": "두께·Bow·Edge 손상을 기록한다. 양면에 기준점이 있으면 후속 Via 형상과 결함을 같은 좌표에서 비교할 수 있다.",
+      "gate": "두 면의 식별과 좌표 기준을 확인하고, 가공 전 존재한 결함을 보관한다.",
+      "materialIds": [
+        "mat-glass"
+      ],
+      "referenceIds": [
+        "ref-tgv"
+      ],
+      "assetId": "M0-X01"
+    },
+    {
+      "id": "proc-tgv",
+      "title": "TGV Formation",
+      "ko": "관통홀 형성",
+      "input": "가공 전 절연 Glass",
+      "output": "양면을 잇는 빈 Through-hole",
+      "text": "Laser로 내부 변질 경로를 만든 후 선택 식각한다. 두 입구가 열려도 중앙 Neck이 좁으면 후속 Seed가 끊길 수 있다.",
+      "gate": "입구·중앙·출구 형상과 Rim crack을 확인하고 금속화 전 Coupon을 남긴다.",
+      "materialIds": [
+        "mat-glass"
+      ],
+      "referenceIds": [
+        "ref-sle",
+        "ref-tgv"
+      ],
+      "assetId": "M0-X02"
+    },
+    {
+      "id": "proc-seed",
+      "title": "Seed Deposition",
+      "ko": "측벽 금속화",
+      "input": "세정된 Through-hole",
+      "output": "측벽과 표면에 연결된 전도성 Seed",
+      "text": "Glass 위의 Adhesion layer와 전착용 Seed를 형성한다. 방향성 증착에서는 평면의 피복 두께가 Via 중앙의 연속성을 보장하지 않는다.",
+      "gate": "평면 Sheet resistance와 측벽 중앙의 단면 피복을 함께 확인한다.",
+      "materialIds": [
+        "mat-glass",
+        "mat-seed"
+      ],
+      "referenceIds": [
+        "ref-tgv"
+      ],
+      "assetId": "M0-X03"
+    },
+    {
+      "id": "proc-plate",
+      "title": "Cu Electroplating",
+      "ko": "구리 충전",
+      "input": "Seed가 연결된 열린 Via",
+      "output": "Cu-filled via와 표면 Overburden",
+      "text": "Seed를 Cathode에 연결해 Cu를 성장시킨다. 내부가 채워지기 전에 입구가 닫히면 밀폐 Void가 남는다.",
+      "gate": "Early-stop 단면과 최종 단면을 비교해 Fill 경로, Void, 양면 Overburden을 확인한다.",
+      "materialIds": [
+        "mat-glass",
+        "mat-seed",
+        "mat-cu"
+      ],
+      "referenceIds": [
+        "ref-fill",
+        "ref-tgv"
+      ],
+      "assetId": "M0-X04"
+    },
+    {
+      "id": "proc-cmp",
+      "title": "Planarization",
+      "ko": "과도금층 제거",
+      "input": "Cu fill과 표면 과잉 금속",
+      "output": "노출된 Glass와 Via 끝단",
+      "text": "교육용 CMP 경로에서는 Pad와 Slurry가 양면의 과잉 Cu와 Field seed를 제거한다. Cu와 Glass의 제거 속도 차이가 Via 끝단 높이에 영향을 준다.",
+      "gate": "Field에 잔류한 금속의 Short와 Via Dishing을 각각 전기·형상 측정으로 확인한다.",
+      "materialIds": [
+        "mat-glass",
+        "mat-seed",
+        "mat-cu"
+      ],
+      "referenceIds": [
+        "ref-tgv",
+        "ref-materials",
+        "ref-cmp"
+      ],
+      "assetId": "M0-X05"
+    },
+    {
+      "id": "proc-rdl",
+      "title": "RDL Build-up",
+      "ko": "재배선층 형성",
+      "input": "평탄화한 TGV 끝단",
+      "output": "Via와 연결된 절연층·Cu trace 및 Pad",
+      "text": "Via 끝단에 Contact opening을 맞추고 절연층과 패턴 Cu를 형성해 신호를 횡방향으로 재배치한다. 절연층과 배선은 설계에 따라 반복한다.",
+      "gate": "Overlay와 Contact 단면, Daisy-chain continuity 및 인접 배선 절연을 확인한다.",
+      "materialIds": [
+        "mat-dielectric",
+        "mat-seed",
+        "mat-cu"
+      ],
+      "referenceIds": [
+        "ref-fund",
+        "ref-tgv"
+      ],
+      "assetId": "M0-X06"
+    }
+  ],
+  "failures": [
+    {
+      "id": "fail-void",
+      "title": "TGV Fill Void",
+      "obs": "Cu-filled via 내부에서 빈 공간 또는 불연속 영역이 관찰된다.",
+      "mechanism": "입구의 Cu 성장 속도가 내부보다 빠르면 전해액 통로가 먼저 닫히고 내부 공간이 포획된다.",
+      "alternative": "불연속 Seed, 국부 Wetting 불량 또는 시편 연마 중 Pull-out도 비슷한 단면을 만들 수 있다.",
+      "inspect": "Seed 단면과 누적 전하별 Early-stop coupon을 대조한다. CT 검출 한계와 연마 방향을 기록하고 독립 단면으로 확인한다.",
+      "decision": "측벽 Seed가 연속이고 입구 과성장이 반복되면 전류·유동·첨가제 조건을 비교한다. Seed가 끊긴 구간이면 금속화부터 조사한다.",
+      "processIds": [
+        "proc-seed",
+        "proc-plate"
+      ],
+      "referenceIds": [
+        "ref-tgv",
+        "ref-fill"
+      ]
+    },
+    {
+      "id": "fail-crack",
+      "title": "Glass Rim Crack",
+      "obs": "Thermal cycling 후 TGV 가장자리에서 균열이 발견된다.",
+      "mechanism": "Cu와 Glass가 계면에서 구속되면 자유 열팽창 차이가 Via rim 부근의 국부 응력과 변형에 기여할 수 있다.",
+      "alternative": "TGV 가공 직후의 Microcrack, 취급 또는 단면 준비 중 생긴 손상도 조사한다.",
+      "inspect": "금속화 전 Coupon·Cycle 전후 같은 위치 이미지·절단 전 비파괴 관찰을 비교한다. Via protrusion과 전기 변화는 별도 응답으로 추적한다.",
+      "decision": "가공 직후 균열이 보이면 Formation과 취급 이력을 추적한다. 열이력을 거친 뒤 성장하면 초기 결함 및 계면 구속을 분리하는 Split lot을 설계한다.",
+      "processIds": [
+        "proc-tgv",
+        "proc-plate",
+        "proc-cmp"
+      ],
+      "referenceIds": [
+        "ref-tgv",
+        "ref-ectc"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "dec-void",
+      "title": "Fill void 원인을 어떻게 좁힐까?",
+      "failureId": "fail-void",
+      "context": "최종 CT에 Via 내부 공극이 보이고 초기 Daisy-chain 저항은 정상이다. 원인을 가려낼 비교 시편을 선택한다.",
+      "choices": [
+        [
+          "Seed 단면과 Early-stop 단면을 확보한다",
+          "전착 전 중앙 피복과 전착 중 입구·중앙 성장률을 비교하면 Seed 단절과 Pinch-off를 구분할 증거를 얻을 수 있다."
+        ],
+        [
+          "총 도금 시간을 늘린다",
+          "이미 입구가 닫힌 Via에는 전해액이 도달하기 어렵다. 시간을 늘리면 표면 Overburden만 늘 수 있다."
+        ],
+        [
+          "초기 저항으로 합격 판단한다",
+          "Cu 우회 경로가 남으면 내부 Void가 존재해도 전류가 흐른다. 단면·CT와 열이력 전후 저항을 함께 확인한다."
+        ]
+      ]
+    },
+    {
+      "id": "dec-crack",
+      "title": "열이력 후 Rim crack을 어떻게 분리할까?",
+      "failureId": "fail-crack",
+      "context": "Thermal cycling 이후 Cu-filled TGV 주변에서 Crack이 발견됐다. 다음 조사 순서를 선택한다.",
+      "choices": [
+        [
+          "가공 직후·Cycle 전후의 같은 위치를 비교한다",
+          "초기 Crack 유무와 성장 시점을 구분할 수 있다. 이후 동일 Glass lot에서 Fill과 열이력 조건을 나눠 계면 구속의 영향을 본다."
+        ],
+        [
+          "CTE 차이만으로 원인을 확정한다",
+          "자유 팽창 차이에는 구속, 형상, 잔류 응력과 초기 결함의 영향이 들어 있지 않다. 동일 위치 추적과 대조군이 필요하다."
+        ],
+        [
+          "단면을 새로 한 장만 만든다",
+          "절단·연마 중 균열도 생길 수 있다. 절단 전 비파괴 관찰, 별도 보관 Coupon과 비교해야 한다."
+        ]
+      ]
+    }
+  ],
+  "glossary": [
+    [
+      "Glass core",
+      "유리 코어",
+      "적층 구조를 지지하고 전기적으로 절연하는 유리층. 조성과 두께를 함께 기록한다.",
+      "proc-core"
+    ],
+    [
+      "Bow",
+      "기판 휨",
+      "기준면에 대한 기판의 면외 형상 편차. 지지 방식과 측정 온도를 함께 기록한다.",
+      "proc-core"
+    ],
+    [
+      "TGV",
+      "관통 유리 비아 · Through-glass via",
+      "유리 두께 방향을 통과하는 Via. 빈 Hole과 금속화 완료 상태를 구분한다.",
+      "proc-tgv"
+    ],
+    [
+      "Aspect ratio",
+      "종횡비",
+      "Via 깊이를 기준 직경으로 나눈 값. Tapered hole은 어느 위치의 직경인지 명시한다.",
+      "proc-tgv"
+    ],
+    [
+      "Taper",
+      "테이퍼 · 측벽 기울기",
+      "깊이에 따른 Hole 직경 변화. 각도를 적을 때 수직축·표면 중 기준축을 지정한다.",
+      "proc-tgv"
+    ],
+    [
+      "Selectivity",
+      "식각 선택비",
+      "같은 조건에서 두 영역의 식각 속도 비. SLE에서는 변질부와 비변질부를 비교한다.",
+      "proc-tgv"
+    ],
+    [
+      "Neck",
+      "최소 내경부",
+      "Through-hole 단면이 깊이 방향에서 가장 좁은 구간. 입구 치수만으로 놓칠 수 있다.",
+      "proc-tgv"
+    ],
+    [
+      "Seed layer",
+      "시드층 · 종자층",
+      "전착에 필요한 전류를 전달하는 얇은 도전층. Via 중앙까지 연속성이 중요하다.",
+      "proc-seed"
+    ],
+    [
+      "Step coverage",
+      "단차 피복성",
+      "깊은 측벽과 기준 평면에 형성된 막 두께의 관계. 각 두께의 측정 위치가 필요하다.",
+      "proc-seed"
+    ],
+    [
+      "Wetting",
+      "습윤 · 젖음성",
+      "전해액이 Via 내부 표면에 접촉하는 과정. 잔류 기포는 국부 석출을 방해할 수 있다.",
+      "proc-plate"
+    ],
+    [
+      "Butterfly fill",
+      "중앙 브리지 충전",
+      "Via 중앙의 Cu bridge를 중심으로 양쪽 입구를 향해 진행하는 충전 모드.",
+      "proc-plate"
+    ],
+    [
+      "Pinch-off",
+      "입구 조기 폐쇄",
+      "내부가 채워지기 전에 입구가 먼저 닫혀 전해액의 물질 전달 경로가 끊기는 현상.",
+      "proc-plate"
+    ],
+    [
+      "Void",
+      "공극 · 보이드",
+      "Cu 내부 또는 계면에 남은 빈 체적. 국부 형상과 전기 경로를 함께 평가한다.",
+      "proc-plate"
+    ],
+    [
+      "Overburden",
+      "과도금층",
+      "Via 충전 후 Field 위에 남은 과잉 금속. 평탄화 제거량에 영향을 준다.",
+      "proc-cmp"
+    ],
+    [
+      "CMP",
+      "화학 기계적 평탄화",
+      "화학 반응과 Pad의 기계적 작용을 이용해 표면 형상을 평탄화하는 공정.",
+      "proc-cmp"
+    ],
+    [
+      "Dishing",
+      "디싱 · 오목 패임",
+      "평탄화 후 금속 영역의 표면이 주변 재료보다 낮아진 형태.",
+      "proc-cmp"
+    ],
+    [
+      "RDL",
+      "재배선층 · Redistribution layer",
+      "Pad 또는 Via 사이의 전기적 연결 위치를 바꾸는 패턴 배선층.",
+      "proc-rdl"
+    ],
+    [
+      "Daisy chain",
+      "데이지 체인 · 직렬 시험 배선",
+      "여러 접속부를 직렬 연결해 연속성이나 열이력 전후의 저항 변화를 평가하는 시험 구조.",
+      "proc-rdl"
+    ]
+  ]
+}
