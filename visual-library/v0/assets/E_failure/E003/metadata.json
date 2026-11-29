@@ -1,0 +1,79 @@
+{
+  "assetId": "E003",
+  "title": "Delamination",
+  "category": "E_failure",
+  "kind": "failure comparison",
+  "relatedProcessIds": [
+    "B002",
+    "B004"
+  ],
+  "relatedMaterialIds": [
+    "core",
+    "cu",
+    "diel",
+    "void"
+  ],
+  "relatedFailureIds": [
+    "E003"
+  ],
+  "description": "접착력 저하, 수분과 열기계 전단이 계면 분리에 기여할 수 있다. C-SAM 반사 이상을 단면과 대조하고 흡습·열이력별 대조군으로 가설을 검토한다.",
+  "svgPath": "assets/E_failure/E003/E003.svg",
+  "pngPath": "assets/E_failure/E003/E003.png",
+  "metadataPath": "assets/E_failure/E003/metadata.json",
+  "interactiveTemplateId": "T005",
+  "interactiveTemplateIds": [
+    "T005"
+  ],
+  "reference": [
+    "MAT",
+    "FA"
+  ],
+  "sourceLocation": [
+    "Ch. 5 solder; Ch. 9 underfills, PDF p. 323 interfacial separation",
+    "Flip chip assembly and failure analysis"
+  ],
+  "technicalAssumptions": [
+    "접착력 저하, 수분과 열기계 전단이 계면 분리에 기여할 수 있다. C-SAM 반사 이상을 단면과 대조하고 흡습·열이력별 대조군으로 가설을 검토한다.",
+    "Published principles, educational section geometry."
+  ],
+  "scalePolicy": "Not to Scale",
+  "validationStatus": "Source-checked educational schematic; independent expert review pending",
+  "version": "0.1.0",
+  "revisionHistory": [
+    "0.1.0 · Initial V0 issue"
+  ],
+  "states": [
+    {
+      "stateId": "E003-01",
+      "title": "Intact interface",
+      "svgPath": "assets/E_failure/E003/E003-01.svg",
+      "observation": "밀착된 계면",
+      "possibleCause": "기준 시편",
+      "inspection": "C-SAM 기준 반사를 기록한다."
+    },
+    {
+      "stateId": "E003-02",
+      "title": "Adhesion loss",
+      "svgPath": "assets/E_failure/E003/E003-02.svg",
+      "observation": "금속 인접 계면에서 분리가 보인다.",
+      "possibleCause": "오염 또는 접착력 저하",
+      "inspection": "파단면 조성 및 표면 전처리 대조군을 비교한다."
+    },
+    {
+      "stateId": "E003-03",
+      "title": "Moisture-assisted separation",
+      "svgPath": "assets/E_failure/E003/E003-03.svg",
+      "observation": "흡습 이력 후 계면 분리가 보인다.",
+      "possibleCause": "수분과 열이력의 복합 영향",
+      "inspection": "건조·흡습 대조군의 C-SAM과 단면을 대조한다."
+    },
+    {
+      "stateId": "E003-04",
+      "title": "Thermomechanical shear",
+      "svgPath": "assets/E_failure/E003/E003-04.svg",
+      "observation": "열이력 후 계면 분리가 보인다.",
+      "possibleCause": "층간 전단 또는 잔류 응력",
+      "inspection": "온도 이력별 분리 위치와 CTE 조합을 비교한다."
+    }
+  ]
+}

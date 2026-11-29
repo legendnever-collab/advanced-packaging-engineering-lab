@@ -1,0 +1,55 @@
+{
+  "assetId": "A005",
+  "title": "Glass Interposer Package",
+  "category": "A_architecture",
+  "kind": "cross-section",
+  "relatedProcessIds": [
+    "C005",
+    "C006"
+  ],
+  "relatedMaterialIds": [
+    "core",
+    "cu",
+    "diel",
+    "glass",
+    "si",
+    "solder"
+  ],
+  "relatedFailureIds": [
+    "E004",
+    "E005"
+  ],
+  "description": "유리 양면 RDL을 TGV로 연결한다. 하부 Bump에서 별도 Package substrate로 넘어가는 계면을 확인한다.",
+  "svgPath": "assets/A_architecture/A005/A005.svg",
+  "pngPath": "assets/A_architecture/A005/A005.png",
+  "metadataPath": "assets/A_architecture/A005/metadata.json",
+  "interactiveTemplateId": "T001",
+  "interactiveTemplateIds": [
+    "T001"
+  ],
+  "reference": [
+    "G",
+    "F"
+  ],
+  "sourceLocation": [
+    "§2 TGV, metallization and RDL",
+    "PDF pp. 7–10, Package types and Advanced-package components"
+  ],
+  "technicalAssumptions": [
+    "유리 양면 RDL을 TGV로 연결한다. 하부 Bump에서 별도 Package substrate로 넘어가는 계면을 확인한다.",
+    "Published principles, educational section geometry."
+  ],
+  "scalePolicy": "Not to Scale",
+  "validationStatus": "Source-checked educational schematic; independent expert review pending",
+  "version": "0.1.0",
+  "revisionHistory": [
+    "0.1.0 · Initial V0 issue"
+  ],
+  "states": [
+    {
+      "stateId": "A005-01",
+      "title": "Separate interposer",
+      "svgPath": "assets/A_architecture/A005/A005-01.svg"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "assetId": "D002",
+  "title": "C4 Solder Bump Formation",
+  "category": "D_bump_bonding",
+  "kind": "process sequence",
+  "relatedProcessIds": [
+    "D002"
+  ],
+  "relatedMaterialIds": [
+    "bar",
+    "cu",
+    "diel",
+    "pr",
+    "si",
+    "solder"
+  ],
+  "relatedFailureIds": [
+    "E005"
+  ],
+  "description": "개구에 Solder를 도금하고 Field metal을 제거한 뒤 Reflow한다. Ball loading 등 다른 경로도 존재한다.",
+  "svgPath": "assets/D_bump_bonding/D002/D002.svg",
+  "pngPath": "assets/D_bump_bonding/D002/D002.png",
+  "metadataPath": "assets/D_bump_bonding/D002/metadata.json",
+  "interactiveTemplateId": "T002",
+  "interactiveTemplateIds": [
+    "T002",
+    "T004"
+  ],
+  "reference": [
+    "BUMP",
+    "IMAPS"
+  ],
+  "sourceLocation": [
+    "Bumping metallurgy and process routes",
+    "Process Flow and Design Goals, resist strip, seed etch, reflow"
+  ],
+  "technicalAssumptions": [
+    "개구에 Solder를 도금하고 Field metal을 제거한 뒤 Reflow한다. Ball loading 등 다른 경로도 존재한다.",
+    "Published principles, educational section geometry."
+  ],
+  "scalePolicy": "Not to Scale",
+  "validationStatus": "Source-checked educational schematic; independent expert review pending",
+  "version": "0.1.0",
+  "revisionHistory": [
+    "0.1.0 · Initial V0 issue"
+  ],
+  "states": [
+    {
+      "stateId": "D002-01",
+      "title": "UBM and seed",
+      "svgPath": "assets/D_bump_bonding/D002/D002-01.svg"
+    },
+    {
+      "stateId": "D002-02",
+      "title": "Resist pattern",
+      "svgPath": "assets/D_bump_bonding/D002/D002-02.svg"
+    },
+    {
+      "stateId": "D002-03",
+      "title": "Solder plating",
+      "svgPath": "assets/D_bump_bonding/D002/D002-03.svg"
+    },
+    {
+      "stateId": "D002-04",
+      "title": "Resist stripping",
+      "svgPath": "assets/D_bump_bonding/D002/D002-04.svg"
+    },
+    {
+      "stateId": "D002-05",
+      "title": "Field metal removal",
+      "svgPath": "assets/D_bump_bonding/D002/D002-05.svg"
+    },
+    {
+      "stateId": "D002-06",
+      "title": "Reflow",
+      "svgPath": "assets/D_bump_bonding/D002/D002-06.svg"
+    }
+  ]
+}

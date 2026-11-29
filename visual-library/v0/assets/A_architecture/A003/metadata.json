@@ -1,0 +1,55 @@
+{
+  "assetId": "A003",
+  "title": "FC-BGA Package",
+  "category": "A_architecture",
+  "kind": "cross-section",
+  "relatedProcessIds": [
+    "B005",
+    "D002"
+  ],
+  "relatedMaterialIds": [
+    "core",
+    "cu",
+    "diel",
+    "si",
+    "solder",
+    "uf"
+  ],
+  "relatedFailureIds": [
+    "E004",
+    "E005"
+  ],
+  "description": "Die 아래 Bump가 ABF 배선에 접속한다. Underfill은 Die와 기판 사이를 채우며 BGA는 Board 접속을 맡는다. 기판 내부에서 단면 밖으로 나가는 배선은 생략했다.",
+  "svgPath": "assets/A_architecture/A003/A003.svg",
+  "pngPath": "assets/A_architecture/A003/A003.png",
+  "metadataPath": "assets/A_architecture/A003/metadata.json",
+  "interactiveTemplateId": "T001",
+  "interactiveTemplateIds": [
+    "T001"
+  ],
+  "reference": [
+    "F",
+    "M7"
+  ],
+  "sourceLocation": [
+    "PDF pp. 7–10, Package types and Advanced-package components",
+    "Ch. 7, PDF pp. 263, 274, organic build-up and SAP"
+  ],
+  "technicalAssumptions": [
+    "Die 아래 Bump가 ABF 배선에 접속한다. Underfill은 Die와 기판 사이를 채우며 BGA는 Board 접속을 맡는다. 기판 내부에서 단면 밖으로 나가는 배선은 생략했다.",
+    "Published principles, educational section geometry."
+  ],
+  "scalePolicy": "Not to Scale",
+  "validationStatus": "Source-checked educational schematic; independent expert review pending",
+  "version": "0.1.0",
+  "revisionHistory": [
+    "0.1.0 · Initial V0 issue"
+  ],
+  "states": [
+    {
+      "stateId": "A003-01",
+      "title": "Die to board interface",
+      "svgPath": "assets/A_architecture/A003/A003-01.svg"
+    }
+  ]
+}

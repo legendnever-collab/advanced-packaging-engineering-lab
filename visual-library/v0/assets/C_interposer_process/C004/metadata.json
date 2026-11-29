@@ -1,0 +1,61 @@
+{
+  "assetId": "C004",
+  "title": "TGV Seed Layer Formation",
+  "category": "C_interposer_process",
+  "kind": "route comparison",
+  "relatedProcessIds": [
+    "C004"
+  ],
+  "relatedMaterialIds": [
+    "bar",
+    "cu",
+    "glass"
+  ],
+  "relatedFailureIds": [
+    "E001",
+    "E002"
+  ],
+  "description": "앞의 두 단면은 대안 경로다. PVD는 입사 방향과 Shadowing, 무전해 경로는 표면 활성화 및 용액 접근의 영향을 받는다. 세 번째는 국부 피복 누락이다.",
+  "svgPath": "assets/C_interposer_process/C004/C004.svg",
+  "pngPath": "assets/C_interposer_process/C004/C004.png",
+  "metadataPath": "assets/C_interposer_process/C004/metadata.json",
+  "interactiveTemplateId": "T003",
+  "interactiveTemplateIds": [
+    "T003"
+  ],
+  "reference": [
+    "G",
+    "TGV"
+  ],
+  "sourceLocation": [
+    "§2 TGV, metallization and RDL",
+    "Via formation, seed, Cu filling and defects"
+  ],
+  "technicalAssumptions": [
+    "앞의 두 단면은 대안 경로다. PVD는 입사 방향과 Shadowing, 무전해 경로는 표면 활성화 및 용액 접근의 영향을 받는다. 세 번째는 국부 피복 누락이다.",
+    "Published principles, educational section geometry."
+  ],
+  "scalePolicy": "Not to Scale",
+  "validationStatus": "Source-checked educational schematic; independent expert review pending",
+  "version": "0.1.0",
+  "revisionHistory": [
+    "0.1.0 · Initial V0 issue"
+  ],
+  "states": [
+    {
+      "stateId": "C004-01",
+      "title": "PVD adhesion and seed",
+      "svgPath": "assets/C_interposer_process/C004/C004-01.svg"
+    },
+    {
+      "stateId": "C004-02",
+      "title": "Electroless Cu",
+      "svgPath": "assets/C_interposer_process/C004/C004-02.svg"
+    },
+    {
+      "stateId": "C004-03",
+      "title": "Coverage defect",
+      "svgPath": "assets/C_interposer_process/C004/C004-03.svg"
+    }
+  ]
+}

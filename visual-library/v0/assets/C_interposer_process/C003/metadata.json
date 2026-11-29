@@ -1,0 +1,59 @@
+{
+  "assetId": "C003",
+  "title": "Laser Modification and Selective Etching",
+  "category": "C_interposer_process",
+  "kind": "process sequence",
+  "relatedProcessIds": [
+    "C003"
+  ],
+  "relatedMaterialIds": [
+    "glass",
+    "laser"
+  ],
+  "relatedFailureIds": [
+    "E001",
+    "E002"
+  ],
+  "description": "Laser가 내부에 변성 경로를 기록한다. Track은 아직 고체이며 Etchant가 이를 우선 제거하면 관통공이 열린다.",
+  "svgPath": "assets/C_interposer_process/C003/C003.svg",
+  "pngPath": "assets/C_interposer_process/C003/C003.png",
+  "metadataPath": "assets/C_interposer_process/C003/metadata.json",
+  "interactiveTemplateId": "T002",
+  "interactiveTemplateIds": [
+    "T002",
+    "T003"
+  ],
+  "reference": [
+    "TGV"
+  ],
+  "sourceLocation": [
+    "Via formation, seed, Cu filling and defects"
+  ],
+  "technicalAssumptions": [
+    "Laser가 내부에 변성 경로를 기록한다. Track은 아직 고체이며 Etchant가 이를 우선 제거하면 관통공이 열린다.",
+    "Published principles, educational section geometry."
+  ],
+  "scalePolicy": "Not to Scale",
+  "validationStatus": "Source-checked educational schematic; independent expert review pending",
+  "version": "0.1.0",
+  "revisionHistory": [
+    "0.1.0 · Initial V0 issue"
+  ],
+  "states": [
+    {
+      "stateId": "C003-01",
+      "title": "Write modification",
+      "svgPath": "assets/C_interposer_process/C003/C003-01.svg"
+    },
+    {
+      "stateId": "C003-02",
+      "title": "Latent track",
+      "svgPath": "assets/C_interposer_process/C003/C003-02.svg"
+    },
+    {
+      "stateId": "C003-03",
+      "title": "Selective etching",
+      "svgPath": "assets/C_interposer_process/C003/C003-03.svg"
+    }
+  ]
+}

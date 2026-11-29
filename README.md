@@ -32,3 +32,7 @@ npm run build
 ## Git 인수
 
 ZIP의 `M0.bundle`에서 이력을 복원하려면 압축을 푼 폴더에서 `git clone -b main M0.bundle apel-checkout`을 실행한다. 검토 기준 Tag는 `m0-review`다. 제안된 동명 GitHub 저장소의 조회 결과는 Public이므로 M0의 소스는 로컬 Git Bundle로 인수한다.
+
+## R0 및 Technical Illustration Library
+
+[R0 기준선 검증](docs/R0_BASELINE.md) · [V0 적용 범위](docs/R0_ASSET_COVERAGE.md) · [V0 원본 Pack](visual-library/v0/README.md) · [M1 지시문](docs/R0_M1_WORK_ORDER.md) · [V1 지시문](docs/R0_V1_WORK_ORDER.md)

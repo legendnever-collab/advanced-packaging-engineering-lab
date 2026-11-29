@@ -1,0 +1,54 @@
+{
+  "assetId": "A006",
+  "title": "Glass Core Substrate",
+  "category": "A_architecture",
+  "kind": "cross-section",
+  "relatedProcessIds": [
+    "B005",
+    "C005"
+  ],
+  "relatedMaterialIds": [
+    "cu",
+    "diel",
+    "glass",
+    "si",
+    "solder"
+  ],
+  "relatedFailureIds": [
+    "E004",
+    "E005"
+  ],
+  "description": "Glass는 Package substrate 자체의 Core이다. 양면 Organic build-up과 TGV가 Die와 BGA 사이를 연결한다. A005와 하부 접속 계면을 비교한다.",
+  "svgPath": "assets/A_architecture/A006/A006.svg",
+  "pngPath": "assets/A_architecture/A006/A006.png",
+  "metadataPath": "assets/A_architecture/A006/metadata.json",
+  "interactiveTemplateId": "T001",
+  "interactiveTemplateIds": [
+    "T001"
+  ],
+  "reference": [
+    "G",
+    "M7"
+  ],
+  "sourceLocation": [
+    "§2 TGV, metallization and RDL",
+    "Ch. 7, PDF pp. 263, 274, organic build-up and SAP"
+  ],
+  "technicalAssumptions": [
+    "Glass는 Package substrate 자체의 Core이다. 양면 Organic build-up과 TGV가 Die와 BGA 사이를 연결한다. A005와 하부 접속 계면을 비교한다.",
+    "Published principles, educational section geometry."
+  ],
+  "scalePolicy": "Not to Scale",
+  "validationStatus": "Source-checked educational schematic; independent expert review pending",
+  "version": "0.1.0",
+  "revisionHistory": [
+    "0.1.0 · Initial V0 issue"
+  ],
+  "states": [
+    {
+      "stateId": "A006-01",
+      "title": "Core within substrate",
+      "svgPath": "assets/A_architecture/A006/A006-01.svg"
+    }
+  ]
+}

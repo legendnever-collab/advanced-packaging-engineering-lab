@@ -1,0 +1,78 @@
+{
+  "assetId": "E004",
+  "title": "Package Warpage",
+  "category": "E_failure",
+  "kind": "failure comparison",
+  "relatedProcessIds": [
+    "B002",
+    "C006"
+  ],
+  "relatedMaterialIds": [
+    "core",
+    "cu",
+    "diel"
+  ],
+  "relatedFailureIds": [
+    "E004"
+  ],
+  "description": "Cu 분포 비대칭, CTE 차이와 경화 수축은 굽힘의 후보 원인이다. 윗면 중앙이 내려가거나 올라간다. 온도별 Shadow moiré 또는 높이 지도와 Stack-up 실측을 대조한다.",
+  "svgPath": "assets/E_failure/E004/E004.svg",
+  "pngPath": "assets/E_failure/E004/E004.png",
+  "metadataPath": "assets/E_failure/E004/metadata.json",
+  "interactiveTemplateId": "T005",
+  "interactiveTemplateIds": [
+    "T005"
+  ],
+  "reference": [
+    "WARP",
+    "FA"
+  ],
+  "sourceLocation": [
+    "PDF p. 204, thermal cycling and warpage",
+    "Flip chip assembly and failure analysis"
+  ],
+  "technicalAssumptions": [
+    "Cu 분포 비대칭, CTE 차이와 경화 수축은 굽힘의 후보 원인이다. 윗면 중앙이 내려가거나 올라간다. 온도별 Shadow moiré 또는 높이 지도와 Stack-up 실측을 대조한다.",
+    "Published principles, educational section geometry."
+  ],
+  "scalePolicy": "Not to Scale",
+  "validationStatus": "Source-checked educational schematic; independent expert review pending",
+  "version": "0.1.0",
+  "revisionHistory": [
+    "0.1.0 · Initial V0 issue"
+  ],
+  "states": [
+    {
+      "stateId": "E004-01",
+      "title": "Symmetric reference",
+      "svgPath": "assets/E_failure/E004/E004-01.svg",
+      "observation": "상하 Cu가 대칭인 기준 단면",
+      "possibleCause": "기준 적층 예시",
+      "inspection": "온도별 평면 높이 지도를 기록한다."
+    },
+    {
+      "stateId": "E004-02",
+      "title": "Cu imbalance",
+      "svgPath": "assets/E_failure/E004/E004-02.svg",
+      "observation": "양면 Cu 면적이 다르다.",
+      "possibleCause": "Cu 분포 및 층 두께 비대칭",
+      "inspection": "실제 Cu density와 적층 두께를 계측한다."
+    },
+    {
+      "stateId": "E004-03",
+      "title": "Concave",
+      "svgPath": "assets/E_failure/E004/E004-03.svg",
+      "observation": "윗면 중앙이 낮다.",
+      "possibleCause": "CTE 차이 또는 경화 수축의 조합",
+      "inspection": "지지 조건과 온도를 고정해 Shadow moiré를 비교한다."
+    },
+    {
+      "stateId": "E004-04",
+      "title": "Convex",
+      "svgPath": "assets/E_failure/E004/E004-04.svg",
+      "observation": "윗면 중앙이 높다.",
+      "possibleCause": "재료 조합과 잔류 응력의 반대 굽힘 모멘트",
+      "inspection": "가열·냉각 중 곡률의 부호와 이력 차이를 확인한다."
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "assetId": "D006",
+  "title": "Hybrid Bonding",
+  "category": "D_bump_bonding",
+  "kind": "process sequence",
+  "relatedProcessIds": [
+    "D006"
+  ],
+  "relatedMaterialIds": [
+    "cu",
+    "diel",
+    "si"
+  ],
+  "relatedFailureIds": [
+    "E005"
+  ],
+  "description": "CMP로 표면과 Cu recess를 제어한다. 활성화·정렬 후 유전체를 먼저 접합하고 열처리로 Cu 접촉을 완성하는 대표 경로다. 접합면에 용융 Solder가 없다.",
+  "svgPath": "assets/D_bump_bonding/D006/D006.svg",
+  "pngPath": "assets/D_bump_bonding/D006/D006.png",
+  "metadataPath": "assets/D_bump_bonding/D006/metadata.json",
+  "interactiveTemplateId": "T002",
+  "interactiveTemplateIds": [
+    "T002"
+  ],
+  "reference": [
+    "HB"
+  ],
+  "sourceLocation": [
+    "Bond layer preparation, activation and annealing"
+  ],
+  "technicalAssumptions": [
+    "CMP로 표면과 Cu recess를 제어한다. 활성화·정렬 후 유전체를 먼저 접합하고 열처리로 Cu 접촉을 완성하는 대표 경로다. 접합면에 용융 Solder가 없다.",
+    "Published principles, educational section geometry."
+  ],
+  "scalePolicy": "Not to Scale",
+  "validationStatus": "Source-checked educational schematic; independent expert review pending",
+  "version": "0.1.0",
+  "revisionHistory": [
+    "0.1.0 · Initial V0 issue"
+  ],
+  "states": [
+    {
+      "stateId": "D006-01",
+      "title": "Before CMP",
+      "svgPath": "assets/D_bump_bonding/D006/D006-01.svg"
+    },
+    {
+      "stateId": "D006-02",
+      "title": "Planarized surfaces",
+      "svgPath": "assets/D_bump_bonding/D006/D006-02.svg"
+    },
+    {
+      "stateId": "D006-03",
+      "title": "Surface activation",
+      "svgPath": "assets/D_bump_bonding/D006/D006-03.svg"
+    },
+    {
+      "stateId": "D006-04",
+      "title": "Alignment",
+      "svgPath": "assets/D_bump_bonding/D006/D006-04.svg"
+    },
+    {
+      "stateId": "D006-05",
+      "title": "Dielectric prebond",
+      "svgPath": "assets/D_bump_bonding/D006/D006-05.svg"
+    },
+    {
+      "stateId": "D006-06",
+      "title": "Cu-Cu anneal",
+      "svgPath": "assets/D_bump_bonding/D006/D006-06.svg"
+    }
+  ]
+}

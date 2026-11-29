@@ -1,0 +1,97 @@
+{
+  "assetId": "B005",
+  "title": "SAP Process Sequence",
+  "category": "B_substrate_process",
+  "kind": "process sequence",
+  "relatedProcessIds": [
+    "B005"
+  ],
+  "relatedMaterialIds": [
+    "core",
+    "cu",
+    "diel",
+    "pr"
+  ],
+  "relatedFailureIds": [
+    "E003",
+    "E004"
+  ],
+  "description": "연속 Seed가 도금 전류 경로를 제공한다. Resist 개구에서 Cu를 성장시킨 뒤 Resist와 노출 Seed를 차례로 제거해 회로를 분리한다. 마지막은 완성 단면 확인이다.",
+  "svgPath": "assets/B_substrate_process/B005/B005.svg",
+  "pngPath": "assets/B_substrate_process/B005/B005.png",
+  "metadataPath": "assets/B_substrate_process/B005/metadata.json",
+  "interactiveTemplateId": "T002",
+  "interactiveTemplateIds": [
+    "T002"
+  ],
+  "reference": [
+    "M7",
+    "PCB"
+  ],
+  "sourceLocation": [
+    "Ch. 7, PDF pp. 263, 274, organic build-up and SAP",
+    "Laser drilling, desmear and Cu filling"
+  ],
+  "technicalAssumptions": [
+    "연속 Seed가 도금 전류 경로를 제공한다. Resist 개구에서 Cu를 성장시킨 뒤 Resist와 노출 Seed를 차례로 제거해 회로를 분리한다. 마지막은 완성 단면 확인이다.",
+    "Published principles, educational section geometry."
+  ],
+  "scalePolicy": "Not to Scale",
+  "validationStatus": "Source-checked educational schematic; independent expert review pending",
+  "version": "0.1.0",
+  "revisionHistory": [
+    "0.1.0 · Initial V0 issue"
+  ],
+  "states": [
+    {
+      "stateId": "B005-01",
+      "title": "Dielectric preparation",
+      "svgPath": "assets/B_substrate_process/B005/B005-01.svg"
+    },
+    {
+      "stateId": "B005-02",
+      "title": "Via formation",
+      "svgPath": "assets/B_substrate_process/B005/B005-02.svg"
+    },
+    {
+      "stateId": "B005-03",
+      "title": "Desmear",
+      "svgPath": "assets/B_substrate_process/B005/B005-03.svg"
+    },
+    {
+      "stateId": "B005-04",
+      "title": "Seed formation",
+      "svgPath": "assets/B_substrate_process/B005/B005-04.svg"
+    },
+    {
+      "stateId": "B005-05",
+      "title": "Photoresist lamination",
+      "svgPath": "assets/B_substrate_process/B005/B005-05.svg"
+    },
+    {
+      "stateId": "B005-06",
+      "title": "Exposure and development",
+      "svgPath": "assets/B_substrate_process/B005/B005-06.svg"
+    },
+    {
+      "stateId": "B005-07",
+      "title": "Cu electroplating",
+      "svgPath": "assets/B_substrate_process/B005/B005-07.svg"
+    },
+    {
+      "stateId": "B005-08",
+      "title": "Resist stripping",
+      "svgPath": "assets/B_substrate_process/B005/B005-08.svg"
+    },
+    {
+      "stateId": "B005-09",
+      "title": "Seed etching",
+      "svgPath": "assets/B_substrate_process/B005/B005-09.svg"
+    },
+    {
+      "stateId": "B005-10",
+      "title": "Final copper pattern",
+      "svgPath": "assets/B_substrate_process/B005/B005-10.svg"
+    }
+  ]
+}

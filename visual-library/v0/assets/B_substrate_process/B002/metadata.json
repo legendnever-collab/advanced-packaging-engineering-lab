@@ -1,0 +1,60 @@
+{
+  "assetId": "B002",
+  "title": "Vacuum Lamination",
+  "category": "B_substrate_process",
+  "kind": "process sequence",
+  "relatedProcessIds": [
+    "B002"
+  ],
+  "relatedMaterialIds": [
+    "bar",
+    "core",
+    "cu",
+    "diel"
+  ],
+  "relatedFailureIds": [
+    "E003",
+    "E004"
+  ],
+  "description": "진공에서 적층한 Film이 열·압력에 의해 Cu 단차 사이로 흐른다. 가교가 진행되면 흐름이 제한된다. 온도와 압력의 적용 구간은 겹칠 수 있다.",
+  "svgPath": "assets/B_substrate_process/B002/B002.svg",
+  "pngPath": "assets/B_substrate_process/B002/B002.png",
+  "metadataPath": "assets/B_substrate_process/B002/metadata.json",
+  "interactiveTemplateId": "T002",
+  "interactiveTemplateIds": [
+    "T002"
+  ],
+  "reference": [
+    "M7"
+  ],
+  "sourceLocation": [
+    "Ch. 7, PDF pp. 263, 274, organic build-up and SAP"
+  ],
+  "technicalAssumptions": [
+    "진공에서 적층한 Film이 열·압력에 의해 Cu 단차 사이로 흐른다. 가교가 진행되면 흐름이 제한된다. 온도와 압력의 적용 구간은 겹칠 수 있다.",
+    "Published principles, educational section geometry."
+  ],
+  "scalePolicy": "Not to Scale",
+  "validationStatus": "Source-checked educational schematic; independent expert review pending",
+  "version": "0.1.0",
+  "revisionHistory": [
+    "0.1.0 · Initial V0 issue"
+  ],
+  "states": [
+    {
+      "stateId": "B002-01",
+      "title": "Vacuum lay-up",
+      "svgPath": "assets/B_substrate_process/B002/B002-01.svg"
+    },
+    {
+      "stateId": "B002-02",
+      "title": "Heat and press",
+      "svgPath": "assets/B_substrate_process/B002/B002-02.svg"
+    },
+    {
+      "stateId": "B002-03",
+      "title": "Cure",
+      "svgPath": "assets/B_substrate_process/B002/B002-03.svg"
+    }
+  ]
+}

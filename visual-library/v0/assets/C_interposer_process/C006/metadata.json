@@ -1,0 +1,82 @@
+{
+  "assetId": "C006",
+  "title": "Double-sided RDL Process",
+  "category": "C_interposer_process",
+  "kind": "process sequence",
+  "relatedProcessIds": [
+    "C006"
+  ],
+  "relatedMaterialIds": [
+    "cu",
+    "diel",
+    "glass",
+    "pr"
+  ],
+  "relatedFailureIds": [
+    "E001",
+    "E002"
+  ],
+  "description": "TGV 단부를 노출하고 Seed와 Resist를 이용해 배선을 형성한다. 다음 층의 Via는 앞 층의 RDL에 착지한다. 상하 단면은 접속 구조를 비교하기 위한 대칭 예시다.",
+  "svgPath": "assets/C_interposer_process/C006/C006.svg",
+  "pngPath": "assets/C_interposer_process/C006/C006.png",
+  "metadataPath": "assets/C_interposer_process/C006/metadata.json",
+  "interactiveTemplateId": "T002",
+  "interactiveTemplateIds": [
+    "T002"
+  ],
+  "reference": [
+    "G",
+    "M7"
+  ],
+  "sourceLocation": [
+    "§2 TGV, metallization and RDL",
+    "Ch. 7, PDF pp. 263, 274, organic build-up and SAP"
+  ],
+  "technicalAssumptions": [
+    "TGV 단부를 노출하고 Seed와 Resist를 이용해 배선을 형성한다. 다음 층의 Via는 앞 층의 RDL에 착지한다. 상하 단면은 접속 구조를 비교하기 위한 대칭 예시다.",
+    "Published principles, educational section geometry."
+  ],
+  "scalePolicy": "Not to Scale",
+  "validationStatus": "Source-checked educational schematic; independent expert review pending",
+  "version": "0.1.0",
+  "revisionHistory": [
+    "0.1.0 · Initial V0 issue"
+  ],
+  "states": [
+    {
+      "stateId": "C006-01",
+      "title": "Dielectric lamination",
+      "svgPath": "assets/C_interposer_process/C006/C006-01.svg"
+    },
+    {
+      "stateId": "C006-02",
+      "title": "Via opening",
+      "svgPath": "assets/C_interposer_process/C006/C006-02.svg"
+    },
+    {
+      "stateId": "C006-03",
+      "title": "Seed formation",
+      "svgPath": "assets/C_interposer_process/C006/C006-03.svg"
+    },
+    {
+      "stateId": "C006-04",
+      "title": "Lithography",
+      "svgPath": "assets/C_interposer_process/C006/C006-04.svg"
+    },
+    {
+      "stateId": "C006-05",
+      "title": "Cu plating",
+      "svgPath": "assets/C_interposer_process/C006/C006-05.svg"
+    },
+    {
+      "stateId": "C006-06",
+      "title": "Strip and seed etch",
+      "svgPath": "assets/C_interposer_process/C006/C006-06.svg"
+    },
+    {
+      "stateId": "C006-07",
+      "title": "Additional build-up",
+      "svgPath": "assets/C_interposer_process/C006/C006-07.svg"
+    }
+  ]
+}

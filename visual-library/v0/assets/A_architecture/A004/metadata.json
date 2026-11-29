@@ -1,0 +1,54 @@
+{
+  "assetId": "A004",
+  "title": "2.5D Silicon Interposer Package",
+  "category": "A_architecture",
+  "kind": "cross-section",
+  "relatedProcessIds": [
+    "C007",
+    "D005"
+  ],
+  "relatedMaterialIds": [
+    "core",
+    "cu",
+    "diel",
+    "si",
+    "solder"
+  ],
+  "relatedFailureIds": [
+    "E004",
+    "E005"
+  ],
+  "description": "Logic과 HBM이 Microbump로 공통 Interposer에 접속한다. 절연된 TSV가 상부 배선을 하부 Package substrate로 인출한다. HBM 내부 배선은 생략했다.",
+  "svgPath": "assets/A_architecture/A004/A004.svg",
+  "pngPath": "assets/A_architecture/A004/A004.png",
+  "metadataPath": "assets/A_architecture/A004/metadata.json",
+  "interactiveTemplateId": "T001",
+  "interactiveTemplateIds": [
+    "T001"
+  ],
+  "reference": [
+    "F",
+    "G"
+  ],
+  "sourceLocation": [
+    "PDF pp. 7–10, Package types and Advanced-package components",
+    "§2 TGV, metallization and RDL"
+  ],
+  "technicalAssumptions": [
+    "Logic과 HBM이 Microbump로 공통 Interposer에 접속한다. 절연된 TSV가 상부 배선을 하부 Package substrate로 인출한다. HBM 내부 배선은 생략했다.",
+    "Published principles, educational section geometry."
+  ],
+  "scalePolicy": "Not to Scale",
+  "validationStatus": "Source-checked educational schematic; independent expert review pending",
+  "version": "0.1.0",
+  "revisionHistory": [
+    "0.1.0 · Initial V0 issue"
+  ],
+  "states": [
+    {
+      "stateId": "A004-01",
+      "title": "Logic and HBM",
+      "svgPath": "assets/A_architecture/A004/A004-01.svg"
+    }
+  ]
+}

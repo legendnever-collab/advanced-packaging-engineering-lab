@@ -1,0 +1,61 @@
+{
+  "assetId": "B006",
+  "title": "Subtractive vs SAP vs mSAP",
+  "category": "B_substrate_process",
+  "kind": "process sequence",
+  "relatedProcessIds": [
+    "B006"
+  ],
+  "relatedMaterialIds": [
+    "cu",
+    "diel",
+    "pr"
+  ],
+  "relatedFailureIds": [
+    "E003",
+    "E004"
+  ],
+  "description": "왼쪽은 Resist가 보호하는 Foil을 남긴다. 가운데는 얇은 Seed, 오른쪽은 얇은 Cu foil에서 도금을 시작한다. 제거할 Cu가 두꺼우면 측면 식각 관리 부담이 커진다. 경사는 정성 예시다.",
+  "svgPath": "assets/B_substrate_process/B006/B006.svg",
+  "pngPath": "assets/B_substrate_process/B006/B006.png",
+  "metadataPath": "assets/B_substrate_process/B006/metadata.json",
+  "interactiveTemplateId": "T002",
+  "interactiveTemplateIds": [
+    "T002"
+  ],
+  "reference": [
+    "MS",
+    "M8"
+  ],
+  "sourceLocation": [
+    "Modified semi-additive process flow",
+    "Ch. 8, PDF p. 296, Cu foil and PCB"
+  ],
+  "technicalAssumptions": [
+    "왼쪽은 Resist가 보호하는 Foil을 남긴다. 가운데는 얇은 Seed, 오른쪽은 얇은 Cu foil에서 도금을 시작한다. 제거할 Cu가 두꺼우면 측면 식각 관리 부담이 커진다. 경사는 정성 예시다.",
+    "Published principles, educational section geometry."
+  ],
+  "scalePolicy": "Not to Scale",
+  "validationStatus": "Source-checked educational schematic; independent expert review pending",
+  "version": "0.1.0",
+  "revisionHistory": [
+    "0.1.0 · Initial V0 issue"
+  ],
+  "states": [
+    {
+      "stateId": "B006-01",
+      "title": "Starting conductor",
+      "svgPath": "assets/B_substrate_process/B006/B006-01.svg"
+    },
+    {
+      "stateId": "B006-02",
+      "title": "Pattern definition",
+      "svgPath": "assets/B_substrate_process/B006/B006-02.svg"
+    },
+    {
+      "stateId": "B006-03",
+      "title": "Isolated traces",
+      "svgPath": "assets/B_substrate_process/B006/B006-03.svg"
+    }
+  ]
+}

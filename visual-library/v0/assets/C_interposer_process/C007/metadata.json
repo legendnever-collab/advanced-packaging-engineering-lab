@@ -1,0 +1,60 @@
+{
+  "assetId": "C007",
+  "title": "Silicon TSV vs Glass TGV",
+  "category": "C_interposer_process",
+  "kind": "route comparison",
+  "relatedProcessIds": [
+    "C007"
+  ],
+  "relatedMaterialIds": [
+    "bar",
+    "cu",
+    "diel",
+    "glass",
+    "si"
+  ],
+  "relatedFailureIds": [
+    "E001",
+    "E002"
+  ],
+  "description": "Si의 대표 Cu TSV는 DRIE로 형성하고 절연 Liner와 확산 Barrier를 사용한다. Glass는 자체 절연성이 있으나 접착층이나 Barrier가 필요할 수 있다. C002·C003은 서로 다른 Glass 개구 경로다.",
+  "svgPath": "assets/C_interposer_process/C007/C007.svg",
+  "pngPath": "assets/C_interposer_process/C007/C007.png",
+  "metadataPath": "assets/C_interposer_process/C007/metadata.json",
+  "interactiveTemplateId": "T003",
+  "interactiveTemplateIds": [
+    "T003"
+  ],
+  "reference": [
+    "G",
+    "TGV",
+    "F"
+  ],
+  "sourceLocation": [
+    "§2 TGV, metallization and RDL",
+    "Via formation, seed, Cu filling and defects",
+    "PDF pp. 7–10, Package types and Advanced-package components"
+  ],
+  "technicalAssumptions": [
+    "Si의 대표 Cu TSV는 DRIE로 형성하고 절연 Liner와 확산 Barrier를 사용한다. Glass는 자체 절연성이 있으나 접착층이나 Barrier가 필요할 수 있다. C002·C003은 서로 다른 Glass 개구 경로다.",
+    "Published principles, educational section geometry."
+  ],
+  "scalePolicy": "Not to Scale",
+  "validationStatus": "Source-checked educational schematic; independent expert review pending",
+  "version": "0.1.0",
+  "revisionHistory": [
+    "0.1.0 · Initial V0 issue"
+  ],
+  "states": [
+    {
+      "stateId": "C007-01",
+      "title": "Insulated Si TSV",
+      "svgPath": "assets/C_interposer_process/C007/C007-01.svg"
+    },
+    {
+      "stateId": "C007-02",
+      "title": "Glass TGV",
+      "svgPath": "assets/C_interposer_process/C007/C007-02.svg"
+    }
+  ]
+}

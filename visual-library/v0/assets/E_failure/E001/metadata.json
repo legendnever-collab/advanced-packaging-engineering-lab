@@ -1,0 +1,85 @@
+{
+  "assetId": "E001",
+  "title": "TGV Copper Void and Seam",
+  "category": "E_failure",
+  "kind": "failure comparison",
+  "relatedProcessIds": [
+    "C004",
+    "C005"
+  ],
+  "relatedMaterialIds": [
+    "bar",
+    "cu",
+    "glass",
+    "void"
+  ],
+  "relatedFailureIds": [
+    "E001"
+  ],
+  "description": "Seed 불연속, 젖음 부족, 입구 조기 폐쇄가 후보 원인이다. CT로 공동을 찾고 연마 단면 또는 FIB로 벽면과 Seam을 확인한다. 도금 중단 시편을 비교하면 성장 이력을 좁힐 수 있다.",
+  "svgPath": "assets/E_failure/E001/E001.svg",
+  "pngPath": "assets/E_failure/E001/E001.png",
+  "metadataPath": "assets/E_failure/E001/metadata.json",
+  "interactiveTemplateId": "T005",
+  "interactiveTemplateIds": [
+    "T005"
+  ],
+  "reference": [
+    "TGV"
+  ],
+  "sourceLocation": [
+    "Via formation, seed, Cu filling and defects"
+  ],
+  "technicalAssumptions": [
+    "Seed 불연속, 젖음 부족, 입구 조기 폐쇄가 후보 원인이다. CT로 공동을 찾고 연마 단면 또는 FIB로 벽면과 Seam을 확인한다. 도금 중단 시편을 비교하면 성장 이력을 좁힐 수 있다.",
+    "Published principles, educational section geometry."
+  ],
+  "scalePolicy": "Not to Scale",
+  "validationStatus": "Source-checked educational schematic; independent expert review pending",
+  "version": "0.1.0",
+  "revisionHistory": [
+    "0.1.0 · Initial V0 issue"
+  ],
+  "states": [
+    {
+      "stateId": "E001-01",
+      "title": "Normal fill",
+      "svgPath": "assets/E_failure/E001/E001-01.svg",
+      "observation": "연속 충전 단면",
+      "possibleCause": "기준 시편",
+      "inspection": "연마 단면과 연속 저항을 기록한다."
+    },
+    {
+      "stateId": "E001-02",
+      "title": "Seed discontinuity",
+      "svgPath": "assets/E_failure/E001/E001-02.svg",
+      "observation": "벽면 도금이 국부적으로 비어 있다.",
+      "possibleCause": "초기 피복 누락 또는 국부 박리",
+      "inspection": "도금 전 Seed 단면과 FIB 단면을 같은 깊이에서 비교한다."
+    },
+    {
+      "stateId": "E001-03",
+      "title": "Premature closure",
+      "svgPath": "assets/E_failure/E001/E001-03.svg",
+      "observation": "입구 안쪽에 공동이 갇혀 있다.",
+      "possibleCause": "입구 근처 우선 성장 또는 수송 제한",
+      "inspection": "도금 중단 시편의 입구와 중앙 성장 두께를 비교한다."
+    },
+    {
+      "stateId": "E001-04",
+      "title": "Internal void",
+      "svgPath": "assets/E_failure/E001/E001-04.svg",
+      "observation": "Cu 내부에 독립된 공동이 있다.",
+      "possibleCause": "기포 포획, 젖음 부족 또는 조기 폐쇄",
+      "inspection": "CT의 공동 위치를 단면과 대조한다."
+    },
+    {
+      "stateId": "E001-05",
+      "title": "Center seam",
+      "svgPath": "assets/E_failure/E001/E001-05.svg",
+      "observation": "중앙에 가는 합류선이 보인다.",
+      "possibleCause": "성장 전면 합류 시 접합 불완전 가능성",
+      "inspection": "서로 다른 절단 방향에서 고배율 단면을 확인한다."
+    }
+  ]
+}
