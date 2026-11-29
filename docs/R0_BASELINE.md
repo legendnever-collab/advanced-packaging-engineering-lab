@@ -18,7 +18,7 @@
 - Node 24.22.3에서 TypeScript, Production Build, Knowledge·Asset 참조, 계산 모델 시험 6건 통과. 작업 환경에 설치된 고정 버전 의존성을 사용했다. Standalone HTML을 재생성해 전달본과 바이트 단위로 대조했다.
 - Chrome의 1440 × 900, 390 × 844, 360 × 800에서 기존 Browser suite를 실행해 각각 146, 152, 152개 Assertion 통과. 메뉴, Asset Rendering, Glass Interposer 전후 6단계, Calculator, Glossary, Failure 경로를 포함한다. M0 보고서에 기록된 수치와 일치하며 R0에서 별도로 재실행했다.
 - V0 SVG 14개 원본 바이트 일치. M0 6개 SVG를 Template에서 재생성해 모두 바이트 일치. 사용된 20개 SVG는 Inkscape로 렌더링했고 기존 PNG 20개를 디코딩했다. V0 Gallery 및 Template 5종의 기존 Controller 테스트를 별도로 재실행했다.
-- Android/iOS 실기기, Safari, 독립 Packaging 전문가의 검토는 기존 미검증 범위다. 원격 배포본 비교는 Private 등록 뒤 원격 Commit·Tree·재빌드 SHA 비교로 완료한다.
+- Android/iOS 실기기, Safari, 독립 Packaging 전문가의 검토는 기존 미검증 범위다. GitHub 등록 뒤 원격 Commit·Tree·재빌드 SHA를 비교한다.
 
 ## 브랜치 운영
 
@@ -30,4 +30,4 @@
 | Illustration | `v1/package-stackup` | `visual-library/`의 새 버전, 도면과 Template | Asset ID, Revision, 기준면, 참고 자료와 검증 상태를 넘긴다. |
 | 통합 | 각 Workstream PR을 `main`에 반영 | V1에서 승인된 State만 Application에 연결 | 바뀐 ID 경로와 단면 순서를 Browser에서 확인한다. |
 
-현재 앱은 `illustrations/`의 승인된 사본을 빌드한다. `visual-library/v0/`는 원본 Pack 기준이며 `m0-review`에 있는 앱 사본과 바이트 대조가 가능하다. 기존 원격 README의 초기 Commit과 M0 Commit은 병합의 두 부모 계통에서 추적 가능하다. GitHub 등록 직전에 Visibility와 최신 `main`을 재확인하고 일반 fast-forward Push로 두 이력을 보존한다.
+현재 앱은 `illustrations/`의 승인된 사본을 빌드한다. `visual-library/v0/`는 원본 Pack 기준이며 `m0-review`에 있는 앱 사본과 바이트 대조가 가능하다. 기존 원격 README의 초기 Commit과 M0 Commit은 병합의 두 부모 계통에서 추적 가능하다. 사용자 승인에 따라 공개 가능한 R0 기준선을 Public GitHub에 등록한다. 사내 데이터를 추가하기 전에 Private 전환을 확인한다. 등록 시 최신 `main`을 확인하고 일반 fast-forward Push로 두 이력을 보존한다.

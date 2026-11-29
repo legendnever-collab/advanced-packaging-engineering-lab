@@ -1,6 +1,6 @@
 # APEL V1 · Package Architecture 및 Product Stack-up
 
-추천 모델 Astra Work. 시작 기준은 R0에 등록할 [V0 0.1.0](../visual-library/v0/README.md)이다. 승인된 Private `main`에서 `v1/package-stackup`을 분기한다. 로컬 작업이 필요한 경우 R0 Git Bundle의 `r0-review`를 기준으로 삼는다.
+추천 모델 Astra Work. 시작 기준은 R0에 등록할 [V0 0.1.0](../visual-library/v0/README.md)이다. R0가 등록된 `main`에서 `v1/package-stackup`을 분기한다. 로컬 작업이 필요한 경우 R0 Git Bundle의 `r0-review`를 기준으로 삼는다.
 
 1. [원본 V1 Work Order](../visual-library/v0/V1_WORK_ORDER.md)를 적용한다. A005 Glass Interposer와 A006 Glass Core에서 Die–Board 경로, Glass의 임무, Interposer–Substrate 접합 계면을 표시한다.
 2. HDI stacked/staggered, FC-BGA core/coreless, 2.5D full interposer/embedded bridge 및 Glass interposer/Glass core 구조를 공개 근거로 확인한다. 필요한 구조부터 A007 이후 ID를 배정하고 각 구조에 조립 단면과 Via–Pad 확대도를 제공한다.
