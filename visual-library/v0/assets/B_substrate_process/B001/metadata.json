@@ -1,0 +1,47 @@
+{
+  "assetId": "B001",
+  "title": "Copper Clad Laminate",
+  "category": "B_substrate_process",
+  "kind": "cross-section",
+  "relatedProcessIds": [
+    "B001"
+  ],
+  "relatedMaterialIds": [
+    "core",
+    "cu",
+    "glass"
+  ],
+  "relatedFailureIds": [
+    "E003",
+    "E004"
+  ],
+  "description": "양면 Cu foil 사이에 Glass fiber와 Resin 복합재가 있다. 단면의 타원은 섬유 다발이며 직조 방향과 함량은 단순화했다.",
+  "svgPath": "assets/B_substrate_process/B001/B001.svg",
+  "pngPath": "assets/B_substrate_process/B001/B001.png",
+  "metadataPath": "assets/B_substrate_process/B001/metadata.json",
+  "interactiveTemplateId": null,
+  "interactiveTemplateIds": [],
+  "reference": [
+    "M8"
+  ],
+  "sourceLocation": [
+    "Ch. 8, PDF p. 296, Cu foil and PCB"
+  ],
+  "technicalAssumptions": [
+    "양면 Cu foil 사이에 Glass fiber와 Resin 복합재가 있다. 단면의 타원은 섬유 다발이며 직조 방향과 함량은 단순화했다.",
+    "Published principles, educational section geometry."
+  ],
+  "scalePolicy": "Not to Scale",
+  "validationStatus": "Source-checked educational schematic; independent expert review pending",
+  "version": "0.1.0",
+  "revisionHistory": [
+    "0.1.0 · Initial V0 issue"
+  ],
+  "states": [
+    {
+      "stateId": "B001-01",
+      "title": "Reinforced core",
+      "svgPath": "assets/B_substrate_process/B001/B001-01.svg"
+    }
+  ]
+}

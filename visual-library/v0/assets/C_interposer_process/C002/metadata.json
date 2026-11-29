@@ -1,0 +1,59 @@
+{
+  "assetId": "C002",
+  "title": "Laser Direct Ablation for TGV",
+  "category": "C_interposer_process",
+  "kind": "process sequence",
+  "relatedProcessIds": [
+    "C002"
+  ],
+  "relatedMaterialIds": [
+    "glass",
+    "laser"
+  ],
+  "relatedFailureIds": [
+    "E001",
+    "E002"
+  ],
+  "description": "조사 중 Glass가 직접 제거된다. Rim 재응고물과 열영향부가 생길 수 있으며 정도는 Pulse와 재료에 의존한다.",
+  "svgPath": "assets/C_interposer_process/C002/C002.svg",
+  "pngPath": "assets/C_interposer_process/C002/C002.png",
+  "metadataPath": "assets/C_interposer_process/C002/metadata.json",
+  "interactiveTemplateId": "T002",
+  "interactiveTemplateIds": [
+    "T002",
+    "T003"
+  ],
+  "reference": [
+    "TGV"
+  ],
+  "sourceLocation": [
+    "Via formation, seed, Cu filling and defects"
+  ],
+  "technicalAssumptions": [
+    "조사 중 Glass가 직접 제거된다. Rim 재응고물과 열영향부가 생길 수 있으며 정도는 Pulse와 재료에 의존한다.",
+    "Published principles, educational section geometry."
+  ],
+  "scalePolicy": "Not to Scale",
+  "validationStatus": "Source-checked educational schematic; independent expert review pending",
+  "version": "0.1.0",
+  "revisionHistory": [
+    "0.1.0 · Initial V0 issue"
+  ],
+  "states": [
+    {
+      "stateId": "C002-01",
+      "title": "Irradiation",
+      "svgPath": "assets/C_interposer_process/C002/C002-01.svg"
+    },
+    {
+      "stateId": "C002-02",
+      "title": "Blind cavity",
+      "svgPath": "assets/C_interposer_process/C002/C002-02.svg"
+    },
+    {
+      "stateId": "C002-03",
+      "title": "Breakthrough",
+      "svgPath": "assets/C_interposer_process/C002/C002-03.svg"
+    }
+  ]
+}

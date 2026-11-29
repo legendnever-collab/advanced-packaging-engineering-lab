@@ -1,0 +1,61 @@
+{
+  "assetId": "D004",
+  "title": "Substrate Solder on Pad",
+  "category": "D_bump_bonding",
+  "kind": "process sequence",
+  "relatedProcessIds": [
+    "D004"
+  ],
+  "relatedMaterialIds": [
+    "core",
+    "cu",
+    "gold",
+    "mask",
+    "solder"
+  ],
+  "relatedFailureIds": [
+    "E005"
+  ],
+  "description": "Substrate pad의 Finish 위에 Solder를 공급하고 Reflow한다. 높이는 Finish 면에서 정점까지 측정한다. 공급량과 젖음 면적이 함께 형상에 영향을 준다.",
+  "svgPath": "assets/D_bump_bonding/D004/D004.svg",
+  "pngPath": "assets/D_bump_bonding/D004/D004.png",
+  "metadataPath": "assets/D_bump_bonding/D004/metadata.json",
+  "interactiveTemplateId": "T002",
+  "interactiveTemplateIds": [
+    "T002",
+    "T004"
+  ],
+  "reference": [
+    "PRINT"
+  ],
+  "sourceLocation": [
+    "§4.1 stencil printing of solder paste; deposition principle"
+  ],
+  "technicalAssumptions": [
+    "Substrate pad의 Finish 위에 Solder를 공급하고 Reflow한다. 높이는 Finish 면에서 정점까지 측정한다. 공급량과 젖음 면적이 함께 형상에 영향을 준다.",
+    "Published principles, educational section geometry."
+  ],
+  "scalePolicy": "Not to Scale",
+  "validationStatus": "Source-checked educational schematic; independent expert review pending",
+  "version": "0.1.0",
+  "revisionHistory": [
+    "0.1.0 · Initial V0 issue"
+  ],
+  "states": [
+    {
+      "stateId": "D004-01",
+      "title": "Finished pad",
+      "svgPath": "assets/D_bump_bonding/D004/D004-01.svg"
+    },
+    {
+      "stateId": "D004-02",
+      "title": "Solder deposit",
+      "svgPath": "assets/D_bump_bonding/D004/D004-02.svg"
+    },
+    {
+      "stateId": "D004-03",
+      "title": "Reflowed SOP",
+      "svgPath": "assets/D_bump_bonding/D004/D004-03.svg"
+    }
+  ]
+}

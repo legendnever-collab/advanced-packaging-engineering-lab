@@ -1,0 +1,62 @@
+{
+  "assetId": "B003",
+  "title": "Laser Microvia Formation",
+  "category": "B_substrate_process",
+  "kind": "process sequence",
+  "relatedProcessIds": [
+    "B003"
+  ],
+  "relatedMaterialIds": [
+    "core",
+    "cu",
+    "diel",
+    "laser"
+  ],
+  "relatedFailureIds": [
+    "E003",
+    "E004"
+  ],
+  "description": "Dielectric을 국부 제거해 Cu pad를 노출한다. Taper와 바닥 잔사는 재료 및 조사 조건에 의존하며 과도한 조사는 Target을 손상시킬 수 있다.",
+  "svgPath": "assets/B_substrate_process/B003/B003.svg",
+  "pngPath": "assets/B_substrate_process/B003/B003.png",
+  "metadataPath": "assets/B_substrate_process/B003/metadata.json",
+  "interactiveTemplateId": "T002",
+  "interactiveTemplateIds": [
+    "T002"
+  ],
+  "reference": [
+    "PCB",
+    "M7"
+  ],
+  "sourceLocation": [
+    "Laser drilling, desmear and Cu filling",
+    "Ch. 7, PDF pp. 263, 274, organic build-up and SAP"
+  ],
+  "technicalAssumptions": [
+    "Dielectric을 국부 제거해 Cu pad를 노출한다. Taper와 바닥 잔사는 재료 및 조사 조건에 의존하며 과도한 조사는 Target을 손상시킬 수 있다.",
+    "Published principles, educational section geometry."
+  ],
+  "scalePolicy": "Not to Scale",
+  "validationStatus": "Source-checked educational schematic; independent expert review pending",
+  "version": "0.1.0",
+  "revisionHistory": [
+    "0.1.0 · Initial V0 issue"
+  ],
+  "states": [
+    {
+      "stateId": "B003-01",
+      "title": "Irradiation",
+      "svgPath": "assets/B_substrate_process/B003/B003-01.svg"
+    },
+    {
+      "stateId": "B003-02",
+      "title": "Partial ablation",
+      "svgPath": "assets/B_substrate_process/B003/B003-02.svg"
+    },
+    {
+      "stateId": "B003-03",
+      "title": "Target exposure",
+      "svgPath": "assets/B_substrate_process/B003/B003-03.svg"
+    }
+  ]
+}

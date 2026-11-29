@@ -1,0 +1,84 @@
+{
+  "assetId": "D003",
+  "title": "Cu Pillar Bump Formation",
+  "category": "D_bump_bonding",
+  "kind": "process sequence",
+  "relatedProcessIds": [
+    "D003"
+  ],
+  "relatedMaterialIds": [
+    "bar",
+    "cu",
+    "diel",
+    "pr",
+    "si",
+    "solder"
+  ],
+  "relatedFailureIds": [
+    "E005"
+  ],
+  "description": "Resist가 Pillar의 폭을 제한하고 도금량이 높이에 영향을 준다. Reflow에서는 Solder cap 형상이 변한다. 식각 선택비는 UBM Stack에 의존한다.",
+  "svgPath": "assets/D_bump_bonding/D003/D003.svg",
+  "pngPath": "assets/D_bump_bonding/D003/D003.png",
+  "metadataPath": "assets/D_bump_bonding/D003/metadata.json",
+  "interactiveTemplateId": "T002",
+  "interactiveTemplateIds": [
+    "T002",
+    "T004"
+  ],
+  "reference": [
+    "IMAPS",
+    "BUMP"
+  ],
+  "sourceLocation": [
+    "Process Flow and Design Goals, resist strip, seed etch, reflow",
+    "Bumping metallurgy and process routes"
+  ],
+  "technicalAssumptions": [
+    "Resist가 Pillar의 폭을 제한하고 도금량이 높이에 영향을 준다. Reflow에서는 Solder cap 형상이 변한다. 식각 선택비는 UBM Stack에 의존한다.",
+    "Published principles, educational section geometry."
+  ],
+  "scalePolicy": "Not to Scale",
+  "validationStatus": "Source-checked educational schematic; independent expert review pending",
+  "version": "0.1.0",
+  "revisionHistory": [
+    "0.1.0 · Initial V0 issue"
+  ],
+  "states": [
+    {
+      "stateId": "D003-01",
+      "title": "UBM and seed",
+      "svgPath": "assets/D_bump_bonding/D003/D003-01.svg"
+    },
+    {
+      "stateId": "D003-02",
+      "title": "Thick resist",
+      "svgPath": "assets/D_bump_bonding/D003/D003-02.svg"
+    },
+    {
+      "stateId": "D003-03",
+      "title": "Cu electroplating",
+      "svgPath": "assets/D_bump_bonding/D003/D003-03.svg"
+    },
+    {
+      "stateId": "D003-04",
+      "title": "Solder cap",
+      "svgPath": "assets/D_bump_bonding/D003/D003-04.svg"
+    },
+    {
+      "stateId": "D003-05",
+      "title": "Resist stripping",
+      "svgPath": "assets/D_bump_bonding/D003/D003-05.svg"
+    },
+    {
+      "stateId": "D003-06",
+      "title": "Seed etching",
+      "svgPath": "assets/D_bump_bonding/D003/D003-06.svg"
+    },
+    {
+      "stateId": "D003-07",
+      "title": "Reflow",
+      "svgPath": "assets/D_bump_bonding/D003/D003-07.svg"
+    }
+  ]
+}

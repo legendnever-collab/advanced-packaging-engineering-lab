@@ -1,0 +1,51 @@
+{
+  "assetId": "A001",
+  "title": "Multilayer PCB",
+  "category": "A_architecture",
+  "kind": "cross-section",
+  "relatedProcessIds": [
+    "B001",
+    "B002"
+  ],
+  "relatedMaterialIds": [
+    "core",
+    "cu",
+    "diel",
+    "mask"
+  ],
+  "relatedFailureIds": [
+    "E004",
+    "E005"
+  ],
+  "description": "PTH는 외층 사이를 관통한다. Blind via는 한 외층에서 내층에 닿고 Buried via의 양 끝은 적층 뒤 기판 내부에 위치한다.",
+  "svgPath": "assets/A_architecture/A001/A001.svg",
+  "pngPath": "assets/A_architecture/A001/A001.png",
+  "metadataPath": "assets/A_architecture/A001/metadata.json",
+  "interactiveTemplateId": "T001",
+  "interactiveTemplateIds": [
+    "T001"
+  ],
+  "reference": [
+    "M8"
+  ],
+  "sourceLocation": [
+    "Ch. 8, PDF p. 296, Cu foil and PCB"
+  ],
+  "technicalAssumptions": [
+    "PTH는 외층 사이를 관통한다. Blind via는 한 외층에서 내층에 닿고 Buried via의 양 끝은 적층 뒤 기판 내부에 위치한다.",
+    "Published principles, educational section geometry."
+  ],
+  "scalePolicy": "Not to Scale",
+  "validationStatus": "Source-checked educational schematic; independent expert review pending",
+  "version": "0.1.0",
+  "revisionHistory": [
+    "0.1.0 · Initial V0 issue"
+  ],
+  "states": [
+    {
+      "stateId": "A001-01",
+      "title": "Laminated section",
+      "svgPath": "assets/A_architecture/A001/A001-01.svg"
+    }
+  ]
+}

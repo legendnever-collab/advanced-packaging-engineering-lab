@@ -1,0 +1,28 @@
+{
+  "classification": "Educational Example",
+  "source": "M0에서 작성한 교육용 가상 입력값",
+  "formulaRef": "ref-thermal",
+  "inputs": [
+    [
+      "Cu 평균 CTE",
+      "ppm/K",
+      17
+    ],
+    [
+      "Glass 평균 CTE",
+      "ppm/K",
+      4
+    ],
+    [
+      "온도 변화 ΔT",
+      "K",
+      100
+    ],
+    [
+      "기준 길이 L₀",
+      "mm",
+      10
+    ]
+  ],
+  "scope": "등급 미지정 Cu와 Glass, 공통 초기 길이, 균일한 온도 변화, 일정한 구간 평균 CTE 및 자유 팽창을 가정한다. 열 응력, Cu protrusion, Crack probability는 이 모델의 출력 범위 밖이다."
+}

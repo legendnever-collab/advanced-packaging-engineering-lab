@@ -1,0 +1,33 @@
+import {useEffect,useState} from "react";
+import {createRoot} from "react-dom/client";
+import {Icon,Action} from "./Shared";
+import {menus,steps} from "./store";
+import {Process,Lesson} from "./pages/Process";
+import {Architecture,Failure,Decision,Intel,Glossary} from "./pages/Knowledge";
+import {Lab} from "./pages/Lab";
+import "./style.css";
+function App(){
+ const [hash,setHash]=useState(location.hash.slice(1)),[menu,setMenu]=useState(false);
+ const [raw,id=""]=hash.split("/"),page=raw||"process",current=menus.find(x=>x[0]===(page==="lesson"?"process":page));
+ useEffect(()=>{function change(){setHash(location.hash.slice(1));setMenu(false)}window.addEventListener("hashchange",change);return()=>window.removeEventListener("hashchange",change)},[]);
+ useEffect(()=>{window.scrollTo(0,0);document.title=(current?.[1]||"Technical Glossary")+" · Packaging Lab"},[page,current]);
+ useEffect(()=>{const close=(e:KeyboardEvent)=>{if(e.key==="Escape")setMenu(false)};window.addEventListener("keydown",close);return()=>window.removeEventListener("keydown",close)},[]);
+ let body;
+ switch(page){
+ case "process":body=<Process id={steps.some(s=>s.id===id)?id:"proc-tgv"}/>;break;
+ case "architecture":body=<Architecture id={id}/>;break;
+ case "lesson":body=<Lesson key={id} id={id}/>;break;
+ case "failure":body=<Failure id={id}/>;break;
+ case "decision":body=<Decision key={id} id={id}/>;break;
+ case "lab":body=<Lab/>;break;
+ case "intel":body=<Intel id={id}/>;break;
+ case "glossary":body=<Glossary/>;break;
+ default:body=<><h1>페이지를 찾을 수 없습니다.</h1><Action to="process">공정 탐색으로 이동</Action></>
+ }
+ return <>{menu&&<button className="shade" aria-label="메뉴 닫기" onClick={()=>setMenu(false)}/>}
+ <aside className={"sidebar "+(menu?"show":"")}><a href="#process/proc-tgv" className="brand" onClick={()=>setMenu(false)}><span className="brandmark"><Icon name="layers" size={28}/></span><b>Packaging Lab<small>Engineering workspace</small></b></a>
+ <div className="navlabel">WORKSPACE</div><nav aria-label="학습 메뉴">{menus.map(([key,en,ko,icon])=><a href={"#"+key} key={key} aria-current={current?.[0]===key?"page":undefined} onClick={()=>setMenu(false)}><Icon name={icon}/><span>{en}<small>{ko}</small></span></a>)}</nav>
+ <div className="sidefoot"><a href="#glossary" onClick={()=>setMenu(false)}><Icon name="book"/>Technical Glossary</a><small>Advanced Packaging Engineering Lab</small></div></aside>
+ <div className="work"><div className="topbar"><button className="hamb" aria-label="메뉴 열기" aria-expanded={menu} onClick={()=>setMenu(!menu)}><Icon name="menu"/></button><div>Workspace <span>›</span> <b>{current?.[1]||"Technical Glossary"}</b></div><a className="searchlink" href="#glossary"><Icon name="search" size={15}/>용어 검색</a></div><main>{body}</main></div></>
+}
+createRoot(document.getElementById("root")!).render(<App/>);

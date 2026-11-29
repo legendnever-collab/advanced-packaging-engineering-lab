@@ -1,0 +1,47 @@
+{
+  "assetId": "C001",
+  "title": "Glass Material and Surface Preparation",
+  "category": "C_interposer_process",
+  "kind": "cross-section",
+  "relatedProcessIds": [
+    "C001"
+  ],
+  "relatedMaterialIds": [
+    "glass"
+  ],
+  "relatedFailureIds": [
+    "E001",
+    "E002"
+  ],
+  "description": "세정 전후 Particle과 고정된 Pit를 구분하고 Edge chip을 확인한다. TTV는 지정 영역에서 최대 두께와 최소 두께의 차이다. Roughness는 국부 표면 성분으로 따로 계측한다.",
+  "svgPath": "assets/C_interposer_process/C001/C001.svg",
+  "pngPath": "assets/C_interposer_process/C001/C001.png",
+  "metadataPath": "assets/C_interposer_process/C001/metadata.json",
+  "interactiveTemplateId": null,
+  "interactiveTemplateIds": [],
+  "reference": [
+    "TTV",
+    "G"
+  ],
+  "sourceLocation": [
+    "total thickness variation",
+    "§2 TGV, metallization and RDL"
+  ],
+  "technicalAssumptions": [
+    "세정 전후 Particle과 고정된 Pit를 구분하고 Edge chip을 확인한다. TTV는 지정 영역에서 최대 두께와 최소 두께의 차이다. Roughness는 국부 표면 성분으로 따로 계측한다.",
+    "Published principles, educational section geometry."
+  ],
+  "scalePolicy": "Not to Scale",
+  "validationStatus": "Source-checked educational schematic; independent expert review pending",
+  "version": "0.1.0",
+  "revisionHistory": [
+    "0.1.0 · Initial V0 issue"
+  ],
+  "states": [
+    {
+      "stateId": "C001-01",
+      "title": "Incoming inspection",
+      "svgPath": "assets/C_interposer_process/C001/C001-01.svg"
+    }
+  ]
+}

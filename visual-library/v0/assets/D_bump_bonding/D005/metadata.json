@@ -1,0 +1,69 @@
+{
+  "assetId": "D005",
+  "title": "Microbump Thermocompression Bonding",
+  "category": "D_bump_bonding",
+  "kind": "process sequence",
+  "relatedProcessIds": [
+    "D005"
+  ],
+  "relatedMaterialIds": [
+    "bar",
+    "core",
+    "cu",
+    "si",
+    "solder",
+    "uf"
+  ],
+  "relatedFailureIds": [
+    "E005"
+  ],
+  "description": "Head가 정렬된 Bump에 하중과 열을 가해 접합한다. Cu와 Solder 계면에 IMC가 성장한다. 접합 후 Capillary underfill 경로를 택했으며 NCF 선적용 경로도 있다.",
+  "svgPath": "assets/D_bump_bonding/D005/D005.svg",
+  "pngPath": "assets/D_bump_bonding/D005/D005.png",
+  "metadataPath": "assets/D_bump_bonding/D005/metadata.json",
+  "interactiveTemplateId": "T002",
+  "interactiveTemplateIds": [
+    "T002",
+    "T004"
+  ],
+  "reference": [
+    "TCB",
+    "MAT"
+  ],
+  "sourceLocation": [
+    "Microbump assembly process; TCB and CUF",
+    "Ch. 5 solder; Ch. 9 underfills, PDF p. 323 interfacial separation"
+  ],
+  "technicalAssumptions": [
+    "Head가 정렬된 Bump에 하중과 열을 가해 접합한다. Cu와 Solder 계면에 IMC가 성장한다. 접합 후 Capillary underfill 경로를 택했으며 NCF 선적용 경로도 있다.",
+    "Published principles, educational section geometry."
+  ],
+  "scalePolicy": "Not to Scale",
+  "validationStatus": "Source-checked educational schematic; independent expert review pending",
+  "version": "0.1.0",
+  "revisionHistory": [
+    "0.1.0 · Initial V0 issue"
+  ],
+  "states": [
+    {
+      "stateId": "D005-01",
+      "title": "Alignment",
+      "svgPath": "assets/D_bump_bonding/D005/D005-01.svg"
+    },
+    {
+      "stateId": "D005-02",
+      "title": "First contact",
+      "svgPath": "assets/D_bump_bonding/D005/D005-02.svg"
+    },
+    {
+      "stateId": "D005-03",
+      "title": "Heat and compression",
+      "svgPath": "assets/D_bump_bonding/D005/D005-03.svg"
+    },
+    {
+      "stateId": "D005-04",
+      "title": "Capillary underfill",
+      "svgPath": "assets/D_bump_bonding/D005/D005-04.svg"
+    }
+  ]
+}

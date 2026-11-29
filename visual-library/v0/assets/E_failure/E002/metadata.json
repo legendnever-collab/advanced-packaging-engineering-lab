@@ -1,0 +1,76 @@
+{
+  "assetId": "E002",
+  "title": "Glass Microcrack",
+  "category": "E_failure",
+  "kind": "failure comparison",
+  "relatedProcessIds": [
+    "C002",
+    "C005"
+  ],
+  "relatedMaterialIds": [
+    "crack",
+    "cu",
+    "glass"
+  ],
+  "relatedFailureIds": [
+    "E002"
+  ],
+  "description": "Laser 가공, 절단·취급, Cu와 Glass의 CTE 차이가 후보 원인이다. 투과 광학 검사로 기점을 찾고 열사이클 전후 동일 위치를 비교한 뒤 단면으로 깊이를 확인한다.",
+  "svgPath": "assets/E_failure/E002/E002.svg",
+  "pngPath": "assets/E_failure/E002/E002.png",
+  "metadataPath": "assets/E_failure/E002/metadata.json",
+  "interactiveTemplateId": "T005",
+  "interactiveTemplateIds": [
+    "T005"
+  ],
+  "reference": [
+    "TGV"
+  ],
+  "sourceLocation": [
+    "Via formation, seed, Cu filling and defects"
+  ],
+  "technicalAssumptions": [
+    "Laser 가공, 절단·취급, Cu와 Glass의 CTE 차이가 후보 원인이다. 투과 광학 검사로 기점을 찾고 열사이클 전후 동일 위치를 비교한 뒤 단면으로 깊이를 확인한다.",
+    "Published principles, educational section geometry."
+  ],
+  "scalePolicy": "Not to Scale",
+  "validationStatus": "Source-checked educational schematic; independent expert review pending",
+  "version": "0.1.0",
+  "revisionHistory": [
+    "0.1.0 · Initial V0 issue"
+  ],
+  "states": [
+    {
+      "stateId": "E002-01",
+      "title": "Intact glass",
+      "svgPath": "assets/E_failure/E002/E002-01.svg",
+      "observation": "Glass에 가시적 균열이 없는 기준 단면",
+      "possibleCause": "기준 시편",
+      "inspection": "열사이클 전 동일 위치 이미지를 기록한다."
+    },
+    {
+      "stateId": "E002-02",
+      "title": "Laser-associated flaw",
+      "svgPath": "assets/E_failure/E002/E002-02.svg",
+      "observation": "입구 Rim 인근에 균열이 있다.",
+      "possibleCause": "Laser 가공 손상 또는 후속 열하중",
+      "inspection": "가공 직후·열처리 후 동일 Rim을 비교한다."
+    },
+    {
+      "stateId": "E002-03",
+      "title": "Edge crack",
+      "svgPath": "assets/E_failure/E002/E002-03.svg",
+      "observation": "절단면에서 안쪽으로 균열이 이어진다.",
+      "possibleCause": "Singulation 또는 취급 충격",
+      "inspection": "Edge 현미경 관찰과 절단 방향을 비교한다."
+    },
+    {
+      "stateId": "E002-04",
+      "title": "Via-wall propagation",
+      "svgPath": "assets/E_failure/E002/E002-04.svg",
+      "observation": "Cu 인접 Glass에서 균열이 연장된다.",
+      "possibleCause": "잔류 응력 또는 열팽창 차이",
+      "inspection": "열사이클 전후 동일 Via를 추적하고 단면 기점을 확인한다."
+    }
+  ]
+}

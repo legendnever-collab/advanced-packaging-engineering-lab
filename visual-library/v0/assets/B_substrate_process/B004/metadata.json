@@ -1,0 +1,61 @@
+{
+  "assetId": "B004",
+  "title": "Desmear and Surface Treatment",
+  "category": "B_substrate_process",
+  "kind": "process sequence",
+  "relatedProcessIds": [
+    "B004"
+  ],
+  "relatedMaterialIds": [
+    "core",
+    "cu",
+    "diel"
+  ],
+  "relatedFailureIds": [
+    "E003",
+    "E004"
+  ],
+  "description": "잔사를 제거해야 후속 금속이 Pad와 접촉한다. 표면 조화량은 수지와 후속 Seed 방식에 따라 달라진다.",
+  "svgPath": "assets/B_substrate_process/B004/B004.svg",
+  "pngPath": "assets/B_substrate_process/B004/B004.png",
+  "metadataPath": "assets/B_substrate_process/B004/metadata.json",
+  "interactiveTemplateId": "T002",
+  "interactiveTemplateIds": [
+    "T002"
+  ],
+  "reference": [
+    "M7",
+    "PCB"
+  ],
+  "sourceLocation": [
+    "Ch. 7, PDF pp. 263, 274, organic build-up and SAP",
+    "Laser drilling, desmear and Cu filling"
+  ],
+  "technicalAssumptions": [
+    "잔사를 제거해야 후속 금속이 Pad와 접촉한다. 표면 조화량은 수지와 후속 Seed 방식에 따라 달라진다.",
+    "Published principles, educational section geometry."
+  ],
+  "scalePolicy": "Not to Scale",
+  "validationStatus": "Source-checked educational schematic; independent expert review pending",
+  "version": "0.1.0",
+  "revisionHistory": [
+    "0.1.0 · Initial V0 issue"
+  ],
+  "states": [
+    {
+      "stateId": "B004-01",
+      "title": "Before desmear",
+      "svgPath": "assets/B_substrate_process/B004/B004-01.svg"
+    },
+    {
+      "stateId": "B004-02",
+      "title": "Cleaning",
+      "svgPath": "assets/B_substrate_process/B004/B004-02.svg"
+    },
+    {
+      "stateId": "B004-03",
+      "title": "Conditioned surface",
+      "svgPath": "assets/B_substrate_process/B004/B004-03.svg"
+    }
+  ]
+}

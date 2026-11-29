@@ -1,0 +1,62 @@
+{
+  "assetId": "A002",
+  "title": "HDI PCB",
+  "category": "A_architecture",
+  "kind": "process sequence",
+  "relatedProcessIds": [
+    "B003",
+    "B005"
+  ],
+  "relatedMaterialIds": [
+    "core",
+    "cu",
+    "diel"
+  ],
+  "relatedFailureIds": [
+    "E004",
+    "E005"
+  ],
+  "description": "왼쪽은 채운 Microvia 위에 다음 Via를 정렬한다. 오른쪽은 Landing pad에서 옆으로 배선해 다음 Via를 연결한다. 각 상태는 적층·개구·도금을 묶은 단면이다.",
+  "svgPath": "assets/A_architecture/A002/A002.svg",
+  "pngPath": "assets/A_architecture/A002/A002.png",
+  "metadataPath": "assets/A_architecture/A002/metadata.json",
+  "interactiveTemplateId": "T001",
+  "interactiveTemplateIds": [
+    "T001"
+  ],
+  "reference": [
+    "M7",
+    "PCB"
+  ],
+  "sourceLocation": [
+    "Ch. 7, PDF pp. 263, 274, organic build-up and SAP",
+    "Laser drilling, desmear and Cu filling"
+  ],
+  "technicalAssumptions": [
+    "왼쪽은 채운 Microvia 위에 다음 Via를 정렬한다. 오른쪽은 Landing pad에서 옆으로 배선해 다음 Via를 연결한다. 각 상태는 적층·개구·도금을 묶은 단면이다.",
+    "Published principles, educational section geometry."
+  ],
+  "scalePolicy": "Not to Scale",
+  "validationStatus": "Source-checked educational schematic; independent expert review pending",
+  "version": "0.1.0",
+  "revisionHistory": [
+    "0.1.0 · Initial V0 issue"
+  ],
+  "states": [
+    {
+      "stateId": "A002-01",
+      "title": "First build-up",
+      "svgPath": "assets/A_architecture/A002/A002-01.svg"
+    },
+    {
+      "stateId": "A002-02",
+      "title": "Second build-up",
+      "svgPath": "assets/A_architecture/A002/A002-02.svg"
+    },
+    {
+      "stateId": "A002-03",
+      "title": "Third build-up",
+      "svgPath": "assets/A_architecture/A002/A002-03.svg"
+    }
+  ]
+}

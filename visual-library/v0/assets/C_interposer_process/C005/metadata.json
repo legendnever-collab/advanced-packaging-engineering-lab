@@ -1,0 +1,59 @@
+{
+  "assetId": "C005",
+  "title": "TGV Copper Electroplating",
+  "category": "C_interposer_process",
+  "kind": "route comparison",
+  "relatedProcessIds": [
+    "C005"
+  ],
+  "relatedMaterialIds": [
+    "bar",
+    "cu",
+    "glass"
+  ],
+  "relatedFailureIds": [
+    "E001",
+    "E002"
+  ],
+  "description": "용해성 Cu 양극을 사용한 예다. 음극 Seed에서 Cu 이온이 환원된다. Conformal은 중공을 남기며 Full fill은 별도 충전 목표다. 첨가제와 전류 조건이 성장 전면에 영향을 준다.",
+  "svgPath": "assets/C_interposer_process/C005/C005.svg",
+  "pngPath": "assets/C_interposer_process/C005/C005.png",
+  "metadataPath": "assets/C_interposer_process/C005/metadata.json",
+  "interactiveTemplateId": "T003",
+  "interactiveTemplateIds": [
+    "T003"
+  ],
+  "reference": [
+    "TGV"
+  ],
+  "sourceLocation": [
+    "Via formation, seed, Cu filling and defects"
+  ],
+  "technicalAssumptions": [
+    "용해성 Cu 양극을 사용한 예다. 음극 Seed에서 Cu 이온이 환원된다. Conformal은 중공을 남기며 Full fill은 별도 충전 목표다. 첨가제와 전류 조건이 성장 전면에 영향을 준다.",
+    "Published principles, educational section geometry."
+  ],
+  "scalePolicy": "Not to Scale",
+  "validationStatus": "Source-checked educational schematic; independent expert review pending",
+  "version": "0.1.0",
+  "revisionHistory": [
+    "0.1.0 · Initial V0 issue"
+  ],
+  "states": [
+    {
+      "stateId": "C005-01",
+      "title": "Seeded cathode",
+      "svgPath": "assets/C_interposer_process/C005/C005-01.svg"
+    },
+    {
+      "stateId": "C005-02",
+      "title": "Conformal plating",
+      "svgPath": "assets/C_interposer_process/C005/C005-02.svg"
+    },
+    {
+      "stateId": "C005-03",
+      "title": "Fully filled via",
+      "svgPath": "assets/C_interposer_process/C005/C005-03.svg"
+    }
+  ]
+}

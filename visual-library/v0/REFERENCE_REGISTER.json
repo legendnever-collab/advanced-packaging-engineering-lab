@@ -1,0 +1,82 @@
+{
+  "F": {
+    "title": "Advanced Packaging Fundamentals for Semiconductor Engineers (2025)",
+    "location": "PDF pp. 7–10, Package types and Advanced-package components",
+    "url": ""
+  },
+  "M7": {
+    "title": "Lu & Wong, Materials for Advanced Packaging (2009)",
+    "location": "Ch. 7, PDF pp. 263, 274, organic build-up and SAP",
+    "url": ""
+  },
+  "M8": {
+    "title": "Materials for Advanced Packaging",
+    "location": "Ch. 8, PDF p. 296, Cu foil and PCB",
+    "url": ""
+  },
+  "MAT": {
+    "title": "Materials for Advanced Packaging",
+    "location": "Ch. 5 solder; Ch. 9 underfills, PDF p. 323 interfacial separation",
+    "url": ""
+  },
+  "WARP": {
+    "title": "Materials for Advanced Packaging",
+    "location": "PDF p. 204, thermal cycling and warpage",
+    "url": ""
+  },
+  "G": {
+    "title": "A Review of Glass Substrate Technologies",
+    "location": "§2 TGV, metallization and RDL",
+    "url": "https://www.mdpi.com/2674-0729/4/3/37"
+  },
+  "TGV": {
+    "title": "Process Integration and Reliability Challenges of Through-Glass Vias for Glass-Based Advanced Packaging",
+    "location": "Via formation, seed, Cu filling and defects",
+    "url": "https://www.mdpi.com/2072-666X/17/6/720"
+  },
+  "PCB": {
+    "title": "Microvia Process Guidelines",
+    "location": "Laser drilling, desmear and Cu filling",
+    "url": "https://escies.org/download/webDocumentFile?id=68305"
+  },
+  "MS": {
+    "title": "Yu et al., SLP+, IPC",
+    "location": "Modified semi-additive process flow",
+    "url": "https://www.ipc.org/system/files/technical_resource/E41%26S11_02%20-%20Michael%20Glickman.pdf"
+  },
+  "IMAPS": {
+    "title": "DuPont, IMAPS 2016",
+    "location": "Process Flow and Design Goals, resist strip, seed etch, reflow",
+    "url": "https://www.dupont.com/content/dam/electronics/amer/us/en/electronics/public/documents/en/888-00027.pdf"
+  },
+  "BUMP": {
+    "title": "Amkor Wafer Bumping Services",
+    "location": "Bumping metallurgy and process routes",
+    "url": "https://amkor.com/cn/wp-content/uploads/2018/02/Wafer_Bumping_SS15.pdf"
+  },
+  "PRINT": {
+    "title": "NXP AN11761 Flip chip die",
+    "location": "§4.1 stencil printing of solder paste; deposition principle",
+    "url": "https://www.nxp.com/docs/en/application-note/AN11761.pdf"
+  },
+  "TCB": {
+    "title": "NASA NEPP, Heterogeneous Integration Packaging Technologies",
+    "location": "Microbump assembly process; TCB and CUF",
+    "url": "https://nepp.nasa.gov/docs/etw/2023/13-JUN-TUE/1605_Suh_CL23-3179.pdf"
+  },
+  "HB": {
+    "title": "Newport, Hybrid Bonding White Paper",
+    "location": "Bond layer preparation, activation and annealing",
+    "url": "https://www.newport.com/medias/sys_master/npresources/he9/h62/9958506987550/DS-092401%20Hybrid%20Bonding%20White%20Paper/DS-092401-Hybrid-Bonding-White-Paper.pdf"
+  },
+  "FA": {
+    "title": "Failure Modes in Wire Bonded and Flip Chip Packages",
+    "location": "Flip chip assembly and failure analysis",
+    "url": "https://www.ipc.org/system/files/technical_resource/E2%26S09_03.pdf"
+  },
+  "TTV": {
+    "title": "SEMI Compilation of Terms",
+    "location": "total thickness variation",
+    "url": "https://www.semi.org/sites/semi.org/files/2024-07/CompilationTerms0624.pdf"
+  }
+}

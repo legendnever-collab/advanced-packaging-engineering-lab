@@ -1,0 +1,52 @@
+{
+  "assetId": "D001",
+  "title": "Under Bump Metallization",
+  "category": "D_bump_bonding",
+  "kind": "cross-section",
+  "relatedProcessIds": [
+    "D001"
+  ],
+  "relatedMaterialIds": [
+    "bar",
+    "cu",
+    "diel",
+    "gold",
+    "si"
+  ],
+  "relatedFailureIds": [
+    "E005"
+  ],
+  "description": "Passivation opening에서 접착층·확산 방지층·젖음층을 Pad에 연결한다. 단일 금속이 여러 역할을 맡을 수 있어 실제 층 수는 Stack에 의존한다.",
+  "svgPath": "assets/D_bump_bonding/D001/D001.svg",
+  "pngPath": "assets/D_bump_bonding/D001/D001.png",
+  "metadataPath": "assets/D_bump_bonding/D001/metadata.json",
+  "interactiveTemplateId": "T004",
+  "interactiveTemplateIds": [
+    "T004"
+  ],
+  "reference": [
+    "BUMP",
+    "MAT"
+  ],
+  "sourceLocation": [
+    "Bumping metallurgy and process routes",
+    "Ch. 5 solder; Ch. 9 underfills, PDF p. 323 interfacial separation"
+  ],
+  "technicalAssumptions": [
+    "Passivation opening에서 접착층·확산 방지층·젖음층을 Pad에 연결한다. 단일 금속이 여러 역할을 맡을 수 있어 실제 층 수는 Stack에 의존한다.",
+    "Published principles, educational section geometry."
+  ],
+  "scalePolicy": "Not to Scale",
+  "validationStatus": "Source-checked educational schematic; independent expert review pending",
+  "version": "0.1.0",
+  "revisionHistory": [
+    "0.1.0 · Initial V0 issue"
+  ],
+  "states": [
+    {
+      "stateId": "D001-01",
+      "title": "Functional metal stack",
+      "svgPath": "assets/D_bump_bonding/D001/D001-01.svg"
+    }
+  ]
+}

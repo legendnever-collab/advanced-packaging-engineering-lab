@@ -1,0 +1,106 @@
+{
+  "assetId": "E005",
+  "title": "Bump Failure Mechanisms",
+  "category": "E_failure",
+  "kind": "failure comparison",
+  "relatedProcessIds": [
+    "D002",
+    "D003",
+    "D005"
+  ],
+  "relatedMaterialIds": [
+    "bar",
+    "core",
+    "crack",
+    "cu",
+    "si",
+    "solder"
+  ],
+  "relatedFailureIds": [
+    "E005"
+  ],
+  "description": "Open·Short를 전기적으로 확인한다. X-ray로 Bridge, 높이 계측으로 Coplanarity를 평가한다. 젖음과 IMC 및 피로 균열은 단면·SEM과 열이력을 대조한다.",
+  "svgPath": "assets/E_failure/E005/E005.svg",
+  "pngPath": "assets/E_failure/E005/E005.png",
+  "metadataPath": "assets/E_failure/E005/metadata.json",
+  "interactiveTemplateId": "T005",
+  "interactiveTemplateIds": [
+    "T005"
+  ],
+  "reference": [
+    "FA",
+    "MAT"
+  ],
+  "sourceLocation": [
+    "Flip chip assembly and failure analysis",
+    "Ch. 5 solder; Ch. 9 underfills, PDF p. 323 interfacial separation"
+  ],
+  "technicalAssumptions": [
+    "Open·Short를 전기적으로 확인한다. X-ray로 Bridge, 높이 계측으로 Coplanarity를 평가한다. 젖음과 IMC 및 피로 균열은 단면·SEM과 열이력을 대조한다.",
+    "Published principles, educational section geometry."
+  ],
+  "scalePolicy": "Not to Scale",
+  "validationStatus": "Source-checked educational schematic; independent expert review pending",
+  "version": "0.1.0",
+  "revisionHistory": [
+    "0.1.0 · Initial V0 issue"
+  ],
+  "states": [
+    {
+      "stateId": "E005-01",
+      "title": "Nominal joints",
+      "svgPath": "assets/E_failure/E005/E005-01.svg",
+      "observation": "인접 접합부가 분리돼 있고 상하 Pad가 연결된다.",
+      "possibleCause": "기준 시편",
+      "inspection": "기준 도통 저항과 단면을 기록한다."
+    },
+    {
+      "stateId": "E005-02",
+      "title": "Open",
+      "svgPath": "assets/E_failure/E005/E005-02.svg",
+      "observation": "Pad와 Solder 사이 간극이 있다.",
+      "possibleCause": "높이 부족, 변형 또는 접촉 하중 부족",
+      "inspection": "도통 불량 위치를 단면 간극과 대조한다."
+    },
+    {
+      "stateId": "E005-03",
+      "title": "Bridging",
+      "svgPath": "assets/E_failure/E005/E005-03.svg",
+      "observation": "인접 Joint 사이에 Solder가 연결된다.",
+      "possibleCause": "과잉 Solder 또는 정렬 오차",
+      "inspection": "인접 Net 간 저항 및 X-ray 투영을 확인한다."
+    },
+    {
+      "stateId": "E005-04",
+      "title": "Non-wetting",
+      "svgPath": "assets/E_failure/E005/E005-04.svg",
+      "observation": "Solder 접촉 면적이 좁다.",
+      "possibleCause": "산화, 오염, 열이력 부족",
+      "inspection": "단면 젖음 면적과 표면 분석 결과를 비교한다."
+    },
+    {
+      "stateId": "E005-05",
+      "title": "Coplanarity failure",
+      "svgPath": "assets/E_failure/E005/E005-05.svg",
+      "observation": "한 Joint만 상대 Pad에 닿지 않는다.",
+      "possibleCause": "Bump 높이 분산 또는 기판 변형",
+      "inspection": "접합 전 높이 분포와 불량 위치를 비교한다."
+    },
+    {
+      "stateId": "E005-06",
+      "title": "IMC fracture",
+      "svgPath": "assets/E_failure/E005/E005-06.svg",
+      "observation": "IMC 영역을 따라 균열이 보인다.",
+      "possibleCause": "계면 취약화 또는 과하중",
+      "inspection": "파단면 SEM·EDS로 기점과 IMC를 확인한다."
+    },
+    {
+      "stateId": "E005-07",
+      "title": "Solder fatigue crack",
+      "svgPath": "assets/E_failure/E005/E005-07.svg",
+      "observation": "Solder 내부에 균열이 보인다.",
+      "possibleCause": "반복 열기계 변형 또는 기계 하중",
+      "inspection": "열사이클별 저항과 단면 균열 길이를 비교한다."
+    }
+  ]
+}
