@@ -1,0 +1,412 @@
+[
+  {
+    "id": "BK01",
+    "revision": "1.0",
+    "title": "FC-BGA",
+    "datum": "A\u2013A / PCB top y=242",
+    "reference": "amkor,tsmc,bridge,glass",
+    "svg": "BK01.svg",
+    "scale": "Educational Example \u00b7 Not to scale",
+    "paths": 1
+  },
+  {
+    "id": "BK02",
+    "revision": "1.0",
+    "title": "Package substrate",
+    "datum": "A\u2013A / PCB top y=242",
+    "reference": "amkor,tsmc,bridge,glass",
+    "svg": "BK02.svg",
+    "scale": "Educational Example \u00b7 Not to scale",
+    "paths": 2
+  },
+  {
+    "id": "BK03",
+    "revision": "1.0",
+    "title": "Silicon interposer",
+    "datum": "A\u2013A / PCB top y=242",
+    "reference": "amkor,tsmc,bridge,glass",
+    "svg": "BK03.svg",
+    "scale": "Educational Example \u00b7 Not to scale",
+    "paths": 2
+  },
+  {
+    "id": "BK04",
+    "revision": "1.0",
+    "title": "Embedded bridge",
+    "datum": "A\u2013A / PCB top y=242",
+    "reference": "amkor,tsmc,bridge,glass",
+    "svg": "BK04.svg",
+    "scale": "Educational Example \u00b7 Not to scale",
+    "paths": 2
+  },
+  {
+    "id": "BK05",
+    "revision": "1.0",
+    "title": "Organic interposer",
+    "datum": "A\u2013A / PCB top y=242",
+    "reference": "amkor,tsmc,bridge,glass",
+    "svg": "BK05.svg",
+    "scale": "Educational Example \u00b7 Not to scale",
+    "paths": 2
+  },
+  {
+    "id": "BK06",
+    "revision": "1.0",
+    "title": "Glass interposer",
+    "datum": "A\u2013A / PCB top y=242",
+    "reference": "amkor,tsmc,bridge,glass",
+    "svg": "BK06.svg",
+    "scale": "Educational Example \u00b7 Not to scale",
+    "paths": 2
+  },
+  {
+    "id": "BK07",
+    "revision": "1.0",
+    "title": "Glass core",
+    "datum": "A\u2013A / PCB top y=242",
+    "reference": "amkor,tsmc,bridge,glass",
+    "svg": "BK07.svg",
+    "scale": "Educational Example \u00b7 Not to scale",
+    "paths": 2
+  },
+  {
+    "id": "BK08-0",
+    "revision": "1.0",
+    "title": "PTH",
+    "datum": "B\u2013B / target land y=150",
+    "reference": "book,ecss",
+    "svg": "BK08-0.svg",
+    "scale": "Educational Example \u00b7 Not to scale",
+    "paths": 0
+  },
+  {
+    "id": "BK08-1",
+    "revision": "1.0",
+    "title": "Laminated",
+    "datum": "B\u2013B / target land y=150",
+    "reference": "book,ecss",
+    "svg": "BK08-1.svg",
+    "scale": "Educational Example \u00b7 Not to scale",
+    "paths": 0
+  },
+  {
+    "id": "BK08-2",
+    "revision": "1.0",
+    "title": "Blind opening",
+    "datum": "B\u2013B / target land y=150",
+    "reference": "book,ecss",
+    "svg": "BK08-2.svg",
+    "scale": "Educational Example \u00b7 Not to scale",
+    "paths": 0
+  },
+  {
+    "id": "BK08-3",
+    "revision": "1.0",
+    "title": "Stacked",
+    "datum": "B\u2013B / target land y=150",
+    "reference": "book,ecss",
+    "svg": "BK08-3.svg",
+    "scale": "Educational Example \u00b7 Not to scale",
+    "paths": 0
+  },
+  {
+    "id": "BK08-4",
+    "revision": "1.0",
+    "title": "Staggered",
+    "datum": "B\u2013B / target land y=150",
+    "reference": "book,ecss",
+    "svg": "BK08-4.svg",
+    "scale": "Educational Example \u00b7 Not to scale",
+    "paths": 0
+  },
+  {
+    "id": "BK09-Subtractive-0",
+    "revision": "1.0",
+    "title": "Subtractive",
+    "datum": "C\u2013C / dielectric top y=189",
+    "reference": "glickman,book",
+    "svg": "BK09-Subtractive-0.svg",
+    "scale": "Educational Example \u00b7 Not to scale",
+    "paths": 0
+  },
+  {
+    "id": "BK09-Subtractive-1",
+    "revision": "1.0",
+    "title": "Subtractive",
+    "datum": "C\u2013C / dielectric top y=189",
+    "reference": "glickman,book",
+    "svg": "BK09-Subtractive-1.svg",
+    "scale": "Educational Example \u00b7 Not to scale",
+    "paths": 0
+  },
+  {
+    "id": "BK09-Subtractive-2",
+    "revision": "1.0",
+    "title": "Subtractive",
+    "datum": "C\u2013C / dielectric top y=189",
+    "reference": "glickman,book",
+    "svg": "BK09-Subtractive-2.svg",
+    "scale": "Educational Example \u00b7 Not to scale",
+    "paths": 0
+  },
+  {
+    "id": "BK09-Subtractive-3",
+    "revision": "1.0",
+    "title": "Subtractive",
+    "datum": "C\u2013C / dielectric top y=189",
+    "reference": "glickman,book",
+    "svg": "BK09-Subtractive-3.svg",
+    "scale": "Educational Example \u00b7 Not to scale",
+    "paths": 0
+  },
+  {
+    "id": "BK09-SAP-0",
+    "revision": "1.0",
+    "title": "SAP",
+    "datum": "C\u2013C / dielectric top y=189",
+    "reference": "glickman,book",
+    "svg": "BK09-SAP-0.svg",
+    "scale": "Educational Example \u00b7 Not to scale",
+    "paths": 0
+  },
+  {
+    "id": "BK09-SAP-1",
+    "revision": "1.0",
+    "title": "SAP",
+    "datum": "C\u2013C / dielectric top y=189",
+    "reference": "glickman,book",
+    "svg": "BK09-SAP-1.svg",
+    "scale": "Educational Example \u00b7 Not to scale",
+    "paths": 0
+  },
+  {
+    "id": "BK09-SAP-2",
+    "revision": "1.0",
+    "title": "SAP",
+    "datum": "C\u2013C / dielectric top y=189",
+    "reference": "glickman,book",
+    "svg": "BK09-SAP-2.svg",
+    "scale": "Educational Example \u00b7 Not to scale",
+    "paths": 0
+  },
+  {
+    "id": "BK09-SAP-3",
+    "revision": "1.0",
+    "title": "SAP",
+    "datum": "C\u2013C / dielectric top y=189",
+    "reference": "glickman,book",
+    "svg": "BK09-SAP-3.svg",
+    "scale": "Educational Example \u00b7 Not to scale",
+    "paths": 0
+  },
+  {
+    "id": "BK09-SAP-4",
+    "revision": "1.0",
+    "title": "SAP",
+    "datum": "C\u2013C / dielectric top y=189",
+    "reference": "glickman,book",
+    "svg": "BK09-SAP-4.svg",
+    "scale": "Educational Example \u00b7 Not to scale",
+    "paths": 0
+  },
+  {
+    "id": "BK09-mSAP-0",
+    "revision": "1.0",
+    "title": "mSAP",
+    "datum": "C\u2013C / dielectric top y=189",
+    "reference": "glickman,book",
+    "svg": "BK09-mSAP-0.svg",
+    "scale": "Educational Example \u00b7 Not to scale",
+    "paths": 0
+  },
+  {
+    "id": "BK09-mSAP-1",
+    "revision": "1.0",
+    "title": "mSAP",
+    "datum": "C\u2013C / dielectric top y=189",
+    "reference": "glickman,book",
+    "svg": "BK09-mSAP-1.svg",
+    "scale": "Educational Example \u00b7 Not to scale",
+    "paths": 0
+  },
+  {
+    "id": "BK09-mSAP-2",
+    "revision": "1.0",
+    "title": "mSAP",
+    "datum": "C\u2013C / dielectric top y=189",
+    "reference": "glickman,book",
+    "svg": "BK09-mSAP-2.svg",
+    "scale": "Educational Example \u00b7 Not to scale",
+    "paths": 0
+  },
+  {
+    "id": "BK09-mSAP-3",
+    "revision": "1.0",
+    "title": "mSAP",
+    "datum": "C\u2013C / dielectric top y=189",
+    "reference": "glickman,book",
+    "svg": "BK09-mSAP-3.svg",
+    "scale": "Educational Example \u00b7 Not to scale",
+    "paths": 0
+  },
+  {
+    "id": "BK09-mSAP-4",
+    "revision": "1.0",
+    "title": "mSAP",
+    "datum": "C\u2013C / dielectric top y=189",
+    "reference": "glickman,book",
+    "svg": "BK09-mSAP-4.svg",
+    "scale": "Educational Example \u00b7 Not to scale",
+    "paths": 0
+  },
+  {
+    "id": "BK10-TSV-0",
+    "revision": "1.0",
+    "title": "TSV",
+    "datum": "D\u2013D / front surface y=69; reveal schematic",
+    "reference": "tsv,tgv",
+    "svg": "BK10-TSV-0.svg",
+    "scale": "Educational Example \u00b7 Not to scale",
+    "paths": 0
+  },
+  {
+    "id": "BK10-TSV-1",
+    "revision": "1.0",
+    "title": "TSV",
+    "datum": "D\u2013D / front surface y=69; reveal schematic",
+    "reference": "tsv,tgv",
+    "svg": "BK10-TSV-1.svg",
+    "scale": "Educational Example \u00b7 Not to scale",
+    "paths": 0
+  },
+  {
+    "id": "BK10-TSV-2",
+    "revision": "1.0",
+    "title": "TSV",
+    "datum": "D\u2013D / front surface y=69; reveal schematic",
+    "reference": "tsv,tgv",
+    "svg": "BK10-TSV-2.svg",
+    "scale": "Educational Example \u00b7 Not to scale",
+    "paths": 0
+  },
+  {
+    "id": "BK10-TSV-3",
+    "revision": "1.0",
+    "title": "TSV",
+    "datum": "D\u2013D / front surface y=69; reveal schematic",
+    "reference": "tsv,tgv",
+    "svg": "BK10-TSV-3.svg",
+    "scale": "Educational Example \u00b7 Not to scale",
+    "paths": 0
+  },
+  {
+    "id": "BK10-TGV-0",
+    "revision": "1.0",
+    "title": "TGV",
+    "datum": "D\u2013D / front surface y=69; reveal schematic",
+    "reference": "tsv,tgv",
+    "svg": "BK10-TGV-0.svg",
+    "scale": "Educational Example \u00b7 Not to scale",
+    "paths": 0
+  },
+  {
+    "id": "BK10-TGV-1",
+    "revision": "1.0",
+    "title": "TGV",
+    "datum": "D\u2013D / front surface y=69; reveal schematic",
+    "reference": "tsv,tgv",
+    "svg": "BK10-TGV-1.svg",
+    "scale": "Educational Example \u00b7 Not to scale",
+    "paths": 0
+  },
+  {
+    "id": "BK10-TGV-2",
+    "revision": "1.0",
+    "title": "TGV",
+    "datum": "D\u2013D / front surface y=69; reveal schematic",
+    "reference": "tsv,tgv",
+    "svg": "BK10-TGV-2.svg",
+    "scale": "Educational Example \u00b7 Not to scale",
+    "paths": 0
+  },
+  {
+    "id": "BK10-TGV-3",
+    "revision": "1.0",
+    "title": "TGV",
+    "datum": "D\u2013D / front surface y=69; reveal schematic",
+    "reference": "tsv,tgv",
+    "svg": "BK10-TGV-3.svg",
+    "scale": "Educational Example \u00b7 Not to scale",
+    "paths": 0
+  },
+  {
+    "id": "BK11-0",
+    "revision": "1.0",
+    "title": "Cu pillar joint",
+    "datum": "E\u2013E / receiving Cu land y=171",
+    "reference": "finish,amkor,underfill",
+    "svg": "BK11-0.svg",
+    "scale": "Educational Example \u00b7 Not to scale",
+    "paths": 0
+  },
+  {
+    "id": "BK11-1",
+    "revision": "1.0",
+    "title": "Cu pillar joint",
+    "datum": "E\u2013E / receiving Cu land y=171",
+    "reference": "finish,amkor,underfill",
+    "svg": "BK11-1.svg",
+    "scale": "Educational Example \u00b7 Not to scale",
+    "paths": 0
+  },
+  {
+    "id": "BK11-2",
+    "revision": "1.0",
+    "title": "Cu pillar joint",
+    "datum": "E\u2013E / receiving Cu land y=171",
+    "reference": "finish,amkor,underfill",
+    "svg": "BK11-2.svg",
+    "scale": "Educational Example \u00b7 Not to scale",
+    "paths": 0
+  },
+  {
+    "id": "BK11-3",
+    "revision": "1.0",
+    "title": "Cu pillar joint",
+    "datum": "E\u2013E / receiving Cu land y=171",
+    "reference": "finish,amkor,underfill",
+    "svg": "BK11-3.svg",
+    "scale": "Educational Example \u00b7 Not to scale",
+    "paths": 0
+  },
+  {
+    "id": "BK12-0",
+    "revision": "1.0",
+    "title": "OSP",
+    "datum": "E\u2013E / receiving Cu land; coating detail",
+    "reference": "book,finish,enig",
+    "svg": "BK12-0.svg",
+    "scale": "Educational Example \u00b7 Not to scale",
+    "paths": 0
+  },
+  {
+    "id": "BK12-1",
+    "revision": "1.0",
+    "title": "ENIG",
+    "datum": "E\u2013E / receiving Cu land; coating detail",
+    "reference": "book,finish,enig",
+    "svg": "BK12-1.svg",
+    "scale": "Educational Example \u00b7 Not to scale",
+    "paths": 0
+  },
+  {
+    "id": "BK12-2",
+    "revision": "1.0",
+    "title": "ENEPIG",
+    "datum": "E\u2013E / receiving Cu land; coating detail",
+    "reference": "book,finish,enig",
+    "svg": "BK12-2.svg",
+    "scale": "Educational Example \u00b7 Not to scale",
+    "paths": 0
+  }
+]

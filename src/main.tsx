@@ -10,12 +10,15 @@ import {Assembly,Rdl} from "./pages/Rdl";
 import {Interposer} from "./pages/Interposer";
 import {Bonding} from "./pages/Bonding";
 import "./style.css";
+import {Book} from "./pages/Book";
+import {chapters} from "../content/book/chapters";
 function App(){
  const [hash,setHash]=useState(location.hash.slice(1)),[menu,setMenu]=useState(false);
- const [raw,id=""]=hash.split("/"),page=raw||"assembly",current=menus.find(x=>x[0]===(["bonding","interposer","build-up","rdl","assembly"].includes(page)?"architecture":page==="lesson"?"process":page));
+ const [raw,id=""]=hash.split("/"),page=raw||"book",current=menus.find(x=>x[0]===(["bonding","interposer","build-up","rdl","assembly"].includes(page)?"architecture":page==="lesson"?"process":page));
  useEffect(()=>{function change(){setHash(location.hash.slice(1));setMenu(false)}window.addEventListener("hashchange",change);return()=>window.removeEventListener("hashchange",change)},[]);
- useEffect(()=>{window.scrollTo(0,0);document.title=(current?.[1]||"Technical Glossary")+" · Packaging Lab"},[page,current]);
+ useEffect(()=>{window.scrollTo(0,0);document.title=(page==="chapter"?chapters[Number(id)-1]?.title||"전체 목차":["book","contents"].includes(page)?"Chip에서 Board까지":current?.[1]||"Technical Glossary")+" · Packaging Lab"},[page,id,current]);
  useEffect(()=>{const close=(e:KeyboardEvent)=>{if(e.key==="Escape")setMenu(false)};window.addEventListener("keydown",close);return()=>window.removeEventListener("keydown",close)},[]);
+ if(["book","contents","chapter"].includes(page)) return <Book page={page} id={id}/>;
  let body;
  switch(page){
  case "bonding":body=<Bonding key={id} id={id}/>;break;
@@ -34,9 +37,9 @@ function App(){
  default:body=<><h1>페이지를 찾을 수 없습니다.</h1><Action to="process">공정 탐색으로 이동</Action></>
  }
  return <>{menu&&<button className="shade" aria-label="메뉴 닫기" onClick={()=>setMenu(false)}/>}
- <aside className={"sidebar "+(menu?"show":"")}><a href="#assembly" className="brand" onClick={()=>setMenu(false)}><span className="brandmark"><Icon name="layers" size={28}/></span><b>Packaging Lab<small>Engineering workspace</small></b></a>
+ <aside className={"sidebar "+(menu?"show":"")}><a href="#book" className="brand" onClick={()=>setMenu(false)}><span className="brandmark"><Icon name="layers" size={28}/></span><b>Packaging Lab<small>Engineering workspace</small></b></a>
  <div className="navlabel">WORKSPACE</div><nav aria-label="학습 메뉴">{menus.map(([key,en,ko,icon])=><a href={"#"+key} key={key} aria-current={current?.[0]===key?"page":undefined} onClick={()=>setMenu(false)}><Icon name={icon}/><span>{en}<small>{ko}</small></span></a>)}</nav>
- <div className="sidefoot"><a href="#build-up" onClick={()=>setMenu(false)}>PCB/HDI Build-up · M1</a><a href="#glossary" onClick={()=>setMenu(false)}><Icon name="book"/>Technical Glossary</a><small>Advanced Packaging Engineering Lab</small></div></aside>
+ <div className="sidefoot"><a href="#book">《Chip에서 Board까지》 강의 홈</a><a href="#build-up" onClick={()=>setMenu(false)}>PCB/HDI Build-up · M1</a><a href="#glossary" onClick={()=>setMenu(false)}><Icon name="book"/>Technical Glossary</a><small>Advanced Packaging Engineering Lab</small></div></aside>
  <div className="work"><div className="topbar"><button className="hamb" aria-label="메뉴 열기" aria-expanded={menu} onClick={()=>setMenu(!menu)}><Icon name="menu"/></button><div>Workspace <span>›</span> <b>{current?.[1]||"Technical Glossary"}</b></div><a className="searchlink" href="#glossary"><Icon name="search" size={15}/>용어 검색</a></div><main>{body}</main></div></>
 }
 createRoot(document.getElementById("root")!).render(<App/>);

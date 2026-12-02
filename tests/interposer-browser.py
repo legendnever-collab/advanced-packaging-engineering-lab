@@ -11,7 +11,7 @@ with sync_playwright() as p:
         page = ctx.new_page()
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
-        page.goto(uri)
+        page.goto(uri+"#assembly")
         page.get_by_role("link", name="M3 · Interposer와 Glass core 비교").click()
         for asset in ["A005", "A006", "A011"]:
             page.locator(f'nav a[href="#interposer/{asset}"]').click()

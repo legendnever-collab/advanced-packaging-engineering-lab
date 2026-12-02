@@ -1,0 +1,93 @@
+import {sources} from './sources';
+
+export type Plate = {name:string; frames:[string,string,string][]};
+type Section = {title:string; paragraphs:string[]; detail:[string,string]};
+type Chapter = {
+ title:string; subject:string; lead:string; section:string; plates:Plate[]; body:Section[];
+ table?:{head:string[]; rows:string[][]}; close:string; refs:(keyof typeof sources)[];
+ revisit:[string,string][]; links:[string,string][];
+};
+const frame=(name:string,id:string,caption:string):Plate=>({name,frames:[[id,name,caption]]});
+const stacks=[
+ frame('Substrate 배선','BK02','Die A 안쪽 Pad와 Die B 안쪽 Pad는 상부 Build-up에서 만난다. 바깥쪽 Board I/O는 Core를 관통해 왼쪽 BGA로 빠져나간다.'),
+ frame('Full silicon interposer','BK03','가로 신호는 Interposer 앞면의 RDL에 남는다. 왼쪽 Board I/O만 TSV와 하부 Solder joint를 거쳐 Substrate에 도달한다.'),
+ frame('Embedded bridge','BK04','두 Die의 안쪽 Pad 아래에만 짧은 Silicon bridge가 놓인다. 바깥쪽 Board I/O는 Bridge를 우회한다.')]
+const organic=frame('Organic interposer','BK05','별도 조립형 Organic RDL 예다. 얇은 Polymer 층 사이의 Cu via를 거쳐 아래 Substrate에 접합한다. 일체형 Organic RDL은 이 Joint 수가 다르다.');
+const glass=frame('Glass interposer','BK06','위쪽 옅은 청색 층이 독립 Glass 부품이다. TGV 출구 아래의 회색 Joint를 지나야 Organic substrate의 상부 Land에 도달한다.');
+const core=frame('Glass core substrate','BK07','아래쪽 옅은 청색 층은 Package substrate 안에 있다. TGV 양끝이 위아래 Build-up 배선으로 이어진다. 그 사이에 별도 Interposer attach가 없다.');
+function sequence(name:string,prefix:string,labels:string[],captions:string[]):Plate{
+ return {name,frames:labels.map((label,index)=>[prefix+index,label,captions[index]])};
+}
+const plating=(method:'SAP'|'mSAP')=>sequence(method,'BK09-'+method+'-',
+ ['도전층','현상','도금','박리','기저 Cu 식각'],[
+ method==='SAP'?'Dielectric 위에 연속된 얇은 Seed를 형성한다. 외부 Cathode에서 각 개구까지 이어질 경로다.':'Dielectric에 결합한 얇은 Cu foil이 면내 전류를 운반한다. 실제 Via 벽은 별도 금속화가 필요할 수 있다.',
+ 'Photoresist를 노광·현상하면 Net P와 Q를 키울 자리의 Cu만 노출된다.',
+ '정류기의 Cathode contact에서 연속 Cu를 따라 개구로 전자가 공급된다. 노출 표면에서 Cu 이온이 환원되어 선이 자란다.',
+ 'Resist가 사라져도 바닥 Cu가 두 Net 사이에 남아 있다. 이 단계의 P–Q 도통은 예상된 결과다.',
+ method==='SAP'?'노출 Seed를 제거하자 절연면이 드러난다. Etchant는 도금선 옆면도 공격하므로 폭이 줄 수 있다.':'노출 Foil을 없애야 절연된다. 제거해야 할 Cu와 Etch 균일도가 측벽 손실을 좌우한다. 그림의 폭 차이는 정성적 예시다.'
+ ]);
+const vertical=(material:'TSV'|'TGV')=>sequence(material,'BK10-'+material+'-',['Hole','Wall coating','Cu fill','양면 접속'],material==='TSV'?[
+ 'Si 앞면에서 DRIE로 Blind hole을 형성한다. 아래에 Si가 남아 있다.','Si와 Cu 사이의 절연 Liner, 확산 차단층, 도금을 위한 Seed가 서로 다른 일을 한다. 그림에서 Barrier와 Seed는 한 줄로 단순화했다.',
+ '전류가 이어진 면에서 Cu가 자란다. 입구가 먼저 닫히면 내부 Seam 또는 Void가 남는다.','전면 평탄화 후 후면 연삭·Reveal로 Via 바닥을 노출하고 절연막 개구와 Pad를 만든다.']: [
+ '이 예는 Laser modification 뒤 선택 식각으로 양면이 열린 Glass hole을 만든다.','절연성 Glass 위에는 접착과 연속 Seed가 필요하다. 입구에서 보이는 Cu만으로 중앙부 피복을 보증할 수 없다.',
+ '연속 Seed를 통해 Cu를 공급한다. 양 끝에서 먼저 닫히면 내부에 빈 공간이 갇힌다.','양면 Overburden을 평탄화하고 RDL Pad에 연결한다. Filled via 예이며 Conformal wall plating도 가능하다.'
+ ]);
+export const chapters:Chapter[]=[
+{
+ title:'Chip에서 PCB까지',subject:'FC-BGA와 Fan-out',lead:'왼쪽 Die Pad에서 출발해 PCB의 Cu까지 한 선을 그어 보자. 선이 옆으로 움직이는 곳과 위아래로 넘어가는 곳에는 서로 다른 부품이 필요하다.',section:'하나의 Net을 따라가며',
+ plates:[frame('단일 Die','BK01','파란 경로의 출발점은 Die A의 왼쪽 Pad다. Bump에서 Substrate land로 내려가 Cu trace를 따라 옆으로 이동하고, Via와 BGA를 지나 PCB 배선에 닿는다.'),{...stacks[0],name:'두 번째 Die 추가'}],
+ body:[
+ {title:'첫 번째 경계는 Die 아래에 있다',paragraphs:['Die를 뒤집어 Active face를 아래로 놓자. 칩 내부의 마지막 금속은 Passivation opening에서 Pad로 드러난다. 여기서 조립 오차와 열변형을 감당하며 다른 부품의 금속에 접촉해야 한다. Bump는 두 표면 사이에 높이를 만들고 전류를 넘긴다. 아래쪽 상대 전극은 Package substrate의 Land다.','Photonics에서 전극을 Probe로 찍을 때는 측정이 끝나면 접촉도 사라진다. 이 Bump는 조립 뒤에도 유지되어야 한다. 그래서 전기적 연속성에 더해 접합 재료의 젖음과 변형까지 설계 변수가 된다.'],detail:['Bump가 받는 하중','Die와 기판이 온도 변화에 따라 다르게 늘어나면 가장자리 접속부에 상대 변위가 생긴다. Underfill은 Die 아래 틈을 채워 하중을 분담한다. 접착과 경화 이력도 함께 확인한다.']},
+ {title:'Substrate 안에서 Pitch를 바꾼다',paragraphs:['그림의 선을 왼쪽으로 돌려 보자. Cu trace가 같은 층에서 Pad 위치를 옮기고 Via가 다른 높이의 Cu land로 연결한다. Die 가장자리 바깥의 기판 면적까지 쓰면 하부 Ball 배열을 더 넓게 펼 수 있다. Die에서는 작은 면적에 많은 I/O를 놓고, PCB에서는 조립 공차와 배선 인출 공간을 확보하려는 요구가 만나는 지점이다.','Pitch는 인접 접점의 중심 간격이다. 선폭이나 모든 연결이 거쳐야 하는 확대 비율을 뜻하지 않는다. 바깥쪽 BGA에서 PCB land를 건너면 비로소 Board routing이 시작된다.'],detail:['Fan-out을 판단하는 방법','두 Pad map을 같은 좌표에 놓고 외곽 Pad뿐 아니라 내부 열의 Escape route를 그린다. Trace 사이의 절연 간격, Via land가 차지하는 면적, Return path를 함께 남겨야 실제 Routing 가능 여부를 평가할 수 있다.']},
+ {title:'두 번째 Die를 같은 단면에 놓는다',paragraphs:['그림에서 두 번째 Die를 추가하자. 안쪽 Pad끼리 잇는 자주색 Net은 Substrate 윗층에서 끝나고 BGA로 내려가지 않는다. 처음 그린 파란 Net은 그대로 PCB에 도착한다. Die-to-Die와 Die-to-Board는 출발점이 비슷해도 목적지가 다르다. 다음 장에서는 이 두 Net을 유지한 채 미세 배선을 놓는 위치만 바꾼다.'],detail:['전기 검사와 DOE','Board I/O Daisy chain과 Die-to-Die chain을 분리해 설계한다. 동일 조립 조건에서 가장자리와 중앙의 Chain 저항을 비교하면 어느 계층을 단면 분석할지 좁힐 수 있다. 전체 Chain의 Open 한 건만으로 불량 계면을 지정하기는 어렵다.']}
+ ],close:'Die Pad → Bump → Substrate land → Trace·Via → BGA → PCB land. 다음 장에서도 이 파란 경로의 시작과 끝을 고정한다.',refs:['amkor','book','underfill'],revisit:[["BK01", "Die attach에서 출발"], ["BK01", "Board I/O 다시 보기"], ["BK02", "두 번째 Die 추가"]],links:[['assembly','조립 단면에서 부품 선택'],['architecture/fcbga','FC-BGA Explorer']]
+},{
+ title:'여러 Die를 하나의 Package에 넣으면',subject:'Interposer와 Embedded bridge',lead:'두 Die의 인접한 가장자리 사이에 많은 Net을 통과시켜야 한다고 하자. 같은 Die와 같은 PCB를 두고, 좁은 배선을 어디에 집중시킬지 결정해 보자.',section:'미세 배선이 차지하는 면적',plates:stacks,
+ body:[
+ {title:'먼저 Package substrate 위에서 연결한다',paragraphs:['두 Die의 상부 접속 높이를 맞추고 Substrate의 첫 배선층에 양쪽 신호를 내려놓는다. 인접 Pad 열 사이로 선을 빼낼 공간이 충분하면 이 경로가 성립한다. Pad 수가 늘면 같은 폭 안에서 Trace와 Spacing이 경쟁하고, 다른 층으로 피한 선은 Via와 Land 면적을 소비한다.'],detail:['설계의 비교 조건','Die pad map, D2D Net 수, Board I/O, 허용 길이 및 Return path를 고정하고 Routing completion을 비교한다. 서로 다른 Die pitch를 전제하면 구조 효과와 입력 효과가 섞인다.']},
+ {title:'연결 면을 넓히거나 필요한 곳에만 넣는다',paragraphs:['Full silicon interposer로 전환하면 두 Die 아래에 미세 배선 면이 이어진다. 수평 신호를 이 면 안에서 교환할 수 있는 대신 Board로 갈 Net은 TSV와 Interposer–Substrate joint를 더 통과한다. 검사에서도 앞면 RDL과 수직 Feed-through, 하부 접합을 나누어 보아야 한다.','Embedded bridge에서는 양쪽 Die의 마주 보는 Pad 아래에만 고밀도 연결 면을 넣는다. 이 그림의 바깥쪽 Pad는 보통의 Substrate로 바로 내려간다. Bridge 양단에 맞춰 작은 Pad를 정렬하고 Bridge 위와 바깥의 접촉 높이를 맞추는 일이 새로 생긴다.'],detail:['Placement·Coplanarity 확인','Bonder가 보는 Fiducial과 실제 Bridge pad 사이 Overlay를 확인한다. Bridge 높이 및 주변 Land 높이를 조립 전 Profilometry로 맵핑하고, 조립 뒤 양쪽 끝 Chain을 분리해 비교한다.']},
+ {title:'CoWoS 단면을 읽는 세 가지 질문',paragraphs:['TSMC의 공개 단면에서 Die 바로 아래 재료를 먼저 읽자. CoWoS-S는 넓은 Silicon interposer, CoWoS-R은 Polymer와 Cu로 만든 RDL interposer, CoWoS-L은 RDL 기반 Interposer 안에 국부 고밀도 LSI를 결합한다. 같은 브랜드 안에서도 고밀도 배선의 재료와 공간 범위가 달라진다.','그다음에는 가로 신호가 어디서 끝나는지, Board I/O가 어느 면을 관통하는지 확인한다. 위의 Embedded bridge 그림은 기판 내 국부 Bridge 원리를 설명한다. CoWoS-L의 LSI가 놓이는 층은 TSMC의 해당 변형 도면에서 확인할 수 있다.'],detail:['양산 단면에 적용할 때','Classic EMIB와 EMIB-T처럼 같은 계열에서도 수직 연결이 달라진다. 제품명만으로 TSV 유무를 채우지 말고 변형명, 공개 단면과 연결 상대를 함께 기록한다.']}
+ ],close:'Full interposer의 면적은 긴밀한 연결을 어디에나 배치할 자유를 준다. 국부 Bridge는 필요한 구간에만 면적을 쓰는 대신 Pad 배치와 조립 높이에 제약을 둔다.',refs:['tsmc','bridge','amkor'],revisit:[["BK02", "Substrate 경로 보기"], ["BK04", "Bridge 양단 보기"], ["BK03", "Full silicon interposer 보기"]],links:[['interposer/A011','Silicon interposer의 Pad와 TSV 추적']]
+},{
+ title:'Package Substrate는 어떻게 쌓는가',subject:'Lamination과 Microvia',lead:'첫 장에서 가로로 그었던 Trace 위에 다른 Net이 지나가야 한다. 기존 Cu를 절연막으로 덮고, 연결할 Land만 다시 여는 과정을 단면으로 따라가자.',section:'내층 Land를 기준으로 쌓는 과정',
+ plates:[frame('완성 FC-BGA','BK01','Core의 양면에 Build-up 배선이 놓인다. 왼쪽 BGA 위에서 수직으로 방향을 바꾸는 Via와 상부 Die 쪽 Land를 먼저 찾자.'),sequence('PCB·HDI와 Build-up 국부 단면','BK08-',['PCB 관통홀','Lamination 후','Blind via 가공 후','Stacked microvia','Staggered microvia'],['CCL의 양면 Cu를 관통홀 벽의 도금 Cu가 연결한다. 중간층은 설계상 접속 Land가 있는 곳에서만 연결된다.','내층 Cu 위에 Dielectric film을 밀착·경화한다. 아래쪽 목표 Land의 높이를 기억하자.','Laser가 국부 수지를 제거해 Target land가 노출된다. 이 상태는 아직 전기적으로 열린 구멍이다.','첫 Via를 충전하고 위에 다음 Tier를 정렬한다. 수직 면적이 작지만 중간 접속 상태에 민감하다.','위 Via를 옆으로 옮기고 짧은 Cu land로 잇는다. 면적을 더 쓰고 두 층의 정렬과 검사 위치가 달라진다.'])],
+ body:[
+ {title:'기판을 절단하기 전에 경로부터 고른다',paragraphs:['대표적인 다층 PCB는 패턴을 만든 Core와 Prepreg, 외층 Foil을 쌓아 가압·가열한다. 수지가 Cu 단차를 채우고 경화하면서 층을 결합한다. 이후 뚫은 관통홀의 벽을 금속화하면 멀리 떨어진 층까지 한 번에 갈 수 있다. 연결하지 않을 Plane에는 Clearance가 필요해서 홀과 그 주변 면적을 다른 배선이 쓰기 어렵다.'],detail:['Lamination press가 하는 일','진공은 포획 기체를 줄이고 압력과 온도는 수지 유동·경화를 조절한다. 유동이 부족하면 Cu 옆에 빈틈이 남고 과도하면 국부 절연 두께가 달라질 수 있다. 단면에서 Trace 옆과 위를 나누어 측정한다.']},
+ {title:'Build-up은 바로 아래 Land를 다시 찾아가는 과정이다',paragraphs:['HDI PCB에서는 Blind microvia를 순차적으로 형성해 외층 인출 밀도를 높일 수 있다. FC-BGA의 한 대표 예는 Core 양면에 Build-up film을 적층하고 Laser via, 표면 준비, Seed, Cu pattern을 반복한다. 각 반복은 위아래가 절연된 Routing plane 하나와 층을 바꿀 위치를 제공한다. 구조 명칭만으로 Core 또는 특정 Film의 사용을 보장할 수는 없다.','구멍 바닥을 보자. 유기 잔사가 남으면 Cu를 덮어도 아래 Land와 연속된 접촉이 생기지 않을 수 있다. Desmear와 표면 활성화, 벽면 금속화 후 단면에서 바닥과 모서리까지 확인한다.'],detail:['Laser via 공정의 Window','에너지와 초점은 개구 형상과 바닥 잔사에 영향을 준다. 과도한 가공은 Target Cu를 손상시킬 수 있다. 같은 Film에서 Laser 조건과 Desmear를 분리해 바꾸고 바닥 청정도·Land 손실·Chain 저항을 함께 본다.']},
+ {title:'위에 쌓을지, 옆으로 옮길지',paragraphs:['Stacked via는 같은 XY에 층을 올려 좁은 영역을 통과한다. 아래 Via의 Fill·평탄도와 중간 접속 품질이 다음 층의 바닥 조건이 된다. Staggered via는 옆으로 이동한 Land까지 짧은 배선을 쓰므로 공간이 더 든다. 한 장의 수직 단면에 두 Via 축이 모두 들어오는 절단 방향을 먼저 정해야 한다.'],detail:['검사와 신뢰성','층마다 AOI와 Registration을 기록한다. 완성 후 열이력을 준 Daisy chain의 저항 변화와 실패 위치의 직교 단면을 비교한다. 같은 Via 수, 재료, 두께를 유지한 Coupon끼리 배치를 비교해야 효과를 해석할 수 있다.']}
+ ],close:'Dielectric을 한 층 더 쌓을 때마다 다음 Routing plane과 Via landing 위치를 함께 설계한다. 이제 그 면에서 두 개의 절연된 Cu 선을 만드는 과정을 보자.',refs:['book','ecss'],revisit:[["BK08-0", "PTH 벽 보기"], ["BK08-2", "노출된 Target land 보기"], ["BK08-4", "Staggered via 보기"]],links:[['build-up','PCB와 FC-BGA 공정 전후 비교']]
+},
+{
+ title:'미세 배선과 수직 연결은 어떻게 만드는가',subject:'Subtractive · SAP · mSAP · TSV · TGV',lead:'배선 폭을 결정하는 순간은 노광 때만이 아니다. 같은 두 Net의 횡단면에서 Cu가 처음 어디에 있고, 언제 두 선 사이의 절연이 생기는지 살펴보자.',section:'동일한 두 Net의 횡단면과 Via 축',
+ plates:[plating('SAP'),plating('mSAP'),sequence('Subtractive','BK09-Subtractive-',['동박','Etch resist','동박 식각','Resist 제거'],['CCL 내층의 연속 Foil이 최종 선 두께의 출발점이다.','남길 선 위를 Resist로 보호한다. SAP의 도금 개구와 마스크 극성이 다르다.','노출 Foil을 절연면까지 제거한다. 마스크 가장자리 아래의 측면 식각 때문에 상·하부 CD가 달라질 수 있다.','Resist 박리 후 남은 Foil이 두 Net이다. 이 내층 예에는 Pattern plating 전류 경로가 필요하지 않다.']),vertical('TSV'),vertical('TGV')],
+ body:[
+ {title:'Cu를 남길 자리와 키울 자리를 구분한다',paragraphs:['Subtractive 예시는 두꺼운 출발 Foil을 가진 CCL의 내층이다. 남길 선 위를 Resist로 가리고 그 사이의 Foil 전체를 Etch한다. Etchant가 아래로만 진행하지 않으므로 깊게 제거할수록 측벽 CD 확보가 어려워질 수 있다. 외층 Through-hole plating을 포함한 다른 Flow와 비교할 때는 시작 Stack을 다시 맞춰야 한다.','SAP 예시는 Dielectric 위에 얇은 연속 Seed를 형성한다. 반대로 선을 만들 곳을 Resist 개구로 열고, 정류기와 연결된 Seed를 Cathode로 써서 개구 안에서 Cu를 키운다. mSAP 예시는 얇은 Foil을 기저 도체로 쓴다. Via 벽의 Electroless Cu나 Flash Cu가 더해지면 실제 제거 대상은 Foil과 추가 피복의 합이다.'],detail:['Plating cell과 Lithography','전해액 안에서 Anode와 Cathode 사이 전류가 흐르고 Cathode 표면에서 Cu 이온이 환원된다. Pattern density, 전류 분포, 유속에 따라 높이가 달라진다. 같은 Resist profile을 확인한 뒤 전류·교반을 바꾸고 중앙과 가장자리의 도금 높이를 비교한다.']},
+ {title:'도금 중 필요했던 전류 경로를 왜 지우는가',paragraphs:['박리 상태에서 Net P와 Q 사이 바닥을 보자. 노출된 연속 Cu는 도금 중 각 개구로 전류를 공급했던 길이다. 두 선을 독립된 신호로 쓰려면 이 공통 도체를 제거해 Dielectric을 드러내야 한다. Etch가 부족하면 잔류 Cu fillet이 누설이나 Short를 남길 수 있다. Etch가 길어지면 배선 측벽도 녹고 발 아래가 후퇴할 수 있다.','최종 CD를 정할 때 위쪽 폭만 보고 끝내지 않는다. 같은 위치의 Post-develop 개구, Post-plate 폭, Post-etch 상·하부 폭을 짝지어야 어느 단계에서 변했는지 분리할 수 있다. Optical lithography의 CD budget에 도금과 습식 식각 항을 더하는 셈이다.'],detail:['Etch window와 판정','같은 Pattern에 Etch dose만 바꾼 Coupon을 둔다. Comb의 Net 간 절연과 Meander의 선저항을 함께 기록하고 가장 좁은 목을 단면으로 본다. 절연 통과만으로 과식각에 의한 수명 저하까지 판정할 수 없다.']},
+ {title:'Via는 구멍·절연·금속화라는 별개의 문제다',paragraphs:['TSV 예에서 DRIE는 Si를 제거한다. 반도체인 Si와 Feed-through를 전기적으로 분리할 Liner가 필요하고, Cu 확산을 제한하는 Barrier와 도금용 Seed를 잇는다. Blind via를 채운 뒤 후면을 제거해 바닥 도체를 드러내야 위아래 Pad가 이어진다.','TGV 예에서는 Laser 개질 영역과 주변 Glass의 식각 속도 차이로 관통 개구를 만든다. Glass 자체가 절연체이므로 TSV의 Si 절연 요구는 달라진다. 대신 Cu 접착과 중앙 벽면 Seed 연속성이 중요하다. 입구 근처 Cu가 먼저 자라면 빈 공간을 가둔다. 두 Via 모두 가공 직후 직경만 측정하면 이 결함을 놓친다.'],detail:['Deep via 검사 계획','입구·중앙·출구에서 단면을 비교하고 Metallization 직후와 Early-stop plating Coupon을 나눈다. 완성 후 X-ray의 검출 크기, 단면의 절단 위치, Daisy-chain 저항을 함께 기록한다. Seed 단절과 조기 폐쇄는 완성 단면 하나에서 비슷해 보일 수 있다.']}
+ ],close:'두 Net의 절연은 공통 Cu가 끊어진 뒤에 생긴다. 수직 연결의 연속성은 Hole이 열린 뒤에 만들어진다. 두 조건을 서로 다른 측정으로 확인한다.',refs:['book','glickman','tsv','filled','tgv'],revisit:[["BK09-Subtractive-1", "Etch mask 위치 보기"], ["BK09-SAP-3", "박리 후 연속 Cu 보기"], ["BK10-TSV-3", "후면 노출 단면 보기"]],links:[['rdl/N1','RDL Etch와 Coupon 진단'],['lesson/proc-tgv','TGV 가공 장비·공정 상세'],['lesson/proc-plate','Cu plating 장비·공정 상세']]
+},{
+ title:'Glass는 Package의 어디에 들어가는가',subject:'Interposer와 Glass core substrate',lead:'첫 장의 파란 Net을 다시 그리자. 이번에는 연한 청색 Glass를 통과한 직후 어떤 부품에 도착하는지를 보면, 두 Glass 구조를 구별할 수 있다.',section:'같은 Die Pad와 PCB land',plates:[glass,core,organic,stacks[1]],
+ body:[
+ {title:'독립 부품인가, 기판의 중심층인가',paragraphs:['Glass interposer 그림에서 Die 아래의 짧은 Bump는 Front RDL pad에 닿는다. Board I/O는 RDL을 따라 이동한 뒤 TGV를 건너 Backside land에 도달한다. 여기서 전류가 바로 BGA로 내려갈 수 있을까? 아직 Organic substrate가 아래에 있다. 그 상면 Land로 건너가는 별도 Solder joint를 지난 뒤 Substrate의 Via와 BGA를 거친다.','Glass core substrate로 전환하자. 이번에는 Die가 Package substrate의 상부 Build-up에 접합된다. Glass는 그 기판의 중심층이고 TGV 양끝은 상하 Build-up과 이어진다. 독립 Interposer를 붙이는 공정이 사라지는 위치는 바로 이 Core 위다. Die attach와 Board attach는 여전히 필요하다.'],detail:['접합 수를 세는 기준','이 그림에서 서로 제작한 부품을 조립하는 면만 세면 독립 Interposer는 Die attach, Interposer attach, BGA attach의 세 면이고 Glass core는 두 면이다. Via–Pad의 증착 계면과 각 면의 Bump 개수는 별도다. 다른 Stack에는 그 단면에서 다시 센다.']},
+ {title:'같은 위치에 놓고 소재를 비교한다',paragraphs:['독립 Organic interposer는 Polymer dielectric과 Cu 층간 Via로 수직 경로를 만든다. Silicon은 미세 배선 기반을 제공하지만 관통 도체를 Si에서 절연해야 한다. Glass에서는 기판 자체의 전기적 절연을 활용하는 대신 가공된 Hole과 Edge에 생긴 손상, Cu 접착과 열팽창 차이가 검증 대상이다.','Glass가 Core가 되면 관심 위치도 이동한다. 조립체 전체에서 비대칭 Cu 분포와 Build-up 경화 이력이 곡률을 만들 수 있고, Singulation edge는 취급 중 파괴의 기점이 될 수 있다. 낮은 CTE 하나로 Warpage 순위를 매길 수 없다.'],detail:['같은 요구에서 후보를 줄이는 DOE','Die와 외형·배선 밀도·Cu 분포를 맞추고 Reflow 중 온도별 Warpage를 측정한다. TGV 입구와 중앙의 Cu 연속성, 열이력 전후 Chain 저항, Edge를 기점으로 한 파단 여부를 따로 기록한다. 자유 열변형 차이 Δε ≈ (αCu−αGlass)ΔT는 Engineering Estimation이며 일정한 평균 CTE와 균일 온도 가정에서만 쓴다. 구속 응력은 이 식으로 구할 수 없다.']},
+ {title:'Glass-Ceramic의 근거는 어디까지인가',paragraphs:['KYOCERA가 공개한 LTCC substrate는 Glass를 포함한 Ceramic 계열로, 등급에 따라 Cu 등의 도체와 함께 소성한다. Green sheet에 Via와 도체 패턴을 준비하고 층을 쌓아 소성하는 계열에서는 층간 등록과 수축 정합을 확인해야 한다. 이 재료 사례만으로 별도 Glass-Ceramic interposer의 RDL pitch, TGV 제조법, 조립 성능을 정할 수 없다. 적용을 판단하려면 대상의 Stack, Via 형성법과 소성 전후 치수 자료가 필요하다.'],detail:['관찰을 판단으로 바꾸기','Glass core에서 절단면 Edge crack이 보이면 먼저 기점을 기록한다. 동일 Edge finish의 미조립 Coupon과 조립품을 비교해 취급 손상과 열이력의 기여를 나눈다. 위치만으로 소재 계열 전체의 파괴강도를 일반화할 수 없다.']}
+ ],table:{head:['파란 Net의 경로','수직 연결과 하부 접속','먼저 확인할 단면'],rows:[
+ ['Organic interposer','별도 조립형 Polymer RDL via → 하부 Joint → Substrate','Dielectric–Cu 접착과 층간 Via 바닥'],
+ ['Silicon interposer','절연 TSV → 하부 Joint → Substrate','Liner 연속성과 TSV–RDL 접속'],
+ ['Glass interposer','TGV → 하부 Joint → Organic substrate','TGV 벽과 Backside land 아래의 접합'],
+ ['Glass core substrate','상부 Build-up → Core TGV → 하부 Build-up','TGV 양끝의 Land와 Core–Build-up 접착']
+ ]},close:'Glass의 이름을 가린 채 TGV 출구를 보자. 별도 Joint로 다음 기판을 만나면 Glass interposer, 같은 기판의 하부 Build-up으로 이어지면 여기서 비교한 Glass core 구조다.',refs:['glass','tgv','ltcc','book'],revisit:[["BK07", "Glass core로 전환"], ["BK06", "Glass interposer로 전환"]],links:[['interposer/A005','V1 단면에서 Glass interposer 경로 선택'],['interposer/A006','V1 단면에서 Glass core 경로 선택'],['lab','자유 열변형 계산']]
+},{
+ title:'접합 계면은 어떻게 설계하고 검증하는가',subject:'Pad·Finish와 불량 단면 해석',lead:'파란 Net의 첫 경계로 돌아오자. 위쪽 Die pad에 만든 Cu pillar와 아래쪽 Land의 Finish는 서로 다른 부품에서 준비된다. 둘이 만난 다음 무엇을 측정해야 좋은 접합이라고 말할 수 있을까?',section:'Die attach의 정상 단면과 모의 불량',
+ plates:[sequence('Cu pillar + solder cap','BK11-',['접합 전','정상 접합','높이 부족','국부 계면 틈'],['위쪽은 Die pad–UBM–Cu pillar–Solder cap이고 아래쪽은 Substrate의 Finish 처리 Land다. 가운데 빈 공간이 조립으로 닫힐 자리다.','Solder가 상대 Land에 젖어 전기적·기계적 경로를 만든 상태다. 반응층 두께는 생략했다.','동일한 Land 높이에서 Pillar 상부 구조가 물러나 접촉이 성립하지 않은 교육 단면이다.','국부 계면에 어두운 틈이 있지만 한쪽은 접촉한다. 이 단면 하나로 Chain Open이나 오염 성분을 확정할 수 없다.']),sequence('접합 전 Land finish','BK12-',['OSP','ENIG','ENEPIG'],['유기막은 보관 중 Cu 산화를 늦춘다. 조립 Flux와 열이력 뒤 젖음성을 평가한다.','Cu 위에 무전해 Ni(P)와 치환 Au가 있다. Solder와 반응할 Ni 계면의 부식 및 파단 위치를 확인한다.','Ni(P)와 Au 사이에 무전해 Pd가 있다. 동일한 Pad finish가 Solder와 Wire 요구를 모두 충족하는지 각각 검증한다.'])],
+ body:[
+ {title:'어느 Pad를 누가 준비하는가',paragraphs:['UBM은 Die pad와 Bump 사이의 접착·확산 차단·도금 기반 기능을 분담하는 금속 Stack이다. 이 예에서는 그 위의 Cu pillar가 높이를 유지하고 Solder cap이 상대 Substrate land에 젖는다. Bump는 접속 돌기의 총칭이고 Microbump는 미세 Pitch 접속을 가리킨다. 5장의 독립 Interposer라면 이 미세 접속은 Die pad와 Interposer의 Front RDL pad 사이에 놓일 수 있다. 높이·Pitch·UBM은 해당 조립 Stack에서 확인한다.','Reflow에서는 Solder가 녹아 상대 금속과 반응한다. Thermocompression bonding에서는 Bonder가 정렬·온도·하중·시간을 제어한다. 접촉 높이 분포가 크면 어떤 Pad는 닿기 전에 이웃 Pad가 과도하게 눌릴 수 있다. 접합 후 Underfill은 하중 경로를 바꾸므로 경화 수축과 계면 접착도 확인한다.'],detail:['Die attach와 Board attach','지금 확대하는 상대 전극은 Package substrate의 상부 Land다. BGA attach에서 상대는 PCB land이고 Solder 양과 열이력이 다르다. 같은 Finish 이름이어도 두 위치에 대한 Qualification을 별도로 확인한다.']},
+ {title:'Finish는 상대 금속과 열이력으로 선택한다',paragraphs:['가령 한 제품에 Solder land와 Au wire bond finger가 함께 있다고 하자. 두 면이 같은 공정을 공유할 수 있는지, 따로 처리할 수 있는지부터 정한다. Ni·Pd·Au를 쌓는 ENEPIG는 양쪽 용도를 검토할 수 있지만, 실제 Wire와 Solder alloy, 표면 상태와 열이력에서 각각 Bond pull 및 접합 강도를 검증해야 한다. Solder-only Cu land라면 OSP도 비교 대상이다.','아래 표는 접합 전 처리층의 순서다. 접합 뒤에는 보호층이 제거되거나 용해되고 반응층이 자라므로, 원래 도금층의 이름과 파단면 성분을 일대일 대응시키기 어렵다.'],detail:['Finish coupon을 만드는 법','동일한 Land 형상·Solder alloy·Flux·Reflow profile을 고정하고 Finish와 보관·열이력을 바꾼다. XRF의 도금 두께, 젖음, Shear 및 파단 위치를 한 좌표에 연결한다. Wire bond 요구가 있으면 별도 Wire 재료·조건의 Pull과 파단 모드를 추가한다.']},
+ {title:'교수자의 단면 판독 · 외곽 Chain의 간헐 Open',paragraphs:['관찰부터 적자. 교육용 사례에서 Reflow 뒤 외곽 Chain의 저항이 흔들리고 인접 정상 Chain은 안정하다. 정상 단면에는 Cap과 Land 사이 접촉이 연속돼 보이고, 불량 위치의 한 절단면에는 어두운 틈이 보인다. 여기까지로 알 수 있는 것은 전기 이상과 국부 형상이다.','첫 가설은 열간 Warpage 또는 Pillar 높이 편차로 접촉이 부족했다는 것이다. 두 번째 가설은 높이는 맞았지만 산화·오염 또는 열이력 차이로 젖음이 부족했다는 것이다. 절단·연마 중 생긴 틈도 배제해야 한다. X-ray 투영상에 큰 Void가 없어도 얇은 계면 틈은 남을 수 있다.','같은 좌표의 접합 전 높이 Map과 열간 Warpage를 정합하고, 인접 정상 Land와 불량 Land를 직교 방향에서 다시 절단한다. 모의 후속 결과로 높이 저점은 재현되지 않고 반복 단면에 미젖음 영역과 계면 파단이 남았다고 하자. 이때의 판단은 젖음 가설을 우선 검증하는 것이다. 표면 분석과 동일 열이력의 Finish 대조 Coupon 전에는 ENEPIG 변경을 승인할 근거가 부족하다.'],detail:['판단을 뒤집는 관찰','재절단에서 틈이 사라지고 여러 실패 좌표가 열간 저점과 일치하면 접촉 부족 쪽으로 우선순위를 바꾼다. SEM/EDS로 원소 분포를 조사하되 얇은 유기 잔사의 부재를 EDS 하나로 판정할 수 없다. 열사이클 중 저항 이력과 파단 위치로 개선 효과를 확인한다.']}
+ ],table:{head:['접합 전 Cu land','검토할 조건','판단에 필요한 증거'],rows:[
+ ['OSP · 유기 보호막','Cu 산화를 억제한 Solder-only land. Flux가 보호막을 제거한 뒤 Solder–Cu 반응이 진행된다.','보관과 반복 열이력 후 젖음, Cu–Sn 반응층과 파단 위치'],
+ ['ENIG · Ni(P) / Au','Solder land. 얇은 Au가 용해된 뒤 Ni 계면의 반응이 중요하다.','Ni 부식 상태, 도금 균일도, 실제 Alloy에서의 계면 파단'],
+ ['ENEPIG · Ni(P) / Pd / Au','Solder와 지정 Wire bond를 함께 요구하는 면. Pd가 Ni와 Au 사이에 있다.','Pd·Au 두께와 피복, Solder shear 및 해당 Wire pull·파단 모드']
+ ]},close:'Die pad와 상대 Land를 특정하고, 접합 전 형상·실제 열이력·접합 후 파단 위치를 같은 좌표에 놓는다. Finish 변경의 근거는 그 세 관찰을 연결할 때 생긴다.',refs:['book','finish','enig','underfill','amkor'],revisit:[["BK11-0", "접합 전 상대 Pad 보기"], ["BK12-2", "접합 전 ENEPIG 확대도 보기"], ["BK11-3", "계면 틈 다시 보기"]],links:[['bonding/die','Cu pillar 형성과 조립 11단계'],['bonding/joint','Interposer 하부 접합 진단']]
+}
+];

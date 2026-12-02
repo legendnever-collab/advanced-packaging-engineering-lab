@@ -17,7 +17,7 @@ with sync_playwright() as p:
     assert log.count('PASS')==3
     for width in (1440,390,360):
         page.set_viewport_size({'width':width,'height':900})
-        page.goto(uri)
+        page.goto(uri+"#assembly")
         expect(page.locator('h1')).to_have_text('Die → FC-BGA → PCB')
         for target,dest in [('.board-target','#build-up'),('main a[href="#process/proc-tgv"]','#process/proc-tgv'),('.trace-target','#rdl/N1')]:
             page.click(target)
