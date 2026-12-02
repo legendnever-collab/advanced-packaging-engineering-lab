@@ -3,7 +3,7 @@ const wait=ms=>new Promise(done=>setTimeout(done,ms));
 async function profile(width,height){
  const frame=document.createElement("iframe");
  frame.width=width;frame.height=height;frame.title=width+"px M0";
- frame.src="../dist/Packaging_Lab_M0.html";document.querySelector("#mount").replaceChildren(frame);
+ frame.src="../dist/Packaging_Lab_M4.html#process/proc-tgv";document.querySelector("#mount").replaceChildren(frame);
  const doc=()=>frame.contentDocument,one=s=>doc().querySelector(s),all=s=>Array.from(doc().querySelectorAll(s));
  let count=0;
  function check(ok,label){if(!ok)throw Error(width+"px / "+label);count++}

@@ -3,7 +3,7 @@ import {Head,Diagram,Refs,Action,Variant} from "../Shared";
 import {architectures,failures,decisions,steps,references,glossary} from "../store";
 export function Architecture({id}:{id:string}){
  const a=architectures.find(x=>x.id===id)??architectures[3];
- return <><Head kicker="PACKAGE ARCHITECTURE" title="Package 구조 비교" desc="신호가 어느 계면에서 들어오고, 어떤 수직 연결을 거쳐 다음 계면으로 나가는지 비교합니다."/>
+ return <><Head kicker="PACKAGE ARCHITECTURE" title="Package 구조 비교" desc="신호가 어느 계면에서 들어오고, 어떤 수직 연결을 거쳐 다음 계면으로 나가는지 비교합니다."/><a className="action" href="#build-up">M1 · PCB/HDI 및 FC-BGA Build-up 실습 →</a>
  <div className="tabs">{architectures.map(x=><a key={x.id} className={x===a?"on":""} href={"#architecture/"+x.id}>{x.name}</a>)}</div>
  <section className="panel viewer"><Diagram id={a.assetId}/><div className="inspect"><div className="kicker">{a.level}</div><h2>{a.name}</h2><p>{a.function}</p><p>{a.trade}</p>{a.id==="glass"&&<Action to="process/proc-tgv">공정 흐름 열기</Action>}</div></section>
  <section className="panel"><h2>구조별 비교</h2><div className="tablewrap"><table><thead><tr>{["구조","Core / dielectric","수직 연결","연결 범위"].map(t=><th key={t}>{t}</th>)}</tr></thead><tbody>{architectures.map(x=><tr key={x.id} className={x===a?"chosen":""}><th><a href={"#architecture/"+x.id}>{x.name}</a></th><td>{x.core}</td><td>{x.via}</td><td>{x.function}</td></tr>)}</tbody></table></div></section><Refs ids={a.referenceIds}/></>

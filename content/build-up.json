@@ -1,0 +1,11 @@
+{
+ "steps":[
+ ["Core","Cu-clad laminate의 Foil을 패터닝해 Inner pad와 Trace를 남긴다. Before는 연속된 Cu foil, After는 선택적으로 남은 Cu pad다.","Glass cloth 보강 Core 위의 Board 회로","Package core 위의 미세 배선용 Landing pad"],
+ ["Lamination","Vacuum press에서 Resin이 Cu 단차 사이로 흐르고 경화한다. 유동 부족은 Void, 과도한 유동은 절연 두께 편차를 만든다.","Resin-coated copper (RCC)를 적층해 외측 Foil을 남긴다.","ABF 계열 절연 Film을 적층한다. 이 예에서는 표면 Cu foil이 없다."],
+ ["Hole formation","Laser focus와 pulse overlap은 제거 부피를 바꾼다. 바닥에 Resin을 남기는 조건과 Cu target을 손상시키는 조건 사이에서 초점과 dose를 검토한다.","Foil opening을 형성한 뒤 Resin을 제거한다. 그림은 두 조작의 순변화를 표시한다.","절연 Film을 국부 제거하고 Inner pad에서 정지한다. 초점 위치만으로 가공 깊이를 보증할 수 없다."],
+ ["Desmear","습식 산화 또는 Plasma로 Via floor와 Wall의 유기물을 제거한다. 과처리는 표면 형상과 후속 Seed 부착 조건을 바꾼다.","Foil 입구 아래 Wall과 Cu target 가장자리를 함께 관찰한다.","Filler가 있는 Film에서는 돌출 입자와 잔류 Resin을 구분한다."],
+ ["Metallization","활성화·무전해 Cu가 전류 경로를 만들고 전해 Cu가 Via를 채운다. Seed 단절은 국부 무도금으로 이어질 수 있다.","얇은 Foil을 이용한 패턴 도금 후 배선 사이의 기저 Cu를 제거하는 예다.","SAP 예시. Resist opening에서 도금하고 Resist 박리 후 노출 Seed를 제거한다."],
+ ["Build-up","다음 절연층으로 현재 Pad를 덮는다. 다음 Via 정합과 접속 검사 기준은 직전 Cu층이다.","다음 HDI 절연층의 적층 직후다. 다음 외층 Foil과 개구는 생략한다.","다음 ABF를 적층한다. Stacked via를 선택하면 하부 충전과 평탄도가 다음 Target 조건이 된다."]
+ ],
+ "sources":[["IPC · Microvia Reliability in the Lead Free Environment","https://www.electronics.org/system/files/technical_resource/E30%26S02-6.pdf","Failure analysis에서 Via base 균열 및 Electroless Cu 주변 Inclusion을 관찰했다. Inclusion의 화학적 정체는 별도 분석 대상이다."],["Mechanism of void growth in electroless copper plating layer of microvias","https://doi.org/10.1186/s40712-025-00374-w","HDI substrate의 Electroless Cu와 Void 성장 연구. 아래 Coupon 선택은 교육용 실험 설계다."]]
+}

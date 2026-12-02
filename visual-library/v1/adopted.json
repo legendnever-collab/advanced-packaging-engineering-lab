@@ -1,0 +1,316 @@
+[
+  {
+    "id": "A011",
+    "title": "Full silicon interposer",
+    "revision": "1.0.0",
+    "states": [
+      {
+        "stateId": "A011-01",
+        "title": "Assembly section",
+        "svgPath": "assets/A011/A011-01.svg",
+        "pngPath": "assets/A011/A011-01.png",
+        "startInterface": "Die pad",
+        "endInterface": "Board land (L1)",
+        "useCondition": "Die-to-die 신호는 Interposer 위에서 수평으로 진행한다. Board I/O는 절연된 TSV와 Interposer 하부 접합을 통과한다.",
+        "datum": "Section A–A, die side up, shared geometry",
+        "sourceWindow": null
+      },
+      {
+        "stateId": "A011-02",
+        "title": "Via–pad detail",
+        "svgPath": "assets/A011/A011-02.svg",
+        "pngPath": "assets/A011/A011-02.png",
+        "startInterface": "Insulated TSV",
+        "endInterface": "Substrate land",
+        "useCondition": "Die-to-die 신호는 Interposer 위에서 수평으로 진행한다. Board I/O는 절연된 TSV와 Interposer 하부 접합을 통과한다.",
+        "datum": "Section A–A, die side up, shared geometry",
+        "sourceWindow": [
+          130,
+          93,
+          108,
+          99
+        ]
+      }
+    ],
+    "description": "Die-to-die 신호는 Interposer 위에서 수평으로 진행한다. Board I/O는 절연된 TSV와 Interposer 하부 접합을 통과한다.",
+    "refs": [
+      "BRIDGE",
+      "GLASS",
+      "PKG"
+    ],
+    "net": [
+      {
+        "id": "A011-pad",
+        "label": "Die pad"
+      },
+      {
+        "id": "A011-bump",
+        "label": "Die attach bump"
+      },
+      {
+        "id": "A011-rdl-pad",
+        "label": "Front RDL pad"
+      },
+      {
+        "id": "A011-rdl-via",
+        "label": "RDL via"
+      },
+      {
+        "id": "A011-rdl-trace",
+        "label": "Front RDL trace"
+      },
+      {
+        "id": "A011-feed",
+        "label": "Insulated TSV"
+      },
+      {
+        "id": "A011-back-via",
+        "label": "Backside RDL via"
+      },
+      {
+        "id": "A011-back-pad",
+        "label": "Interposer land"
+      },
+      {
+        "id": "A011-joint",
+        "label": "Interposer–substrate joint"
+      },
+      {
+        "id": "A011-sub-land",
+        "label": "Substrate land"
+      },
+      {
+        "id": "A011-upper-via",
+        "label": "Upper build-up via"
+      },
+      {
+        "id": "A011-capture",
+        "label": "Inner capture pad"
+      },
+      {
+        "id": "A011-barrel",
+        "label": "Plated core via"
+      },
+      {
+        "id": "A011-lower-pad",
+        "label": "Lower capture pad"
+      },
+      {
+        "id": "A011-lower-via",
+        "label": "Lower build-up via"
+      },
+      {
+        "id": "A011-land",
+        "label": "BGA land"
+      },
+      {
+        "id": "A011-ball",
+        "label": "BGA joint"
+      },
+      {
+        "id": "A011-board-land",
+        "label": "Board land (L1)"
+      }
+    ]
+  },
+  {
+    "id": "A005",
+    "title": "Glass interposer on substrate",
+    "revision": "1.0.0",
+    "states": [
+      {
+        "stateId": "A005-02",
+        "title": "Assembly section",
+        "svgPath": "assets/A005/A005-02.svg",
+        "pngPath": "assets/A005/A005-02.png",
+        "startInterface": "Die pad",
+        "endInterface": "Board land (L1)",
+        "useCondition": "Glass가 양면 RDL을 지지한다. TGV에서 나온 신호는 하부 RDL과 별도 Interposer–Substrate solder joint를 거쳐 Organic substrate에 진입한다.",
+        "datum": "Section A–A, die side up, shared geometry",
+        "sourceWindow": null
+      },
+      {
+        "stateId": "A005-03",
+        "title": "Via–pad detail",
+        "svgPath": "assets/A005/A005-03.svg",
+        "pngPath": "assets/A005/A005-03.png",
+        "startInterface": "TGV",
+        "endInterface": "Substrate land",
+        "useCondition": "Glass가 양면 RDL을 지지한다. TGV에서 나온 신호는 하부 RDL과 별도 Interposer–Substrate solder joint를 거쳐 Organic substrate에 진입한다.",
+        "datum": "Section A–A, die side up, shared geometry",
+        "sourceWindow": [
+          130,
+          93,
+          108,
+          99
+        ]
+      }
+    ],
+    "description": "Glass가 양면 RDL을 지지한다. TGV에서 나온 신호는 하부 RDL과 별도 Interposer–Substrate solder joint를 거쳐 Organic substrate에 진입한다.",
+    "refs": [
+      "GLASS",
+      "TGV",
+      "PKG"
+    ],
+    "net": [
+      {
+        "id": "A005-pad",
+        "label": "Die pad"
+      },
+      {
+        "id": "A005-bump",
+        "label": "Die attach bump"
+      },
+      {
+        "id": "A005-rdl-pad",
+        "label": "Front RDL pad"
+      },
+      {
+        "id": "A005-rdl-via",
+        "label": "RDL via"
+      },
+      {
+        "id": "A005-rdl-trace",
+        "label": "Front RDL trace"
+      },
+      {
+        "id": "A005-feed",
+        "label": "TGV"
+      },
+      {
+        "id": "A005-back-via",
+        "label": "Backside RDL via"
+      },
+      {
+        "id": "A005-back-pad",
+        "label": "Interposer land"
+      },
+      {
+        "id": "A005-joint",
+        "label": "Interposer–substrate joint"
+      },
+      {
+        "id": "A005-sub-land",
+        "label": "Substrate land"
+      },
+      {
+        "id": "A005-upper-via",
+        "label": "Upper build-up via"
+      },
+      {
+        "id": "A005-capture",
+        "label": "Inner capture pad"
+      },
+      {
+        "id": "A005-barrel",
+        "label": "Plated core via"
+      },
+      {
+        "id": "A005-lower-pad",
+        "label": "Lower capture pad"
+      },
+      {
+        "id": "A005-lower-via",
+        "label": "Lower build-up via"
+      },
+      {
+        "id": "A005-land",
+        "label": "BGA land"
+      },
+      {
+        "id": "A005-ball",
+        "label": "BGA joint"
+      },
+      {
+        "id": "A005-board-land",
+        "label": "Board land (L1)"
+      }
+    ]
+  },
+  {
+    "id": "A006",
+    "title": "Glass-core package substrate",
+    "revision": "1.0.0",
+    "states": [
+      {
+        "stateId": "A006-02",
+        "title": "Assembly section",
+        "svgPath": "assets/A006/A006-02.svg",
+        "pngPath": "assets/A006/A006-02.png",
+        "startInterface": "Die pad",
+        "endInterface": "Board land (L1)",
+        "useCondition": "Glass가 Package substrate의 영구 Core다. TGV에서 하부 Build-up via와 BGA로 이어지며 TGV 아래에 별도 Interposer–Substrate joint가 없다.",
+        "datum": "Section A–A, die side up, shared geometry",
+        "sourceWindow": null
+      },
+      {
+        "stateId": "A006-03",
+        "title": "Via–pad detail",
+        "svgPath": "assets/A006/A006-03.svg",
+        "pngPath": "assets/A006/A006-03.png",
+        "startInterface": "Upper build-up via",
+        "endInterface": "Lower capture pad",
+        "useCondition": "Glass가 Package substrate의 영구 Core다. TGV에서 하부 Build-up via와 BGA로 이어지며 TGV 아래에 별도 Interposer–Substrate joint가 없다.",
+        "datum": "Section A–A, die side up, shared geometry",
+        "sourceWindow": [
+          101,
+          84,
+          134,
+          77
+        ]
+      }
+    ],
+    "description": "Glass가 Package substrate의 영구 Core다. TGV에서 하부 Build-up via와 BGA로 이어지며 TGV 아래에 별도 Interposer–Substrate joint가 없다.",
+    "refs": [
+      "GLASS",
+      "TGV",
+      "SUB"
+    ],
+    "net": [
+      {
+        "id": "A006-pad",
+        "label": "Die pad"
+      },
+      {
+        "id": "A006-bump",
+        "label": "Die attach bump"
+      },
+      {
+        "id": "A006-sub-land",
+        "label": "Substrate land"
+      },
+      {
+        "id": "A006-upper-via",
+        "label": "Upper build-up via"
+      },
+      {
+        "id": "A006-capture",
+        "label": "Inner capture pad"
+      },
+      {
+        "id": "A006-tgv",
+        "label": "Core TGV"
+      },
+      {
+        "id": "A006-lower-pad",
+        "label": "Lower capture pad"
+      },
+      {
+        "id": "A006-lower-via",
+        "label": "Lower build-up via"
+      },
+      {
+        "id": "A006-land",
+        "label": "BGA land"
+      },
+      {
+        "id": "A006-ball",
+        "label": "BGA joint"
+      },
+      {
+        "id": "A006-board-land",
+        "label": "Board land (L1)"
+      }
+    ]
+  }
+]

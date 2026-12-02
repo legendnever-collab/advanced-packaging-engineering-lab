@@ -12,4 +12,4 @@ for(const match of html.matchAll(/<link\b[^>]*href="([^"]+\.css)"[^>]*>/g)){
 const policy="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'";
 html=html.replace("<head>",()=>'<head><meta http-equiv="Content-Security-Policy" content="'+policy+'"><link rel="icon" href="data:,">');
 const license=await readFile(new URL("../THIRD_PARTY_NOTICES.txt",import.meta.url),"utf8");
-await writeFile(new URL("Packaging_Lab_M0.html",root),html+"\n<!-- React, React DOM, Scheduler\n"+license+"-->");
+await writeFile(new URL("Packaging_Lab_M4.html",root),html+"\n<!-- React, React DOM, Scheduler\n"+license+"-->");

@@ -1,0 +1,2 @@
+# M5용 Reliability Illustration 보강
+추천 모델 Astra Work. 최신 Manifest에서 새 Asset ID를 배정한다. 같은 Assembly와 Joint 좌표를 유지해 초기, 열이력 후 Warpage, 습기 전처리 후 계면 관찰을 비교하는 SVG를 제작한다. 자유 열팽창·구속 변형과 가역 변위·잔류 변위를 구분한다. 평면 위치 Map에 절단선과 단면 방향을 표시한다. Crack과 Delamination은 관찰과 가설을 구분한다. 비축척·변형 확대 표기를 넣고 Material palette, Reference, Revision, 전후 State 연결을 검증한다. Editable SVG, PNG, Interactive template, Manifest, Preview gallery, 검증 기록을 인도한다.

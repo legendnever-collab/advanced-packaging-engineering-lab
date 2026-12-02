@@ -1,0 +1,14 @@
+{
+ "candidates": [
+  ["Organic interposer","Polymer dielectric의 Cu 미세 배선과 층간 via를 거쳐 하부 Build-up과 BGA로 연결한다. SHINKO i-THOP은 두 배선 구조를 기판에 통합한다. 별도 solder joint 유무는 적층 방식에 따라 달라진다."],
+  ["Silicon interposer","A011의 Board I/O는 Front RDL → Insulated TSV → Backside RDL → 별도 접합을 지난다. Die 간 수평 신호는 TSV를 우회할 수 있다."],
+  ["Glass interposer","A005에서는 TGV와 양면 RDL이 별도 Glass 부품에 있다. 하부 RDL에서 Organic substrate로 건너갈 때 접합이 추가된다."],
+  ["Glass core substrate","A006에서는 Glass가 Substrate 자체의 Core다. 상·하 Build-up이 Core TGV에서 연결되고 BGA가 Board에 닿는다."]
+ ],
+ "measurements": [
+  ["절연","동일 배선 간격의 Comb coupon에서 온습도·Bias를 고정하고 누설전류를 비교한다. 표면 오염과 절연체 내부 전도를 분리하려면 대조 Coupon이 필요하다."],
+  ["접착","같은 Cu 처리와 절연막 두께에서 열이력 전후 Peel strength를 비교하고 파단 위치를 기록한다. Cu 내부 파단과 계면 박리를 구분한다."],
+  ["열팽창","같은 외형·Die·Cu 분포의 Assembly에서 Reflow 온도 이력에 따른 Warpage를 측정한다. 재료 CTE 하나로 조립체 곡률을 예측하기 어렵다."],
+  ["취급","동일 두께·Edge finish의 Coupon으로 지지 간격을 고정한 굽힘 시험을 하고 파손 하중과 기점을 비교한다. Singulation 손상을 함께 기록한다."]
+ ]
+}

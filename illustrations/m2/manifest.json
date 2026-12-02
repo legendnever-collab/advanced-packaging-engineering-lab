@@ -1,0 +1,86 @@
+[
+  {
+    "id": "M2-SAP-0",
+    "revision": "1.0",
+    "file": "M2-SAP-0.svg",
+    "reference": "IMAPS; Mitsui; V0 B005/B006"
+  },
+  {
+    "id": "M2-SAP-1",
+    "revision": "1.0",
+    "file": "M2-SAP-1.svg",
+    "reference": "IMAPS; Mitsui; V0 B005/B006"
+  },
+  {
+    "id": "M2-SAP-2",
+    "revision": "1.0",
+    "file": "M2-SAP-2.svg",
+    "reference": "IMAPS; Mitsui; V0 B005/B006"
+  },
+  {
+    "id": "M2-SAP-3",
+    "revision": "1.0",
+    "file": "M2-SAP-3.svg",
+    "reference": "IMAPS; Mitsui; V0 B005/B006"
+  },
+  {
+    "id": "M2-SAP-4",
+    "revision": "1.0",
+    "file": "M2-SAP-4.svg",
+    "reference": "IMAPS; Mitsui; V0 B005/B006"
+  },
+  {
+    "id": "M2-mSAP-0",
+    "revision": "1.0",
+    "file": "M2-mSAP-0.svg",
+    "reference": "IMAPS; Mitsui; V0 B005/B006"
+  },
+  {
+    "id": "M2-mSAP-1",
+    "revision": "1.0",
+    "file": "M2-mSAP-1.svg",
+    "reference": "IMAPS; Mitsui; V0 B005/B006"
+  },
+  {
+    "id": "M2-mSAP-2",
+    "revision": "1.0",
+    "file": "M2-mSAP-2.svg",
+    "reference": "IMAPS; Mitsui; V0 B005/B006"
+  },
+  {
+    "id": "M2-mSAP-3",
+    "revision": "1.0",
+    "file": "M2-mSAP-3.svg",
+    "reference": "IMAPS; Mitsui; V0 B005/B006"
+  },
+  {
+    "id": "M2-mSAP-4",
+    "revision": "1.0",
+    "file": "M2-mSAP-4.svg",
+    "reference": "IMAPS; Mitsui; V0 B005/B006"
+  },
+  {
+    "id": "M2-N1",
+    "revision": "1.0",
+    "file": "M2-N1.svg",
+    "reference": "Educational topology"
+  },
+  {
+    "id": "M2-N2",
+    "revision": "1.0",
+    "file": "M2-N2.svg",
+    "reference": "Educational topology"
+  },
+  {
+    "id": "M2-short",
+    "revision": "1.0",
+    "file": "M2-short.svg",
+    "reference": "Educational hypothesis"
+  },
+  {
+    "id": "M2-neck",
+    "revision": "1.0",
+    "file": "M2-neck.svg",
+    "reference": "Educational hypothesis"
+  }
+]

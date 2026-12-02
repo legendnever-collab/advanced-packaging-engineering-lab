@@ -36,3 +36,11 @@ ZIP의 `M0.bundle`에서 이력을 복원하려면 압축을 푼 폴더에서 `g
 ## R0 및 Technical Illustration Library
 
 [R0 기준선 검증](docs/R0_BASELINE.md) · [V0 적용 범위](docs/R0_ASSET_COVERAGE.md) · [V0 원본 Pack](visual-library/v0/README.md) · [M1 지시문](docs/R0_M1_WORK_ORDER.md) · [V1 지시문](docs/R0_V1_WORK_ORDER.md)
+
+## M1 · PCB/HDI 및 FC-BGA Build-up
+
+`npm ci` 뒤 `npm run build`를 실행하면 `dist/Packaging_Lab_M1.html`이 생성된다. 앱에서 Package Architecture → M1 실습을 선택하거나 파일 URL 끝에 `#build-up`을 붙인다. [M1 검증 보고서](docs/M1_VALIDATION.md)와 [도면 Gallery](illustrations/m1/README.md)를 참조한다. 위의 M0 배포 파일명과 SHA는 m0-review 기준이다.
+
+## M2 · 미세 배선 학습
+
+현재 Branch에서는 `npm ci && npm run build` 후 `dist/Packaging_Lab_M2.html`을 연다. 기본 Assembly에서 FC-BGA Cu 배선을 선택한다. M1 PCB 및 Glass 사례에는 첫 화면이나 기존 Deep link로 접근한다. [검증 결과](docs/M2_VALIDATION.md), [Asset 및 Reference](docs/M2_ASSETS_REFERENCES.md), [M3 지시문](docs/M3_WORK_ORDER.md)을 참조한다.
