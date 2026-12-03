@@ -1,3 +1,4 @@
+import {Coupon} from './Coupon';
 import {Practical} from './Practical';
 import {useRef,useState} from 'react';
 import {chapters, type Plate} from '../../content/book/chapters';
@@ -72,10 +73,10 @@ function Chapter({n}:{n:number}){
 export function Book({page,id}:{page:string;id:string}){
  const n=Number(id);
  return <div className="book-shell"><header className="book-bar"><a href="#book" className="book-brand"><span aria-hidden="true">▤</span> APEL <small>Packaging Engineering Lab</small></a><nav><a href="#contents">목차</a><a href="#assembly">Explorer →</a></nav></header>
- {page==='chapter'&&Number.isInteger(n)&&n>=1&&n<=6?<Chapter key={n} n={n}/>:page==='book'?<main className="book-home">
+ {page==='coupon'?<Coupon/>:page==='chapter'&&Number.isInteger(n)&&n>=1&&n<=6?<Chapter key={n} n={n}/>:page==='book'?<main className="book-home">
  <header className="book-cover"><div className="cover-copy"><span className="book-overline">Advanced Packaging · 시각 강의</span><h1>Chip에서 <br/><em>Board</em>까지</h1><p>Die Pad에서 PCB까지, 하나의 전기적 연결을 따라<br className="wide-only"/> 패키지의 구조와 공정을 읽는 여섯 장의 강의.</p><div className="cover-actions"><a href="#chapter/1">1장부터 바로 읽기 <span>→</span></a><a href="#contents">전체 목차</a></div></div>
  <div className="cover-art"><img src={cover} alt="Silicon die와 Flip-chip bump, Package substrate, BGA, PCB의 분해도"/></div></header>
- <aside className="glass-entry"><strong>실무 강의 · Glass Interposer</strong><a href="#chapter/4">04　공정과 장비</a><a href="#chapter/5">05　양면 RDL</a><a href="#chapter/6">06　접합과 검사</a></aside><section className="home-contents"><h2>강의 목차</h2><Contents/></section>
- </main>:<main className="book-toc"><span className="book-overline">Chip에서 Board까지</span><h1>{page==='chapter'?'장을 찾을 수 없습니다':'전체 목차'}</h1><Contents/></main>}
+ <aside className="glass-entry"><strong>실무 강의 · Glass Interposer</strong><a href="#chapter/4">04　공정과 장비</a><a href="#chapter/5">05　양면 RDL</a><a href="#chapter/6">06　접합과 검사</a><a href="#coupon">Coupon CSV 대조 →</a></aside><section className="home-contents"><h2>강의 목차</h2><Contents/></section>
+ </main>:<main className="book-toc"><span className="book-overline">Chip에서 Board까지</span><h1>{page==='chapter'?'장을 찾을 수 없습니다':'전체 목차'}</h1><Contents/><a className="cp-link" href="#coupon">6장 실습 · Coupon CSV 대조 →</a></main>}
  <footer className="book-footer">Advanced Packaging Engineering Lab <a href="#book">강의 홈 ↑</a></footer></div>
 }

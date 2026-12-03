@@ -269,6 +269,7 @@ function Diagnosis() {
           개선 효과를 확인하기 전에는 Lot 인수와 Finish 변경을 보류한다.
         </p>
       </details>
+      <a className="cp-link" href="#coupon">다른 시험편으로 비교하기 · Coupon CSV 실습 →</a>
     </section>
   );
 }

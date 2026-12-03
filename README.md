@@ -4,6 +4,8 @@
 
 4–6장에서는 가상 Glass Interposer의 17개 공정과 장비·검사, 접합 선택, 가격 근거 및 RFQ를 다룬다. [실행 안내](review/START_HERE.html)와 [실무 개정 검토 기록](docs/PRACTICAL_REVIEW.md)을 함께 제공한다.
 
+홈 또는 6장 하단에서 **Coupon CSV 대조**(`#coupon`)를 연다. [가상 예시](content/book/coupon-example.csv)로 좌표 반전과 누락, 측정 구간을 확인한다. 로컬 입력은 승인된 비식별 CSV로 제한한다. [입력 규약과 판독 범위](docs/COUPON_REVIEW.md)
+
 ## 실행과 검증
 
 [오프라인 실행본](review/Chip_to_Board.html)을 다운로드해 브라우저에서 연다. 전체 목차는 `#contents`, 장별 주소는 `#chapter/1`부터 `#chapter/6`이다. 기존 조립 실습은 `#assembly`로 연다. 문헌 원문 링크를 제외한 강의와 Explorer는 오프라인에서 동작한다.
