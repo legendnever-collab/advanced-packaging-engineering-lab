@@ -16,9 +16,9 @@ function App(){
  const [hash,setHash]=useState(location.hash.slice(1)),[menu,setMenu]=useState(false);
  const [raw,id=""]=hash.split("/"),page=raw||"book",current=menus.find(x=>x[0]===(["bonding","interposer","build-up","rdl","assembly"].includes(page)?"architecture":page==="lesson"?"process":page));
  useEffect(()=>{function change(){setHash(location.hash.slice(1));setMenu(false)}window.addEventListener("hashchange",change);return()=>window.removeEventListener("hashchange",change)},[]);
- useEffect(()=>{window.scrollTo(0,0);document.title=(page==="chapter"?chapters[Number(id)-1]?.title||"전체 목차":["book","contents"].includes(page)?"Chip에서 Board까지":current?.[1]||"Technical Glossary")+" · Packaging Lab"},[page,id,current]);
+ useEffect(()=>{window.scrollTo(0,0);document.title=(page==="coupon"?"Coupon 측정값 대조":page==="chapter"?chapters[Number(id)-1]?.title||"전체 목차":["book","contents"].includes(page)?"Chip에서 Board까지":current?.[1]||"Technical Glossary")+" · Packaging Lab"},[page,id,current]);
  useEffect(()=>{const close=(e:KeyboardEvent)=>{if(e.key==="Escape")setMenu(false)};window.addEventListener("keydown",close);return()=>window.removeEventListener("keydown",close)},[]);
- if(["book","contents","chapter"].includes(page)) return <Book page={page} id={id}/>;
+ if(["book","contents","chapter","coupon"].includes(page)) return <Book page={page} id={id}/>;
  let body;
  switch(page){
  case "bonding":body=<Bonding key={id} id={id}/>;break;

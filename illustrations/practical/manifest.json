@@ -1,0 +1,13 @@
+{
+ "revision":1,
+ "scale":"Not to scale",
+ "source":"Sections.tsx",
+ "references":"../../content/book/machineLinks.json",
+ "validation":"Educational Example. Browser-checked consecutive states and coordinate registration. Representative paths only, not a mask or process specification.",
+ "assets":[
+  {"id":"GX01","datum":"Glass A up, TGV x=225","frames":"00–17","scope":"Single filled TGV, top Cu trace and adjacent isolated trace, back routing, landed pillar","refs":["tsvglass","cu:1","altpvd"]},
+  {"id":"GX02","datum":"Upper metal surface y=52","frames":"01–06","scope":"Alternative pad pairs, h qualitative","refs":["technical","newtc:1","newhb"]},
+  {"id":"GX03","datum":"A1 at upper left after flip","frames":"01–02","scope":"GX02 pillar reused at control B2 and suspect A3. Map UI in Practical.tsx","refs":["probe","warp","height","scope:1"]},
+  {"id":"GX04","datum":"Glass A up, TGV x=184","frames":"01–17","scope":"Assembled location, substrate shown for orientation. Ring is not a defect.","refs":["tsvglass"]}
+ ]
+}

@@ -1,0 +1,35 @@
+.book-shell main.coupon{max-width:1240px;padding-block:36px 56px;line-height:1.72;overflow-wrap:anywhere;word-break:keep-all}
+.coupon h1{margin:10px 0 12px;font-size:clamp(30px,4vw,46px)}
+.coupon header p{max-width:690px;font-size:17px}
+.coupon h2,.coupon h3,.coupon h1{color:var(--navy)}
+.cp-tools,.cp-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cp-tools{margin:22px 0 10px}
+.cp-tools button,.cp-grid select,.cp-map button{background:white;border:1px solid #a2b8af;border-radius:4px;padding:9px 14px;color:var(--navy);font:inherit}
+.cp-tools button:first-child{background:var(--navy);color:white;border-color:var(--navy)}
+.cp-tools a,.coupon details a,.cp-link{color:var(--teal);text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.cp-link{display:inline-block;margin:18px 0}
+.cp-tools a{margin:0 5px;font-size:14px}
+.cp-privacy,.cp-grid p,.coupon small{color:#4a6565;font-size:13px;font-weight:400}
+.cp-intro,.cp-board{margin:26px 0;background:#fff;border-top:3px solid var(--teal);padding:clamp(14px,2.2vw,30px)}
+.cp-intro p,.coupon details p,.cp-note p{margin:10px 0}
+.cp-intro p,.coupon details p{max-width:820px}
+.cp-head{justify-content:space-between;padding-bottom:14px;margin-bottom:19px;border-bottom:1px solid var(--rule)}
+.cp-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(18px,3vw,44px)}
+.cp-scroll{overflow:auto;max-height:390px;margin:12px -3px;padding:3px}
+.cp-map{display:grid;gap:5px}
+.cp-map button{padding:12px 2px;background:#edf4ef;border-color:#d8e4dd}
+.cp-map button.event{background:#ffe6ce}
+.cp-map button.incomplete{background:#eee;border:1px dashed #7d8987}
+.cp-map button[aria-pressed=true]{background:var(--navy);color:white;border-color:var(--navy)}
+.cp-map button:hover{border-color:var(--navy)}
+.cp-map button span,.coupon td small{display:block;font-size:12px}
+.cp-grid select{margin:0 0 6px 8px;font-size:14px;max-width:75%}
+.coupon table{min-width:0;width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;font-variant-numeric:tabular-nums}
+.coupon th,.coupon td{text-align:left;padding:9px 7px;border-bottom:1px solid var(--rule);vertical-align:top}
+.coupon th:first-child{width:23%}
+.coupon thead{background:#edf4ef}
+.cp-note,.coupon [role=alert]{background:#edf4ef;padding:16px;margin-top:18px}
+.cp-note.pending,.coupon [role=alert]{background:#fff0db}
+.coupon details{border-top:1px solid var(--rule);padding:16px 0}
+.coupon summary{font-weight:650}
+@media(max-width:780px){.cp-grid{grid-template-columns:minmax(0,1fr)}.coupon table{font-size:13px}.coupon th,.coupon td{padding:8px 3px}.coupon td small{font-size:11px}.cp-head small{display:block}.cp-tools button{font-size:14px}.coupon header p{font-size:15px}}

@@ -1,0 +1,251 @@
+.glass-entry,
+.practice .stage-head,
+.practice .step-nav,
+.practice .switches {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.glass-entry {
+  padding: 18px 24px;
+  background: #e5ede6;
+  gap: 14px 32px;
+  font-size: 14px;
+}
+.glass-entry strong {
+  margin-right: auto;
+}
+.practice {
+  max-width: 1030px;
+  margin: 50px auto 20px;
+  border-top: 3px solid var(--teal);
+  padding-top: 27px;
+  line-height: 1.78;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+.practice h2,
+.practice h3,
+.practice h4 {
+  color: var(--navy);
+  line-height: 1.38;
+  margin: 14px 0;
+}
+.practice h2 {
+  font-size: clamp(24px, 3vw, 34px);
+}
+.practice h3 {
+  font-size: 22px;
+}
+.practice p {
+  margin: 11px 0;
+}
+.practice > p,
+.practice .reading {
+  max-width: 780px;
+}
+.practice small,
+.practice .note {
+  display: block;
+  color: #496665;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.practice button,
+.go-glass,
+.practice select {
+  font: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  border: 1px solid #afc8bf;
+  background: white;
+  color: var(--teal);
+  border-radius: 6px;
+  padding: 8px 13px;
+  min-height: 40px;
+}
+.practice button[aria-pressed="true"],
+.practice button:hover,
+.go-glass:hover {
+  background: var(--teal);
+  color: white;
+}
+.practice button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.practice .reading button {
+  background: transparent;
+  color: var(--teal);
+  padding: 0 4px 0 0;
+  border: none;
+  min-height: auto;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.practice .stage {
+  margin: 26px 0 10px;
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.practice .stage-head,
+.practice .step-nav {
+  justify-content: space-between;
+  background: #173e42;
+  padding: 12px 18px;
+}
+.practice .stage-head small {
+  color: #d0e9d5;
+  letter-spacing: 2px;
+}
+.practice select {
+  max-width: 100%;
+}
+.practice .step-nav {
+  background: #eaf1ec;
+}
+.practice .pair,
+.practice .accept,
+.practice .budget,
+.practice .maps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 20px;
+}
+.practice .drawing,
+.practice .panel {
+  padding: 20px;
+  min-width: 0;
+}
+.practice .panel {
+  background: #f3f6f2;
+  max-height: 545px;
+  overflow: auto;
+  scroll-margin-top: 12px;
+}
+.practice svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: white;
+  margin: 12px 0;
+}
+.svg-action {
+  cursor: pointer;
+}
+.svg-action:hover rect,
+.svg-action:focus rect {
+  stroke: var(--teal);
+  stroke-width: 2;
+}
+.practice details {
+  border-block-start: 1px solid #b3c9bf;
+  padding: 15px 0;
+  margin: 16px 0;
+}
+.practice summary,
+.practice a,
+.glass-entry a {
+  color: var(--teal);
+  font-weight: 650;
+  cursor: pointer;
+}
+.practice a {
+  font-size: 13px;
+  text-decoration: underline;
+}
+.practice .eq,
+.practice .accept > div,
+.practice .budget > div {
+  background: white;
+  border-left: 3px solid #a3bba6;
+  padding: 14px;
+  margin-top: 10px;
+  font-size: 14px;
+}
+.practice .eq b {
+  font-size: 13px;
+  color: #874d18;
+}
+.practice .budget,
+.practice .maps {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.practice textarea {
+  display: block;
+  width: 100%;
+  height: 350px;
+  padding: 16px;
+  color: #234247;
+  font: inherit;
+  font-size: 14px;
+  border: 1px solid #aabfb7;
+}
+.practice .diag,
+.practice .joints {
+  margin: 34px 0;
+  padding-top: 26px;
+  border-top: 2px solid var(--teal);
+}
+.practice .maps > div > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  margin-top: 6px;
+}
+.practice .maps button {
+  padding: 4px;
+  font-size: 13px;
+}
+.practice .maps button[aria-pressed="true"] small,
+.practice .maps button:hover small {
+  color: white;
+}
+.practice .joints .pair {
+  align-items: center;
+  margin: 20px 0;
+}
+@media (max-width: 780px) {
+  .practice .pair,
+  .practice .budget,
+  .practice .maps,
+  .practice .accept {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+  }
+  .practice .panel,
+  .practice .drawing {
+    padding: 14px;
+  }
+  .practice .panel {
+    max-height: none;
+  }
+  .glass-entry strong {
+    width: 100%;
+  }
+  .glass-entry {
+    gap: 9px;
+  }
+  .practice .diag .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .practice .stage-head {
+    padding: 12px;
+  }
+  .practice .maps button {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 4px;
+  }
+  .practice .maps {
+    font-size: 13px;
+  }
+}
