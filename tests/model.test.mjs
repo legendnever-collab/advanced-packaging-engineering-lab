@@ -131,3 +131,51 @@ test('M6 gate edge, timing shift, non-target echoes and re-registration',()=>{
 test('M6 invalid inputs never return a measurement',()=>{
   for(const p of [{na:NaN},{na:0},{tilt:31},{offset:16},{gate:11},{shift:Infinity}])assert.throws(()=>fa(p),RangeError)
 })
+
+import {design,analyze,effects,csv as doeCsv} from '../src/models/doe.ts'
+const demo=design(731,0,'complete')
+test('M7 randomized complete blocks and stable coupon IDs',()=>{
+  assert.deepEqual(demo,design(731,0,'complete'))
+  assert.notDeepEqual(demo,design(732,0,'complete'))
+  for(const seed of [1,731,732,999999]){
+    const runs=design(seed,0,'complete')
+    assert.equal(new Set(runs.map(r=>r.id)).size,24)
+    for(const lot of [1,2,3])for(const i of [0,1,2,3]){
+      const cells=runs.filter(r=>r.lot===lot&&r.cell===i)
+      assert.deepEqual(cells.map(r=>r.rep).sort(),[1,2])
+    }
+    assert.deepEqual(analyze(runs,'opens'),analyze(demo,'opens'))
+  }
+})
+test('M7 simple effects, main effects, difference-in-differences and AB convention',()=>{
+  assert.deepEqual(analyze(demo,'opens').fx,{low:-5,high:-1,A:-3,B:4,AB:2,difference:4})
+  assert.equal(analyze(design(3,1,'complete'),'opens').fx.AB,0)
+  assert.equal(analyze(design(3,2,'complete'),'opens').fx.A,0)
+  assert.equal(analyze(design(3,2,'complete'),'opens').fx.AB,5)
+  assert.ok(Math.abs(analyze(demo,'gap').fx.A+1.6)<1e-9)
+  assert.equal(analyze(demo,'section').cells[2].mean,400/6)
+})
+test('M7 block contrasts average to pooled contrasts',()=>{
+  for(const m of ['gap','opens','section'])for(const f of ['A','B','AB']){
+    const pooled=analyze(demo,m).fx[f]
+    const mean=[1,2,3].reduce((n,l)=>n+analyze(demo.filter(r=>r.lot===l),m).fx[f],0)/3
+    assert.ok(Math.abs(pooled-mean)<1e-10)
+  }
+})
+test('M7 missing response withholds only affected contrasts, reread never increases n',()=>{
+  const lost=design(731,0,'missing'),back=design(731,0,'recovered')
+  assert.equal(analyze(lost,'opens').fx,null)
+  assert.equal(analyze(lost,'opens').cells[3].n,5)
+  assert.deepEqual(analyze(lost,'gap'),analyze(demo,'gap'))
+  assert.deepEqual(analyze(back,'opens'),analyze(demo,'opens'))
+  assert.deepEqual(back.map(r=>r.id),demo.map(r=>r.id))
+  assert.equal(back.filter(r=>r.status==='recovered').length,1)
+  assert.match(doeCsv(lost,731,0),/,,[01],missing/)
+  assert.equal(doeCsv(back,731,0).split('\n').length,25)
+})
+test('M7 malformed designs, incomplete or duplicate data',()=>{
+  assert.throws(()=>effects([0,1,NaN,0]))
+  for(const seed of [-1,0,0.5,1000000])assert.throws(()=>design(seed,0,'complete'))
+  assert.equal(analyze([...demo,demo[0]],'opens').fx,null)
+  assert.equal(analyze(demo.slice(1),'opens').fx,null)
+})
