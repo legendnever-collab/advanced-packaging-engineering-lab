@@ -1,0 +1,104 @@
+[
+  {
+    "id": "M1-pcb-0",
+    "version": "1.0.0",
+    "file": "M1-pcb-0.svg",
+    "title": "Core stock"
+  },
+  {
+    "id": "M1-pcb-1",
+    "version": "1.0.0",
+    "file": "M1-pcb-1.svg",
+    "title": "Patterned Cu core"
+  },
+  {
+    "id": "M1-pcb-2",
+    "version": "1.0.0",
+    "file": "M1-pcb-2.svg",
+    "title": "Laminated dielectric"
+  },
+  {
+    "id": "M1-pcb-3",
+    "version": "1.0.0",
+    "file": "M1-pcb-3.svg",
+    "title": "Laser opening"
+  },
+  {
+    "id": "M1-pcb-4",
+    "version": "1.0.0",
+    "file": "M1-pcb-4.svg",
+    "title": "Conditioned surface"
+  },
+  {
+    "id": "M1-pcb-5",
+    "version": "1.0.0",
+    "file": "M1-pcb-5.svg",
+    "title": "Patterned plated Cu"
+  },
+  {
+    "id": "M1-pcb-6",
+    "version": "1.0.0",
+    "file": "M1-pcb-6.svg",
+    "title": "Next build-up film"
+  },
+  {
+    "id": "M1-fcbga-0",
+    "version": "1.0.0",
+    "file": "M1-fcbga-0.svg",
+    "title": "Core stock"
+  },
+  {
+    "id": "M1-fcbga-1",
+    "version": "1.0.0",
+    "file": "M1-fcbga-1.svg",
+    "title": "Patterned Cu core"
+  },
+  {
+    "id": "M1-fcbga-2",
+    "version": "1.0.0",
+    "file": "M1-fcbga-2.svg",
+    "title": "Laminated dielectric"
+  },
+  {
+    "id": "M1-fcbga-3",
+    "version": "1.0.0",
+    "file": "M1-fcbga-3.svg",
+    "title": "Laser opening"
+  },
+  {
+    "id": "M1-fcbga-4",
+    "version": "1.0.0",
+    "file": "M1-fcbga-4.svg",
+    "title": "Conditioned surface"
+  },
+  {
+    "id": "M1-fcbga-5",
+    "version": "1.0.0",
+    "file": "M1-fcbga-5.svg",
+    "title": "Patterned plated Cu"
+  },
+  {
+    "id": "M1-fcbga-6",
+    "version": "1.0.0",
+    "file": "M1-fcbga-6.svg",
+    "title": "Next build-up film"
+  },
+  {
+    "id": "M1-pth",
+    "version": "1.0.0",
+    "file": "M1-pth.svg",
+    "title": "PCB \u00b7 Plated through-hole"
+  },
+  {
+    "id": "M1-blind",
+    "version": "1.0.0",
+    "file": "M1-blind.svg",
+    "title": "FC-BGA \u00b7 Blind microvia"
+  },
+  {
+    "id": "M1-assembly",
+    "version": "1.0.0",
+    "file": "M1-assembly.svg",
+    "title": "Die to board \u00b7 assembly context"
+  }
+]

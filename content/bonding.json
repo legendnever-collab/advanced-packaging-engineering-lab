@@ -1,0 +1,24 @@
+{
+ "stages":[
+ ["D003-01","UBM / Seed","Pad 위 접착·확산 방지·전류 공급 기능을 재료 Stack에 배분한다. Seed 연속성과 Pad 계면 청정도가 후속 도금을 좌우한다."],
+ ["D003-02","Resist mold","노광·현상으로 Pillar 위치와 단면을 정한다. Opening 바닥에 남은 Resist는 국부 도금을 방해한다."],
+ ["D003-03","Cu plating","정류기가 Wafer seed에 전류를 공급하면 전해조의 Cu 이온이 Opening 안에서 환원된다. 전류 분포와 물질 전달의 차이는 위치별 높이 편차로 나타날 수 있다."],
+ ["D003-04","Solder cap","Mold 안에서 Pillar 끝에 Solder를 형성한다. Cap 체적은 접합 시 변형 여유와 인접 Joint 사이의 간격에 함께 영향을 준다."],
+ ["D003-05","Resist strip","Mold를 제거해 Pillar 측벽과 주변 Seed를 노출한다. 이 시점에는 인접 Pad 사이에 공통 Seed가 남아 있다."],
+ ["D003-06","Seed etch","노출된 금속을 제거해 인접 Net을 분리한다. 잔류 Seed와 과도한 측면 식각을 함께 확인한다."],
+ ["D003-07","Cap reflow","녹은 Solder가 표면장력과 젖음에 따라 재배치된다. 접합 전에는 동일 기준면의 Pillar-plus-cap 높이 분포를 기록한다."],
+ ["D005-01","Alignment","조립 단면으로 전환한다. Bonder가 양측 Fiducial을 읽고 Pillar와 Receiving pad의 중심을 맞춘다."],
+ ["D005-02","First contact","Head와 Stage의 평행도, 국부 Warpage, Bump 높이가 최초 접촉 위치를 결정한다. 한 위치의 접촉만으로 전체 Array의 접촉을 판정할 수 없다."],
+ ["D005-03","Thermocompression","가열 Head와 Stage가 힘과 온도 이력을 가한다. 부족한 접촉·젖음은 Open을, 과도한 Solder 변형은 Bridge 위험을 높인다."],
+ ["D005-04","Underfill","이 예시는 접합 뒤 Capillary underfill을 주입하는 순서다. 경화 후에는 열이력에 따른 저항 변화와 단면의 계면 손상을 함께 대조한다."]
+ ],
+ "fields":[
+ ["Coupon", "불량 좌표와 매칭한 접합 전 Witness","불량 Joint와 인접 정상 Joint","위치 미상의 양품"],
+ ["검사면", "Pad 기준 상면 높이 Map","Bump 중심을 지나는 수직 단면","임의의 가장자리 단면"],
+ ["측정값", "국부 높이 편차","양측 접촉과 계면 연속성","Chain 전체 저항"]
+ ],
+ "cases":[
+ ["높이 편차","외곽 Chain에서 간헐 Open이 관찰됐다. 접합 전 저점이 있었는지 조사한다.","동일 좌표의 Witness에서 인접 정상 위치와 유사한 높이가 관찰됐다.","좌표가 일치하는 높이 Map에서 저점이 없다","접합 후 Chain이 Open이다"],
+ ["계면 결함","접합 전 높이 Map에서 뚜렷한 저점이 없었으나 조립 뒤 Open이 발생했다. 계면 불연속을 조사한다.","중심 단면에서 양측 접촉과 연속 반응층이 관찰됐다.","반복 단면에서도 젖음과 계면 연속성이 유지된다","한 단면에서 계면 틈이 관찰된다"]
+ ]
+}

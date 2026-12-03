@@ -1,4 +1,18 @@
-# Advanced Packaging Engineering Lab · M0
+# Advanced Packaging Engineering Lab · Chip에서 Board까지
+
+《Chip에서 Board까지》는 Die Pad에서 PCB까지 하나의 Net을 따라 FC-BGA, Multi-die, Build-up, 미세 배선·Via, Glass와 접합 신뢰성을 배우는 한국어 시각 강의다. 홈에서 **1장부터 바로 읽기**를 선택한다. 장별 단면 조작, 본문의 단면 바로가기, 교수자의 검사 판독과 M0–M4 Explorer를 제공한다.
+
+## 실행과 검증
+
+[오프라인 실행본](review/Chip_to_Board.html)을 다운로드해 브라우저에서 연다. 전체 목차는 `#contents`, 장별 주소는 `#chapter/1`부터 `#chapter/6`이다. 기존 조립 실습은 `#assembly`로 연다. 문헌 원문 링크를 제외한 강의와 Explorer는 오프라인에서 동작한다.
+
+Node 22.12 이상에서 `npm ci`, `npm run dev`로 개발 서버를 연다. `npm run build`는 TypeScript·콘텐츠 검사, 모델 테스트와 Production Build를 수행해 `dist/Chip_to_Board.html`을 생성한다. 아래 기존 Milestone 기록의 배포 파일명은 각 시점의 이름이다.
+
+- 강의 원고·출처는 `content/book`, 단면 SVG·생성기는 `illustrations/book`, 화면은 `src/pages/Book.tsx`에 있다.
+- [검증 기록](docs/BOOK_REVIEW.md) · [도면 명세와 PNG Pack 생성](illustrations/book/README.md)
+
+## M0 인수 기록
+
 
 **실행** — `Packaging_Lab_M0.html`을 내려받아 Chrome 또는 Edge로 연다. 앱 코드, Knowledge Data, 계산 모델, SVG는 파일 안에 들어 있다. 외부 출처를 직접 열 때만 인터넷이 필요하다. 휴대전화의 파일 미리보기가 JavaScript를 제한하면 브라우저에서 연다.
 
@@ -36,3 +50,11 @@ ZIP의 `M0.bundle`에서 이력을 복원하려면 압축을 푼 폴더에서 `g
 ## R0 및 Technical Illustration Library
 
 [R0 기준선 검증](docs/R0_BASELINE.md) · [V0 적용 범위](docs/R0_ASSET_COVERAGE.md) · [V0 원본 Pack](visual-library/v0/README.md) · [M1 지시문](docs/R0_M1_WORK_ORDER.md) · [V1 지시문](docs/R0_V1_WORK_ORDER.md)
+
+## M1 · PCB/HDI 및 FC-BGA Build-up
+
+`npm ci` 뒤 `npm run build`를 실행하면 `dist/Packaging_Lab_M1.html`이 생성된다. 앱에서 Package Architecture → M1 실습을 선택하거나 파일 URL 끝에 `#build-up`을 붙인다. [M1 검증 보고서](docs/M1_VALIDATION.md)와 [도면 Gallery](illustrations/m1/README.md)를 참조한다. 위의 M0 배포 파일명과 SHA는 m0-review 기준이다.
+
+## M2 · 미세 배선 학습
+
+현재 Branch에서는 `npm ci && npm run build` 후 `dist/Packaging_Lab_M2.html`을 연다. 기본 Assembly에서 FC-BGA Cu 배선을 선택한다. M1 PCB 및 Glass 사례에는 첫 화면이나 기존 Deep link로 접근한다. [검증 결과](docs/M2_VALIDATION.md), [Asset 및 Reference](docs/M2_ASSETS_REFERENCES.md), [M3 지시문](docs/M3_WORK_ORDER.md)을 참조한다.

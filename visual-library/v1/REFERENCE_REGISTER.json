@@ -1,0 +1,42 @@
+{
+  "PCB": [
+    "ECSS-Q-ST-70-12C (2014)",
+    "§11.3 Fig. 11-1, staggered / stacked microvia geometry",
+    "https://ecss.nl/wp-content/uploads/standards/ecss-q/ECSS-Q-ST-70-12C14July2014.pdf"
+  ],
+  "FC": [
+    "High-Performance Flip-Chip BGA Technology Based on Thin-Core and Coreless Package Substrate",
+    "JIEP 11(3), 212–216 (2008)",
+    "https://doi.org/10.5104/jiep.11.212"
+  ],
+  "CORELESS": [
+    "SHINKO Substrate Line-up",
+    "Flip-Chip Package Coreless Substrate, DLL3",
+    "https://www.shinko.co.jp/english/product/docs/substrate_EN.pdf"
+  ],
+  "BRIDGE": [
+    "Intel Foundry EMIB Technology Brief",
+    "pp. 1–2, Figs. 1–2, substrate cavity and local silicon routing; classic EMIB and EMIB-T",
+    "https://www.intel.com/content/dam/www/central-libraries/us/en/documents/2025-07/emib-product-brief.pdf"
+  ],
+  "GLASS": [
+    "IEEE EPS, July 2026",
+    "§II.D Glass Substrates; glass core vs glass interposer, adjacent silicon interposer discussion",
+    "https://eps.ieee.org/wp-content/uploads/2026/07/EPS_Jul2026-web.pdf"
+  ],
+  "TGV": [
+    "A Review of Glass Substrate Technologies",
+    "§2.1, through glass vias; RDL",
+    "https://www.mdpi.com/2674-0729/4/3/37"
+  ],
+  "SUB": [
+    "Materials for Advanced Packaging (Lu & Wong, 2009)",
+    "Ch. 7, organic build-up and coreless substrates",
+    ""
+  ],
+  "PKG": [
+    "Advanced Packaging Fundamentals for Semiconductor Engineers (2025)",
+    "PDF pp. 7–10, Advanced-package components",
+    ""
+  ]
+}
