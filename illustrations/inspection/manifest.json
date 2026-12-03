@@ -1,0 +1,11 @@
+{
+  "revision":1,"source":"Frames.tsx","references":"../../content/book/inspection.ts",
+  "datum":"Die-side local coordinates about the selected joint, +x right, +y down. The hidden A3 gap is an educational ellipse in the Solder–Cu land interface.",
+  "assets":[
+    {"id":"FA01","frames":["A3","high-NA","B2"],"scope":"Surface access, NA and site map. NTS.","refs":[1]},
+    {"id":"FA02","frames":["normal","positive","negative"],"scope":"Parallel projection, geometry only. Right panel normalized to the joint plane.","refs":[2,3]},
+    {"id":"FA03","frames":["aligned","delayed","tracked"],"scope":"Schematic envelope and gated map. Time bins and amplitudes are arbitrary.","refs":[4]},
+    {"id":"FA04","frames":["centre","target","orthogonal","control"],"scope":"Local ellipse chord, not measured SEM. Vertical gap exaggerated.","refs":[5,6,7]}
+  ],
+  "validation":"Educational Example. A3 and B2, coordinate transforms, gate alignment, tangent and orthogonal chord lengths. No detection probabilities."
+}

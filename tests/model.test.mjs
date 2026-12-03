@@ -96,3 +96,38 @@ test('V5: identifiers, source indices, DOE completeness',()=>{
   assert.equal(plans.length,3)
   for(const p of plans)for(const key of ['split','response','refute','fixed','confound','hypothesis'])assert.ok(p[key])
 })
+
+import {inspect,initial} from '../src/models/inspection.ts'
+const fa=(changes={})=>inspect({...initial,...changes})
+test('M6 centre miss, tangent, orthogonal chords and B2 control',()=>{
+  assert.equal(fa().width,0)
+  assert.ok(fa({offset:-2}).tangent)
+  assert.equal(fa({offset:-4}).width,10)
+  assert.equal(fa({cut:'Y',offset:6}).width,4)
+  assert.equal(fa({axis:'Y',offset:-4}).width,4)
+  assert.equal(fa({corner:1,offset:4}).width,10)
+  assert.equal(fa({site:'B2',offset:-4}).width,0)
+})
+test('M6 every chord stays within its pad for both axes and locations',()=>{
+  for(const corner of [0,1])for(const axis of ['X','Y'])for(const cut of ['X','Y'])for(let offset=-12;offset<=12;offset++){
+    const v=fa({corner,axis,cut,offset})
+    assert.ok(Number.isFinite(v.width)&&v.width>=0&&Math.abs(v.along)+v.width/2<=v.pad)
+  }
+})
+test('M6 Rayleigh limit, signed relative parallax and overlap',()=>{
+  assert.ok(Math.abs(fa().res-0.671)<1e-9)
+  assert.ok(fa({na:0.9}).res<fa({na:0.2}).res)
+  assert.equal(fa({tilt:-30}).dx,-fa({tilt:30}).dx)
+  assert.equal(fa().overlap,'부분 중첩')
+  assert.equal(fa({tilt:-30}).overlap,'분리')
+  assert.equal(fa({axis:'Y',tilt:15}).overlap,'전체 중첩')
+})
+test('M6 gate edge, timing shift, non-target echoes and re-registration',()=>{
+  assert.ok(fa({shift:6}).hit&&!fa({shift:7}).hit)
+  assert.ok(fa({shift:10,gate:70}).hit)
+  assert.ok(fa({gate:18}).wrong&&fa({gate:88}).wrong)
+  assert.match(fa({site:'B2'}).rows[2],/기준 반사/)
+})
+test('M6 invalid inputs never return a measurement',()=>{
+  for(const p of [{na:NaN},{na:0},{tilt:31},{offset:16},{gate:11},{shift:Infinity}])assert.throws(()=>fa(p),RangeError)
+})
