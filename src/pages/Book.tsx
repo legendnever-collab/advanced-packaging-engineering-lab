@@ -1,3 +1,4 @@
+import {Practical} from './Practical';
 import {useRef,useState} from 'react';
 import {chapters, type Plate} from '../../content/book/chapters';
 import {sources} from '../../content/book/sources';
@@ -53,7 +54,7 @@ function Chapter({n}:{n:number}){
  }
 
  return <main className="lecture"><div className="chapter-index"><a href="#contents">전체 목차</a><nav aria-label="장 바로가기">{chapters.map((ch,i)=><a key={ch.title} aria-current={i+1===n?'page':undefined} aria-label={String(i+1)+'장 '+ch.title} href={'#chapter/'+(i+1)}>{number(i+1)}</a>)}</nav></div>
- <header className="lecture-heading"><span className="book-overline">제 {n} 장　/　{chapter.subject}</span><h1>{chapter.title}</h1><p>{chapter.lead}</p></header>
+ <header className="lecture-heading"><span className="book-overline">제 {n} 장　/　{chapter.subject}</span><h1>{chapter.title}</h1><p>{chapter.lead}</p>{n>=4&&<button className="go-glass" onClick={()=>document.getElementById('glass-lab')?.scrollIntoView()}>Glass 실무 강의 · 단면과 장비 가격표 ↓</button>}</header>
  <div ref={drawing} tabIndex={-1}><Figure plates={chapter.plates} title={chapter.section} selection={selection} select={select}/></div>
  <article className="lecture-text">{chapter.body.map((part,i)=><section key={part.title}><h2>{part.title}</h2>
  {part.paragraphs.map(p=><p key={p}>{p}</p>)}{chapter.table&&i===1&&<Table table={chapter.table}/>}
@@ -63,6 +64,7 @@ function Chapter({n}:{n:number}){
  <section className="book-resources"><h2>단면을 더 살펴보려면</h2><div>{chapter.links.map(([url,label])=><a href={'#'+url} key={url}>{label} →</a>)}</div>
  <details><summary>강의 근거와 적용 범위 · {chapter.refs.length}건</summary>{chapter.refs.map(key=>{const [label,scope,url]=sources[key];return <p key={key}><a href={url} target="_blank" rel="noreferrer">{label} →</a><br/>{scope}</p>})}<p>Published Data는 위 자료에서 확인한 구조와 공정에 한정한다. 단면과 모의 검사 결과는 Educational Example이다. 사례의 원인 후보는 Research Hypothesis이며, 근사식은 해당 가정에서만 쓰는 Engineering Estimation이다.</p></details>
  </section></article>
+ {n>=4&&<Practical chapter={n}/>}
  <nav className="book-turn" aria-label="장간 이동"><a href={n>1?'#chapter/'+(n-1):'#book'}>← {n>1?'이전 장':'강의 홈'}</a><a href={n<6?'#chapter/'+(n+1):'#contents'}>{n<6?'다음 장 · '+chapters[n].title:'여섯 장 전체 목차'} →</a></nav>
  </main>
 }
@@ -73,7 +75,7 @@ export function Book({page,id}:{page:string;id:string}){
  {page==='chapter'&&Number.isInteger(n)&&n>=1&&n<=6?<Chapter key={n} n={n}/>:page==='book'?<main className="book-home">
  <header className="book-cover"><div className="cover-copy"><span className="book-overline">Advanced Packaging · 시각 강의</span><h1>Chip에서 <br/><em>Board</em>까지</h1><p>Die Pad에서 PCB까지, 하나의 전기적 연결을 따라<br className="wide-only"/> 패키지의 구조와 공정을 읽는 여섯 장의 강의.</p><div className="cover-actions"><a href="#chapter/1">1장부터 바로 읽기 <span>→</span></a><a href="#contents">전체 목차</a></div></div>
  <div className="cover-art"><img src={cover} alt="Silicon die와 Flip-chip bump, Package substrate, BGA, PCB의 분해도"/></div></header>
- <section className="home-contents"><h2>강의 목차</h2><Contents/></section>
+ <aside className="glass-entry"><strong>실무 강의 · Glass Interposer</strong><a href="#chapter/4">04　공정과 장비</a><a href="#chapter/5">05　양면 RDL</a><a href="#chapter/6">06　접합과 검사</a></aside><section className="home-contents"><h2>강의 목차</h2><Contents/></section>
  </main>:<main className="book-toc"><span className="book-overline">Chip에서 Board까지</span><h1>{page==='chapter'?'장을 찾을 수 없습니다':'전체 목차'}</h1><Contents/></main>}
  <footer className="book-footer">Advanced Packaging Engineering Lab <a href="#book">강의 홈 ↑</a></footer></div>
 }

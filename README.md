@@ -2,6 +2,8 @@
 
 《Chip에서 Board까지》는 Die Pad에서 PCB까지 하나의 Net을 따라 FC-BGA, Multi-die, Build-up, 미세 배선·Via, Glass와 접합 신뢰성을 배우는 한국어 시각 강의다. 홈에서 **1장부터 바로 읽기**를 선택한다. 장별 단면 조작, 본문의 단면 바로가기, 교수자의 검사 판독과 M0–M4 Explorer를 제공한다.
 
+4–6장에서는 가상 Glass Interposer의 17개 공정과 장비·검사, 접합 선택, 가격 근거 및 RFQ를 다룬다. [실행 안내](review/START_HERE.html)와 [실무 개정 검토 기록](docs/PRACTICAL_REVIEW.md)을 함께 제공한다.
+
 ## 실행과 검증
 
 [오프라인 실행본](review/Chip_to_Board.html)을 다운로드해 브라우저에서 연다. 전체 목차는 `#contents`, 장별 주소는 `#chapter/1`부터 `#chapter/6`이다. 기존 조립 실습은 `#assembly`로 연다. 문헌 원문 링크를 제외한 강의와 Explorer는 오프라인에서 동작한다.
