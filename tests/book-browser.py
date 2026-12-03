@@ -78,8 +78,11 @@ with sync_playwright() as p:
         for n in range(1,7):
             read_chapter(page,n,seen)
             page.locator(".book-turn a").last.click()
+        expect(page).to_have_url(url+"#chapter/7")
+        expect(page.locator(".rl-part")).to_have_count(5)
+        page.locator(".book-turn a").last.click()
         expect(page).to_have_url(url+"#contents")
-        expect(page.locator(".book-contents li")).to_have_count(6)
+        expect(page.locator(".book-contents li")).to_have_count(7)
         assert seen==set(manifest),set(manifest)-seen
         for n in range(1,7):
             page.goto(url+"#chapter/"+str(n))
@@ -88,5 +91,5 @@ with sync_playwright() as p:
             page.locator(".book-turn a").first.click()
             expect(page).to_have_url(url+("#book" if n==1 else "#chapter/"+str(n-1)))
         assert not errors, errors
-        print(f"PASS {width}px · 6 chapters · {len(seen)} section states · {url.split(':')[0]}",flush=True)
+        print(f"PASS {width}px · 7 chapters · {len(seen)} section states · {url.split(':')[0]}",flush=True)
         ctx.close()

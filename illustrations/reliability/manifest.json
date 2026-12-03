@@ -1,0 +1,9 @@
+{
+  "revision": 1, "source": "Frames.tsx", "references": "../../content/book/reliability.ts",
+  "assets": [
+    {"id":"RL01","title":"Pre-contact boundary conditions","frames":["centre","edge","released"],"datum":"Glass top centre y=133, head held for first two states","scale":"NTS, exaggerated curvature, illustrative section to A3","refs":[4,5]},
+    {"id":"RL02","title":"Differential free expansion","frames":["below","transition","above"],"datum":"20 °C, 10 mm equal initial lengths","scale":"Linear axes, piecewise engineering estimate","refs":[1,2,4]},
+    {"id":"RL03","title":"Underfill interface after bonding","frames":["cured","exposed","heated"],"datum":"Glass top y=152","scale":"NTS, hypothetical moisture and separation","refs":[6,7]}
+  ],
+  "validation":"Educational diagrams, not measured profiles. Check first two RL01 head positions, RL02 zero and slope change, RL03 metal continuity and unchanged datum."
+}
