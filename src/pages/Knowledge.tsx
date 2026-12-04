@@ -17,7 +17,7 @@ export function Failure({id}:{id:string}){
 }
 export function Decision({id}:{id:string}){
  const d=decisions.find(x=>x.id===id)??decisions[0], [choice,pick]=useState(-1);
- return <><Head kicker="ENGINEERING DECISION CENTER" title="Engineering Decision" desc="다음 실험을 선택하고 그 결과로 어떤 가설을 구별할 수 있는지 검토합니다."/><div className="tabs">{decisions.map(x=><a key={x.id} href={"#decision/"+x.id} className={x===d?"on":""}>{x.id==="dec-void"?"Via 저항 사례":"Glass crack 사례"}</a>)}</div>
+ return <><Head kicker="ENGINEERING DECISION CENTER" title="Engineering Decision" desc="다음 실험을 선택하고 그 결과로 어떤 가설을 구별할 수 있는지 검토합니다."/><a className="textlink" href="#chapter/10">10장 · Chiplet / HBM / CPO 통합 설계 검토 →</a><div className="tabs">{decisions.map(x=><a key={x.id} href={"#decision/"+x.id} className={x===d?"on":""}>{x.id==="dec-void"?"Via 저항 사례":"Glass crack 사례"}</a>)}</div>
  <section className="panel scenario"><div className="kicker">EDUCATIONAL EXAMPLE</div><h2>{d.title}</h2><p>{d.context}</p><h3>먼저 수행할 조치</h3><div className="choices">{d.choices.map(([s],i)=><button key={s} aria-pressed={i===choice} onClick={()=>pick(i)}><b>{String.fromCharCode(65+i)}</b>{s}</button>)}</div>
  {choice>=0&&<div aria-live="polite" className="note feedback"><h3>판단 근거</h3><p>{d.choices[choice][1]}</p></div>}<a className="textlink" href={"#failure/"+d.failureId}>연결된 Failure 분석 →</a></section><Refs ids={failures.find(f=>f.id===d.failureId)!.referenceIds}/></>
 }

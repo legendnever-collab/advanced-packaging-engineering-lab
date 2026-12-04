@@ -179,3 +179,36 @@ test('M7 malformed designs, incomplete or duplicate data',()=>{
   assert.equal(analyze([...demo,demo[0]],'opens').fx,null)
   assert.equal(analyze(demo.slice(1),'opens').fx,null)
 })
+
+import {cases,gaussian,review,summary} from '../src/models/decision.ts'
+const reviewPair=(i=0,d=0,w=3)=>cases[i].rows.map(r=>review(r,d,w))
+test('M8 equal Gaussian and offset symmetry',()=>{
+ assert.equal(gaussian(0,3),0)
+ assert.ok(Math.abs(gaussian(3,3)-4.342944819)<1e-8)
+ assert.equal(gaussian(-1,3),gaussian(1,3))
+ assert.equal(gaussian(1,6)*4,gaussian(1,3))
+})
+test('M8 identical rigid displacement cancels',()=>{
+ const r=cases[0].rows[0]
+ assert.equal(review({...r,pic:6,fau:6},0,3).values[3],0)
+ assert.equal(review({...r,pic:3,fau:2},-1,3).delta,0)
+})
+test('M8 baseline, cooling, fixture and optical redesign',()=>{
+ assert.deepEqual([0,1,2,3].map(i=>reviewPair(i).map(r=>r.verdict)),[
+ ['검증 후보','조건 이탈'],['검증 후보','조건 이탈'],['조건 이탈','검증 후보'],['검증 후보','판단 보류']])
+ assert.equal(summary(reviewPair(0,0,5)),'두 후보 모두 후속 검증 가능')
+ assert.equal(summary(reviewPair(0,2)),'두 후보 모두 조건 재설계')
+ assert.equal(summary(reviewPair(3,2)),'기록 보완 후 재검토')
+})
+test('M8 no compensation and missing is not zero',()=>{
+ const b=reviewPair(3)[1]
+ assert.equal(b.delta,null);assert.equal(b.values[3],null)
+ assert.deepEqual(review({eye:8,hot:90,joint:2,pic:0,fau:0},0,3).status,Array(4).fill('충족'))
+ assert.equal(review({...cases[3].rows[1],hot:91},0,3).verdict,'조건 이탈')
+ assert.equal(reviewPair(1,0,6)[1].verdict,'조건 이탈')
+})
+test('M8 invalid inputs',()=>{
+ for(const x of [0,-2,NaN,Infinity])assert.throws(()=>gaussian(0,x),RangeError)
+ assert.throws(()=>review(cases[3].rows[1],NaN,2),RangeError)
+ assert.throws(()=>review({...cases[1].rows[1],joint:-2},0,2),RangeError)
+})
