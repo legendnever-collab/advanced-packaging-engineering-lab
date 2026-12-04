@@ -76,7 +76,7 @@ function Part({num,name,children}:{num:string,name:string,children:ReactNode}){
 }
 export function Reliability(){
   return <main className="reliability">
-    <div className="chapter-index"><a href="#contents">전체 목차</a><nav aria-label="장 바로가기">{[1,2,3,4,5,6,7,8].map(n=><a key={n} href={'#chapter/'+n} aria-current={n===7?'page':undefined}>0{n}</a>)}</nav></div>
+    <div className="chapter-index"><a href="#contents">전체 목차</a><nav aria-label="장 바로가기">{[1,2,3,4,5,6,7,8,9].map(n=><a key={n} href={'#chapter/'+n} aria-current={n===7?'page':undefined}>0{n}</a>)}</nav></div>
     <header className="rl-intro"><span className="book-overline">제 7 장　/　{subject}</span><h1>{title}</h1>
       <p>6장의 Glass Interposer에서 외곽 A3의 저항만 가열 중에 튀었다. 상온에서는 다시 도통한다. 먼저 접합 순간의 간격을 살펴보고, 이미 접합된 계면이 열을 반복해서 받을 때 생기는 변화와 구별해 보자.</p>
       <nav>{['열간 Gap','CTE와 Tg','탄성률과 구속','흡습과 박리','시험 설계'].map((label,i)=><button key={label} onClick={()=>document.getElementById('rl0'+(i+1))?.scrollIntoView()}>{label} ↓</button>)}</nav>

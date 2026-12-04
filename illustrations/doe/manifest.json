@@ -1,0 +1,9 @@
+{
+ "revision":1,"source":"Frames.tsx","references":"../../content/book/doe.ts",
+ "assets":[
+  {"id":"DE01","frames":["interaction","parallel","reversal","gap","section","missing"],"scope":"Cell means at both A levels, original response scale. No fitted confidence bounds.","refs":[2,3]},
+  {"id":"DE02","frames":["lot1","lot2","lot3"],"scope":"Seed 731, run order within each Lot. Support icons are qualitative, not panel coordinates.","refs":[1,2,4]},
+  {"id":"DE03","frames":["electrical","optical","thermal"],"scope":"CPO conceptual cross section, glass top y=167. Selected paths only, NTS.","refs":[6]}
+ ],
+ "validation":"Educational Example. Balanced blocks, reproducible assignment, interaction convention and missing responses tested. Illustrative path topology only."
+}
