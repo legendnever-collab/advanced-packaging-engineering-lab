@@ -35,7 +35,7 @@ export function Inspection(){
     '도면은 가상 관찰이다. 미검출은 결함 부재를 증명하지 않는다. 출하 판정에 사용할 수 없다.'
   ].join('\n\n')
   return <main className="inspection">
-    <div className="chapter-index"><a href="#contents">전체 목차</a><nav aria-label="장 바로가기">{[1,2,3,4,5,6,7,8,9].map(n=><a key={n} href={'#chapter/'+n} aria-current={n===8?'page':undefined}>0{n}</a>)}</nav></div>
+    <div className="chapter-index"><a href="#contents">전체 목차</a><nav aria-label="장 바로가기">{[1,2,3,4,5,6,7,8,9,10].map(n=><a key={n} href={'#chapter/'+n} aria-current={n===8?'page':undefined}>{String(n).padStart(2,'0')}</a>)}</nav></div>
     <header className="fa-heading"><span className="book-overline">제 8 장　/　{subject}</span><h1>{title}</h1>
       <p>7장에서 가열할 때만 저항이 튄 A3를 중앙까지 연마했다. SEM 단면은 깨끗하다. 시편을 더 갈기 전에 이 절단면이 의심하던 위치를 실제로 지나갔는지부터 확인해 보자.</p>
     </header>

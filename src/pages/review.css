@@ -1,0 +1,51 @@
+.dr{word-break:keep-all;overflow-wrap:anywhere}
+.dr section{margin:32px 0 20px}
+.dr h2{font-size:clamp(21px,3vw,28px);letter-spacing:-.04em;line-height:1.4;margin:8px 0}
+.dr p{font-size:16px;line-height:1.8;margin:10px 0 16px}
+.dr h3{margin:20px 0 6px}
+.dr .dr-lab,.dr-mode,.dr-plan{background:white;border:1px solid var(--rule);border-radius:5px;overflow:hidden}
+.dr-top,.dr-pick,.dr-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dr-top{background:#e8eee6;justify-content:space-between;padding:14px 18px;gap:12px}
+.dr button,.dr-tools a{font-size:14px;border:1px solid #b6cbc5;background:#fff;padding:9px 13px;border-radius:4px;color:var(--navy);font-weight:600}
+.dr button:hover{border-color:var(--navy)}
+.dr button[aria-pressed=true],.dr-tools a{background:var(--navy);color:white;border-color:var(--navy)}
+.dr figure{margin:0;background:white}
+.dr svg{display:block;margin:auto;width:100%;max-width:860px}
+.dr .dr-zoom{overflow:auto}
+.dr .dr-zoom svg{min-width:1200px}
+.dr figcaption{font-size:13px;color:#526866;text-align:center;padding:7px 10px 12px;line-height:1.8}
+.dr figcaption button{padding:4px 9px;font-size:12px}
+.dr article,.dr-mode,.dr-plan{padding:clamp(14px,3vw,30px)}
+.dr article{background:#edf2ef}
+.dr article p:last-child,.dr-answer p:last-child,.dr-delta p{margin-bottom:0}
+.dr details{padding:16px 0;border-bottom:1px solid var(--rule)}
+.dr summary,.dr details a,.dr-plan>a{font-weight:bold;color:var(--teal);cursor:pointer}
+.dr .dr-case{margin-top:48px}
+.dr-controls{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:18px 20px;background:#e8eee6;margin-top:18px}
+.dr-controls b{float:right;color:var(--teal)}
+.dr-controls input{width:100%;accent-color:var(--teal);display:block;margin:12px 0 0;min-height:22px}
+.dr table{width:100%;background:white;table-layout:fixed;border-collapse:collapse;font-size:16px}
+.dr th,.dr td{padding:12px 6px;text-align:center;border:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.dr th:first-child{text-align:left;padding-left:16px}
+.dr th small,.dr td small{display:block;margin-top:4px;color:#506967;font-weight:500}
+.dr [data-grade=충족]{color:var(--teal)}
+.dr [data-grade=이탈]{color:#aa361b;font-weight:700}
+.dr [data-grade=미측정]{color:#795319}
+.dr tr:last-child td{font-weight:bold}
+.dr-answer{padding:20px;background:#183e43;color:white}
+.dr-answer strong{color:#d5e9ac;font-size:20px}
+.dr-answer p{margin:6px 0;font-size:14px}
+.dr p.dr-limit{color:#526866;font-size:14px}
+.dr-mode .dr-pick,.dr-tools{margin:16px 0}
+.dr-delta{background:#edf4f0;padding:16px}
+.dr-delta p{margin:5px 0;font-size:14px}
+.dr-plan textarea{width:100%;display:block;border:1px solid #a5bbb6;border-radius:4px;font:inherit;padding:12px;margin:8px 0;line-height:1.6;resize:vertical}
+.dr-plan [role=status]{color:#854222}
+@media(max-width:600px){.dr-controls{grid-template-columns:1fr;gap:12px;padding:12px}.dr button{font-size:13px;padding:8px}.dr th:first-child{padding-left:6px}.dr table{font-size:13px}.dr th button{padding:6px 3px}.dr-top{padding:12px}.dr p{font-size:15px}.dr figcaption{font-size:12px}.dr table small{font-size:12px}.dr-mode figure{margin:0 -12px}.dr-top .dr-pick{gap:5px}}
+.dr .lecture-heading h1{text-wrap:balance;font-size:clamp(30px,3.2vw,44px)}
+.dr table{min-width:0}
+.dr figcaption button{white-space:nowrap;flex-shrink:0}
+.dr figcaption{text-align:left}
+.dr figure>div{overflow-x:auto}
+.dr summary{line-height:1.6}
+@media(max-width:375px){.dr th button{font-size:12px}.dr th,.dr td{padding:10px 3px}}

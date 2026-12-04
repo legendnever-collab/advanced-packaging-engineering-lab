@@ -18,9 +18,13 @@
 
 9장(`#chapter/9`)에서 8장의 간헐 Open을 지지 방식과 Cu 표면 이력으로 나누어 실험한다. 3개 Lot에 배정한 가상 Coupon 24개로 효과 역전과 신호 결측을 확인하고 원자료 CSV와 시험 계획 TXT를 저장한다. [검토 기록](docs/M7_REVIEW.md) · [V7 도면 명세](illustrations/doe/manifest.json)
 
+## M8 · Chiplet / HBM / CPO 설계 검토
+
+10장(`#chapter/10`)에서 병렬 로직과 적층 로직의 네 경로를 비교한다. 가상 시험 이력, 초기 정렬과 모드 반경을 바꾸고 후속 검증 후보와 기각 조건을 TXT로 저장한다. [검토 기록](docs/M8_REVIEW.md) · [V8 명세](illustrations/decision/manifest.json) · [도면 교차 점검](scripts/audit-illustrations.py)
+
 ## 실행과 검증
 
-[오프라인 실행본](review/Chip_to_Board.html)을 다운로드해 브라우저에서 연다. 전체 목차는 `#contents`, 장별 주소는 `#chapter/1`부터 `#chapter/9`이다. 기존 조립 실습은 `#assembly`로 연다. 문헌 원문 링크를 제외한 강의와 Explorer는 오프라인에서 동작한다.
+[오프라인 실행본](review/Chip_to_Board.html)을 다운로드해 브라우저에서 연다. 전체 목차는 `#contents`, 장별 주소는 `#chapter/1`부터 `#chapter/10`이다. 기존 조립 실습은 `#assembly`로 연다. 문헌 원문 링크를 제외한 강의와 Explorer는 오프라인에서 동작한다.
 
 Node 22.12 이상에서 `npm ci`, `npm run dev`로 개발 서버를 연다. `npm run build`는 TypeScript·콘텐츠 검사, 모델 테스트와 Production Build를 수행해 `dist/Chip_to_Board.html`을 생성한다. 아래 기존 Milestone 기록의 배포 파일명은 각 시점의 이름이다.
 

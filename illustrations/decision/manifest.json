@@ -1,0 +1,9 @@
+{
+ "revision":1,"source":"Frames.tsx","references":"../../content/book/decision.ts",
+ "assets":[
+  {"id":"DR01","frames":["signal","heat","joint","optical"],"scope":"A, lateral logic. RDL top y=190. Compute terminates on I/O through Cu trace. NTS.","refs":[1,2,4,5,6]},
+  {"id":"DR02","frames":["signal","heat","joint","optical"],"scope":"B, face-to-face logic stack. RDL top y=190. Compute linked through hybrid pads, lower die TSV to RDL. NTS.","refs":[2,3,4,5,6]},
+  {"id":"DR03","frames":["aligned","baseline","shift","unknown"],"scope":"FAU centre at (198,111). Upward positive, 10 SVG units/µm. Equal Gaussian radius. Missing offset suppresses PIC contour.","refs":[6,7]}
+ ],
+ "validation":"Educational Example. Topology, fixed datum, mode displacement and missing record tested. Selected interconnects only. HBM stack count schematic."
+}
