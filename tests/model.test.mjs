@@ -64,3 +64,35 @@ test('Coupon: overlap or touching boundaries remain unresolved',()=>{
   for(const h of ['19400','19900','20600']) assert.equal(compare(csv.replace('18000',h)).height,'구간 겹침')
   assert.equal(compare(csv.replace('18000','20601')).height,'높음')
 })
+
+import {free,barStress} from '../src/models/reliability.ts'
+import {pair,plans,sources} from '../content/book/reliability.ts'
+test('M5: zero, Tg and published inputs integrated by segment',()=>{
+  assert.equal(free(pair,20,20,10).um,0)
+  assert.deepEqual(free(pair,20,78,10),{below:3059.5,above:0,strain:3059.5,um:30.595})
+  assert.deepEqual(free(pair,20,100,10),{below:3059.5,above:4130.5,strain:7190,um:71.9})
+})
+test('M5: reversibility, length scaling, high-only and zero mismatch',()=>{
+  assert.equal(free(pair,100,20,10).um,-71.9)
+  assert.equal(free(pair,20,100,20).um,143.8)
+  assert.equal(free(pair,80,90,10).strain,1877.5)
+  assert.equal(free({glass:4,cold:4,hot:4,tg:55},20,100,10).um,0)
+})
+test('M5: free vs fully blocked bar, compressive sign and stiffness',()=>{
+  assert.ok(barStress(10,0)===0)
+  assert.equal(barStress(3,0.5),-1.5)
+  assert.equal(barStress(10,1),-10)
+})
+test('M5: reject invalid ranges and overflow',()=>{
+  for(const v of [NaN,Infinity,-1,0]) assert.equal(free(pair,20,100,v),null)
+  assert.equal(free(pair,20,1e308,3),null)
+  assert.equal(free({...pair,cold:NaN},20,90,3),null)
+  for(const [e,r] of [[0,1],[4,-1],[5,1.1],[NaN,1],[2,NaN]])assert.equal(barStress(e,r),null)
+})
+test('V5: identifiers, source indices, DOE completeness',()=>{
+  const {assets}=JSON.parse(readFileSync(new URL('../illustrations/reliability/manifest.json',import.meta.url)))
+  assert.deepEqual(assets.map(a=>a.id),['RL01','RL02','RL03'])
+  for(const a of assets)assert.ok(a.frames.length===3&&a.refs.every(i=>sources[i-1][2].startsWith('https://')))
+  assert.equal(plans.length,3)
+  for(const p of plans)for(const key of ['split','response','refute','fixed','confound','hypothesis'])assert.ok(p[key])
+})

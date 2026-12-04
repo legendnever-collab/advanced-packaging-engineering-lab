@@ -106,5 +106,6 @@ export function Coupon(){
       <p>동일한 k만으로 포함확률이 같다고 보장할 수 없습니다. 이 비교는 교육용 검토 규칙입니다. 차이의 합성불확도, 측정 간 공분산, 통계적 유의성은 계산하지 않습니다. 한 Chain에 여러 접점이 직렬로 연결되면 하나의 Open을 특정 접점에 할당하지 마세요.</p>
       <p>Educational Example · 예시 수치는 가상 Glass Interposer의 독립 Chain을 가정했습니다. 양산 기준값으로 사용할 수 없습니다.</p>
       <a href="https://physics.nist.gov/cuu/Uncertainty/coverage.html" target="_blank" rel="noreferrer">NIST · 확장불확도와 포함인자 ↗</a>　<a href="https://physics.nist.gov/cuu/Uncertainty/combination.html" target="_blank" rel="noreferrer">NIST · 불확도 전파와 공분산 ↗</a></details>
+    <a className="cp-link" href="#chapter/7">7장 · 재료와 신뢰성 시험 설계 →</a>
   </main>
 }
