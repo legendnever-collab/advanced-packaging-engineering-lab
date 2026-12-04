@@ -6,6 +6,12 @@
 
 홈 또는 6장 하단에서 **Coupon CSV 대조**(`#coupon`)를 연다. [가상 예시](content/book/coupon-example.csv)로 좌표 반전과 누락, 측정 구간을 확인한다. 로컬 입력은 승인된 비식별 CSV로 제한한다. [입력 규약과 판독 범위](docs/COUPON_REVIEW.md)
 
+## 1–10장 심화 강의
+
+홈의 **1–10장 심화 강의** 또는 전체 목차의 장별 심화 링크를 선택한다. 예를 들어 `#chapter/4/deep`에서는 SAP와 mSAP의 기저 Cu 제거 조건을 바꿔 보며 절연과 잔류 선폭을 함께 살펴본다. 각 장에 판서 계산 1개와 판독 사례 2개가 있다. 단면을 열어 본 뒤 **심화 강의로 돌아가기**로 복귀하고, 현재 설정과 두 사례를 TXT로 저장할 수 있다.
+
+[통합·검증 기록](docs/DEEP_REVIEW.md) · [심화 원고와 출처](content/book/seminars.ts) · [판서 계산](src/models/blackboard.ts)
+
 ## M5 · 재료와 신뢰성
 
 7장(`#chapter/7`)은 접합 직전 Glass 지지와 Gap에서 출발해 경화 후 CTE·Tg·Modulus, 흡습과 계면 손상을 설명한다. 가상 지지 시험의 결과 세 가지를 비교하고 지지·흡습·열 반복별 시험 계획을 TXT로 저장할 수 있다. [근거와 검증 기록](docs/M5_REVIEW.md) · [V5 도면 명세](illustrations/reliability/manifest.json)

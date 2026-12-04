@@ -1,3 +1,4 @@
+import {Seminar,DeepLink} from './Seminar'
 import {useState,type ReactNode} from 'react'
 import {design,analyze,fmt,units,names,codes,csv,type LogState,type Metric} from '../models/doe'
 import {title,subject,cases,protocol,refs,glossary} from '../../content/book/doe'
@@ -41,7 +42,7 @@ export function Doe(){
   <div className="chapter-index"><a href="#contents">전체 목차</a><nav aria-label="장 바로가기">{[1,2,3,4,5,6,7,8,9,10].map(n=><a key={n} href={'#chapter/'+n} aria-current={n===9?'page':undefined}>{String(n).padStart(2,'0')}</a>)}</nav></div>
   <header><span className="book-overline">제 9 장　/　{subject}</span><h1>{title}</h1>
     <p>8장에서 A3 접합부의 작은 틈을 찾았다. 지그를 바꾸면 접촉 부족이 해소될까? Cu 표면이 충분히 젖지 않았다면 간격을 줄여도 Open이 남을 수 있다. 두 가설을 네 조합으로 나누어 보자.</p>
-  </header>
+  <DeepLink n={9}/></header>
   <div className="doe-factors">
    <div><b>A　지지 방식</b><p>− 중앙 지지　 /　 + 중앙과 외곽 지지</p></div>
    <div><b>B　Cu 표면 이력</b><p>− 질소 보관　 /　 + 공기 노출</p></div>
@@ -113,6 +114,7 @@ export function Doe(){
     </div>
    </section>
   </article>
+  <Seminar n={9} view={id=>{change(id==='reverse'?2:0);measure('opens');record('complete');document.querySelector('.doe-lab')?.scrollIntoView()}}/>
   <details><summary>Technical Glossary · DOE 용어</summary>{glossary.map(([a,b])=><p key={a}><b>{a}</b>　{b}</p>)}</details>
   <details className="doe-refs"><summary>강의 근거와 적용 한계 · {refs.length}건</summary>{refs.map(([a,b,url],i)=><p key={a}><a href={url} target="_blank" rel="noreferrer">[{i+1}] {a} ↗</a><br/>{b}</p>)}</details>
   <nav className="book-turn"><a href="#chapter/8">← 8장 · 불량 분석</a><a href="#chapter/10">10장 · 통합 설계 검토 →</a></nav>
