@@ -212,3 +212,54 @@ test('M8 invalid inputs',()=>{
  assert.throws(()=>review(cases[3].rows[1],NaN,2),RangeError)
  assert.throws(()=>review({...cases[1].rows[1],joint:-2},0,2),RangeError)
 })
+
+import {board,controls} from '../src/models/blackboard.ts'
+test('Deep 01 · series resistance vs current density',()=>{
+ assert.equal(board(1,50)[1],'1.050 배')
+ assert.match(board(1,50)[3],/2.00배/)
+ assert.equal(board(1,100)[1],'1.000 배')
+})
+test('Deep 02 · floor tracks, no fictitious trailing gap',()=>{
+ assert.equal(board(2,310)[1],'31개')
+ assert.equal(board(2,315)[1],'32개')
+})
+test('Deep 03 · radial clearance sign and tangency',()=>{
+ assert.equal(board(3,4)[1],'2.0 µm')
+ assert.equal(board(3,6)[1],'0.0 µm')
+ assert.equal(board(3,8)[1],'-2.0 µm')
+})
+test('Deep 04 · bottom clear and side etch bounds',()=>{
+ assert.match(board(4,.5)[3],/남는/)
+ for(const x of [.6,1])assert.match(board(4,x)[3],/동시에/)
+ assert.match(board(4,1.1)[3],/미달/)
+})
+test('Deep 05 · annulus and filled limit',()=>{
+ assert.equal(board(5,4)[1],'2.78 배')
+ assert.equal(board(5,20)[1],'1.00 배')
+})
+test('Deep 06 · approach clips at zero, no inferred wetting',()=>{
+ assert.equal(board(6,3)[1],'1.0 µm')
+ assert.equal(board(6,6)[1],'0.0 µm')
+})
+test('Deep 07 · mm to µm and geometric shear',()=>{
+ assert.equal(board(7,8)[1],'4.00 µm')
+ assert.match(board(7,8)[3],/8.0%/)
+ assert.equal(board(7,0)[1],'0.00 µm')
+})
+test('Deep 08 · match existing A3 section model',()=>{
+ for(const d of [0,1,1.5,2,3]) assert.equal(parseFloat(board(8,d)[1]),Number(inspect({...initial,offset:-4+d}).width.toFixed(2)))
+})
+test('Deep 09 · weighted contrast changes sign without changing design',()=>{
+ assert.deepEqual([0,50,80,100].map(x=>parseFloat(board(9,x)[1])),[-5,0,3,5])
+})
+test('Deep 10 · inverse displacement recovers 0.5 dB within display precision',()=>{
+ for(const w of [1,3,5,6])assert.ok(Math.abs(gaussian(parseFloat(board(10,w)[1]),w)-.5)<.002)
+})
+test('Deep · every allowed step finite and invalid inputs rejected',()=>{
+ assert.equal(controls.length,10)
+ controls.forEach(([,lo,hi,step],i)=>{
+  for(const x of [lo-step,hi+step,NaN,Infinity]) assert.throws(()=>board(i+1,x),RangeError)
+  for(let j=0;j<=Math.round((hi-lo)/step);j++)assert.doesNotMatch(board(i+1,Number((lo+j*step).toFixed(2))).join(' '),/NaN|Infinity|undefined/)
+ })
+ assert.throws(()=>board(11,0),RangeError)
+})

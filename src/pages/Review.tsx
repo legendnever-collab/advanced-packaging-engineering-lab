@@ -1,3 +1,4 @@
+import {Seminar,DeepLink} from './Seminar'
 import {useState,type ReactNode} from 'react'
 import {Stack,Modes} from '../../illustrations/decision/Frames'
 import {cases,review,summary,labels,metrics,limits,paths,units,valueText} from '../models/decision'
@@ -38,7 +39,7 @@ export function Review(){
  return <main className="lecture dr">
  <div className="chapter-index"><a href="#contents">전체 목차</a><nav aria-label="장 바로가기">{Array.from({length:10},(_,i)=><a key={i} href={'#chapter/'+(i+1)} aria-current={i===9?'page':undefined}>{String(i+1).padStart(2,'0')}</a>)}</nav></div>
  <header className="lecture-heading"><span className="book-overline">제 10 장　/　{subject}</span><h1>{title}</h1>
- <p>HBM은 두 단면에서 모두 왼쪽에 있습니다. 이번에는 Compute만 옮겨 보죠. I/O 위에 쌓으면 두 칩 사이 배선은 짧아집니다. 그러면 아래쪽 I/O에서 발생한 열은 어디로 빠질까요?</p></header>
+ <p>HBM은 두 단면에서 모두 왼쪽에 있습니다. 이번에는 Compute만 옮겨 보죠. I/O 위에 쌓으면 두 칩 사이 배선은 짧아집니다. 그러면 아래쪽 I/O에서 발생한 열은 어디로 빠질까요?</p><DeepLink n={10}/></header>
  <section className="dr-lab">
  <div className="dr-top"><Pick name="구조" items={labels} active={a} set={select}/><Pick name="경로" items={paths} active={path} set={show}/></div>
  <Figure caption={'DR0'+(a+1)+' · 공통 RDL 상면 기준 · 대표 경로만 표시 · 비축척'}><Stack path={path} stack={a===1}/></Figure>
@@ -72,7 +73,8 @@ export function Review(){
  <p>{result.delta===null?'FAU 위치가 빠져 PIC의 상대 위치를 그릴 수 없습니다. 같은 시점의 두 기준점 기록을 복구하세요.':'초기 오프셋을 '+fmt(row.fau!-row.pic)+'로 맞추면 선택한 상태의 모드 중심이 겹칩니다. 다른 온도와 다른 후보에서도 유리한지 표를 다시 확인하세요.'}</p>
  <details><summary>Gaussian 중첩식과 적용 한계</summary><p>{notes[3][2]}</p><p>가상 단일모드 PIC–FAU의 동일 파장·편광과 평면 파면을 가정합니다. 축 방향 간격, 각도, 반사, 모드 불일치와 기본 삽입 손실은 제외했습니다. 반경은 두 모드에 같이 적용됩니다. 슬라이더 범위는 감도 관찰용입니다. 온도에서 변위를 예측하는 해석은 포함하지 않습니다.</p></details>
  </section>
- <section className="dr-plan"><span className="book-overline">DECISION REVIEW　/　후속 검증</span>
+ <Seminar n={10} view={id=>{select(1);show(id==='wide'?3:1);change(id==='wide'?0:1);move(0);resize(5);document.querySelector('.dr-lab')?.scrollIntoView()}}/>
+  <section className="dr-plan"><span className="book-overline">DECISION REVIEW　/　후속 검증</span>
  <h2>선택을 뒤집을 관찰을 남기세요</h2>
  <p>기준 조립에서 B는 시간 여유가 커도 광결합이 걸림돌입니다. 지그를 바꾼 사례에서 A는 왜 제외될까요? 같은 위치의 단면과 저항 기록에서 어떤 증거가 나오면 판단을 바꿀지 적어 보세요.</p>
  <Pick name="검토자 선택" items={choices} active={choice} set={pick}/>

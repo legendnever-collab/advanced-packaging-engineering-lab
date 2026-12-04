@@ -1,3 +1,4 @@
+import {Seminar,DeepLink} from './Seminar'
 import {useState,type ReactNode} from 'react'
 import {title,subject,sources,supports,moisture,pair,plans,protocol,terms,outcomes} from '../../content/book/reliability'
 import {Contact,Expansion,Interface} from '../../illustrations/reliability/Frames'
@@ -80,7 +81,7 @@ export function Reliability(){
     <header className="rl-intro"><span className="book-overline">제 7 장　/　{subject}</span><h1>{title}</h1>
       <p>6장의 Glass Interposer에서 외곽 A3의 저항만 가열 중에 튀었다. 상온에서는 다시 도통한다. 먼저 접합 순간의 간격을 살펴보고, 이미 접합된 계면이 열을 반복해서 받을 때 생기는 변화와 구별해 보자.</p>
       <nav>{['열간 Gap','CTE와 Tg','탄성률과 구속','흡습과 박리','시험 설계'].map((label,i)=><button key={label} onClick={()=>document.getElementById('rl0'+(i+1))?.scrollIntoView()}>{label} ↓</button>)}</nav>
-    </header>
+    <DeepLink n={7}/></header>
     <Part num="01" name="평탄도를 측정했는데도 왜 접촉을 놓칠까?">
       <p>광학 정렬에서 한 렌즈의 면 형상만으로 두 렌즈 사이의 간격을 알 수 없듯, Glass 한 면의 Warpage만으로 Cap과 Land 사이의 Gap을 구할 수 없다. 아래 단면은 접합 직전이다. 회색 Solder cap과 갈색 Cu land의 가장 가까운 표면을 보자.</p>
       <Sequence kind="contact"/>
@@ -117,7 +118,8 @@ export function Reliability(){
       <p>6장의 별도 CSV 예시에서는 A3의 열간 Gap이 B2보다 크지만 A1과는 구간이 겹친다. A1도 벌어지는데 저항은 안정적이다. A3에서만 낮은 Cap과 큰 Gap이 겹치는지부터 확인하자.</p>
       <a className="cp-link" href="#coupon">Coupon CSV 대조에서 A3와 A1 비교하기 →</a>
     </Part>
-    <details><summary>Technical Glossary · 핵심 용어</summary>{terms.map(([name,body])=><p key={name}><b>{name}</b>　{body}</p>)}</details>
+    <Seminar n={7} view={id=>document.getElementById(id)?.scrollIntoView()}/>
+  <details><summary>Technical Glossary · 핵심 용어</summary>{terms.map(([name,body])=><p key={name}><b>{name}</b>　{body}</p>)}</details>
     <details className="rl-sources"><summary>강의 근거와 적용 한계 · {sources.length}건</summary>{sources.map(([name,body,url],i)=><p key={name}><a href={url} target="_blank" rel="noreferrer">[{i+1}] {name} ↗</a><br/>{body}</p>)}</details>
     <nav className="book-turn"><a href="#chapter/6">← 6장 · 접합과 검사</a><a href="#chapter/8">다음 장 · 불량 분석 →</a></nav>
   </main>

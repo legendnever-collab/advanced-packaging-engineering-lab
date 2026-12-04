@@ -1,3 +1,4 @@
+import {Seminar,DeepLink} from './Seminar'
 import {useRef,useState} from 'react'
 import {initial,inspect,type Setting} from '../models/inspection'
 import {title,subject,methods,legends,steps,sources,terms,lessons} from '../../content/book/inspection'
@@ -38,7 +39,7 @@ export function Inspection(){
     <div className="chapter-index"><a href="#contents">전체 목차</a><nav aria-label="장 바로가기">{[1,2,3,4,5,6,7,8,9,10].map(n=><a key={n} href={'#chapter/'+n} aria-current={n===8?'page':undefined}>{String(n).padStart(2,'0')}</a>)}</nav></div>
     <header className="fa-heading"><span className="book-overline">제 8 장　/　{subject}</span><h1>{title}</h1>
       <p>7장에서 가열할 때만 저항이 튄 A3를 중앙까지 연마했다. SEM 단면은 깨끗하다. 시편을 더 갈기 전에 이 절단면이 의심하던 위치를 실제로 지나갔는지부터 확인해 보자.</p>
-    </header>
+    <DeepLink n={8}/></header>
     <section className="fa-panel" ref={panel} aria-label="동일 좌표 검사 비교">
       <div className="fa-top"><div><small>GLASS INTERPOSER　/　가상 시편</small><h2>{s.site} · {v.flaw?'간헐 Open 관찰점':'안정 도통 대조점'}</h2></div>
         <Choice name="검사 위치" items={['A3 의심점','B2 대조점']} current={v.flaw?0:1} select={i=>update({site:i?'B2':'A3'})}/></div>
@@ -91,7 +92,8 @@ export function Inspection(){
       <ol>{steps.map(([name,body])=><li key={name}><h3>{name}</h3><p>{body}</p></li>)}</ol>
       <a className="fa-save" href={'data:text/plain;charset=utf-8,'+encodeURIComponent('\uFEFF'+report)} download={'APEL_M6_'+s.site+'_FA.txt'}>{s.site} 관찰과 검사 계획 저장 ↓</a>
     </section>
-    <details><summary>Technical Glossary · 검사 용어</summary>{terms.map(([a,b])=><p key={a}><b>{a}</b>　{b}</p>)}</details>
+    <Seminar n={8} view={id=>{set({...initial,offset:id==='target'?-4:0});show(3)}}/>
+  <details><summary>Technical Glossary · 검사 용어</summary>{terms.map(([a,b])=><p key={a}><b>{a}</b>　{b}</p>)}</details>
     <details className="fa-refs"><summary>강의 근거와 적용 한계 · {sources.length}건</summary>{sources.map(([a,b,url],i)=><p key={a}><a href={url} target="_blank" rel="noreferrer">[{i+1}] {a} ↗</a><br/>{b}</p>)}</details>
     <nav className="book-turn"><a href="#chapter/7">← 7장 · 재료와 신뢰성</a><a href="#chapter/9">다음 장 · 요인실험 →</a></nav>
   </main>
