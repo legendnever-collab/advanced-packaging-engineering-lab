@@ -10,9 +10,13 @@
 
 7장(`#chapter/7`)은 접합 직전 Glass 지지와 Gap에서 출발해 경화 후 CTE·Tg·Modulus, 흡습과 계면 손상을 설명한다. 가상 지지 시험의 결과 세 가지를 비교하고 지지·흡습·열 반복별 시험 계획을 TXT로 저장할 수 있다. [근거와 검증 기록](docs/M5_REVIEW.md) · [V5 도면 명세](illustrations/reliability/manifest.json)
 
+## M6 · 불량 분석과 검사
+
+8장(`#chapter/8`)에서 같은 A3와 B2를 Optical, X-ray, SAM, 단면 SEM으로 대조한다. 검사 조건을 바꾸고 시편 보존 순서와 관찰을 TXT로 저장한다. [검토 기록](docs/M6_REVIEW.md) · [V6 도면 명세](illustrations/inspection/manifest.json)
+
 ## 실행과 검증
 
-[오프라인 실행본](review/Chip_to_Board.html)을 다운로드해 브라우저에서 연다. 전체 목차는 `#contents`, 장별 주소는 `#chapter/1`부터 `#chapter/7`이다. 기존 조립 실습은 `#assembly`로 연다. 문헌 원문 링크를 제외한 강의와 Explorer는 오프라인에서 동작한다.
+[오프라인 실행본](review/Chip_to_Board.html)을 다운로드해 브라우저에서 연다. 전체 목차는 `#contents`, 장별 주소는 `#chapter/1`부터 `#chapter/8`이다. 기존 조립 실습은 `#assembly`로 연다. 문헌 원문 링크를 제외한 강의와 Explorer는 오프라인에서 동작한다.
 
 Node 22.12 이상에서 `npm ci`, `npm run dev`로 개발 서버를 연다. `npm run build`는 TypeScript·콘텐츠 검사, 모델 테스트와 Production Build를 수행해 `dist/Chip_to_Board.html`을 생성한다. 아래 기존 Milestone 기록의 배포 파일명은 각 시점의 이름이다.
 
