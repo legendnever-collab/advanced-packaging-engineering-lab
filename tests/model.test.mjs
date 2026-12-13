@@ -263,3 +263,64 @@ test('Deep · every allowed step finite and invalid inputs rejected',()=>{
  })
  assert.throws(()=>board(11,0),RangeError)
 })
+
+import {controls as equipmentControls, machines, readings} from '../src/models/equipment.ts'
+test('Equipment models reject nonfinite and out-of-range inputs',()=>{
+  for(const m of machines){
+    for(const bad of [NaN,Infinity,equipmentControls[m].min-1,equipmentControls[m].max+1]){
+      assert.throws(()=>readings(m,bad),RangeError)
+    }
+  }
+})
+test('Equipment coupons reproduce the stated geometry, charge and removal rates',()=>{
+  const values=(m,v)=>readings(m,v).map(r=>r.value)
+  assert.equal(values('sputter',10)[0],100)
+  assert.ok(Math.abs(values('sputter',35)[0]-57.126)<0.001)
+  const [a,b]=values('plating',65)
+  const [c,d]=values('plating',50)
+  assert.ok(Math.abs(a+b-c-d)<1e-12 && Math.abs(b/a-65/35)<1e-12)
+  assert.deepEqual(values('exposure',0.4),values('exposure',0.2).map((x,i)=>x/(i?4:2)))
+  assert.deepEqual(values('cmp',40),[40,12])
+  assert.equal(values('bonding',0.1)[1],0)
+  assert.ok(Math.abs(values('bonding',0.6)[1]-2.8)<0.00001)
+})
+
+import {example as exampleMaps} from '../content/book/comparison.ts'
+import {assess, exportMaps, readMaps, rotated, sites as mapSites} from '../src/models/comparison.ts'
+test('Paired maps distinguish stage, design, symmetry and inconsistent maps',()=>{
+  const expected={
+    sputter:['tool','sample'],plating:['tool','sample'],exposure:['sample','ambiguous'],
+    cmp:['sample','tool'],bonding:['tool','mixed']
+  }
+  for(const kind of machines){
+    const data=exampleMaps(kind)
+    const result=assess(data).comparison
+    assert.deepEqual([result.A.result,result.B.result],expected[kind])
+    const [header,...rows]=exportMaps(kind,data).split('\r\n')
+    assert.deepEqual(readMaps('\uFEFF'+[header,...rows.reverse()].join('\n'),kind),data)
+  }
+  mapSites.forEach((_,i)=>assert.equal(rotated(rotated(i)),i))
+  assert.equal(mapSites[rotated(2)],'C1')
+})
+test('Rotation threshold includes touching intervals and excludes incomplete or invalid entries',()=>{
+  const data=exampleMaps('plating')
+  data.grid.A180[0]='9.4'
+  assert.equal(assess(data).comparison.A.result,'tool')
+  data.grid.A180[0]='9.4001'
+  assert.equal(assess(data).comparison.A.result,'mixed')
+  for(const bad of ['', '-1','0.00001','1e300','10000','NaN','=1+2']){
+    data.grid.A180[0]=bad
+    assert.ok(assess(data).error)
+  }
+  assert.ok(assess({...exampleMaps('cmp'),uncertainty:'0'}).error)
+})
+test('Map import rejects wrong process, mismatched conditions, units, duplicate or missing records',()=>{
+  const csv=exportMaps('plating',exampleMaps('plating'))
+  const rows=csv.split('\r\n')
+  for(const bad of [rows.slice(0,-1).join('\n'),csv+'\n'+rows[1],csv.replace('um','nm'),
+    csv.replace('SeedTop','Base'),csv.replace('Cu_Glass','Cu'),csv.replace('TestKey01','Alt'),
+    csv.replace('0.1,2','0.2,2'),csv.replace('0.1,2','0.1,3'),csv.replace('plating','cmp'),
+    csv.replace('A,0,A1','A,90,A1'),csv.replace('9.2,','='+'3,')]){
+    assert.throws(()=>readMaps(bad,'plating'))
+  }
+})

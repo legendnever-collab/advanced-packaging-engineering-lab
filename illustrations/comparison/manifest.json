@@ -1,0 +1,13 @@
+{
+  "revision": 1,
+  "source": "Maps.tsx",
+  "references": "../../content/book/comparison.ts",
+  "validation": "Educational Example. Matched masks, positions and 180 degree permutation tested. NTS. No supplier qualification or independent metrology review.",
+  "assets": [
+    {"id":"CM01","frames":["zero","tool","sample"],"datum":"Plated Cu above seed","refs":["plating","NIST blocks"]},
+    {"id":"CM02","frames":["zero","tool","sample"],"datum":"CD at resist base","refs":["exposure","NIST blocks"]},
+    {"id":"CM03","frames":["zero","tool","sample"],"datum":"Hot gap at joint","refs":["bonding","NIST blocks"]},
+    {"id":"CM04","frames":["zero","tool","sample"],"datum":"Mean of opposite walls at mid-depth","refs":["sputter","NIST blocks"]},
+    {"id":"CM05","frames":["zero","tool","sample"],"datum":"Local dielectric to Cu recess","refs":["cmp","NIST blocks"]}
+  ]
+}

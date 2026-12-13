@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APEL · Engineering Diagrams</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:1480px;margin:0 auto;padding:clamp(16px,4vw,60px);font:15px/1.6 system-ui,sans-serif;color:#173b40;background:#f7f8f3;word-break:keep-all;overflow-wrap:anywhere}
+h1{font-size:clamp(26px,4vw,46px);letter-spacing:-.04em;line-height:1.2;margin:8px 0}
+a{color:#176a68}
+form,nav,figcaption{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+form{margin:24px 0;padding:16px 0;border-block:1px solid #bbcfc9}
+input,select{max-width:100%;background:white;border:1px solid #9db9af;border-radius:5px;padding:10px;font:inherit}
+input{flex:1;min-width:min(100%,260px)}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
+figure{margin:0;padding:16px;background:white;border:1px solid #ccdad5;border-radius:6px}
+img{width:100%;height:230px;object-fit:contain}
+small{display:block;color:#506962}figcaption{border-top:1px solid #dbe6e2;padding-top:10px}
+</style>
+<header><b>APEL　/　Chip에서 Board까지</b>
+<h1>Engineering Diagrams</h1>
+<p>단면과 공정 순서를 ID, 소재, 공정명으로 찾을 수 있습니다. 그림을 누르면 편집 가능한 SVG가 열립니다.</p>
+<nav><a href="audit.txt">검증 범위와 중복</a><a href="catalog.csv">상태별 목록</a><a href="manifest.json">Manifest</a></nav></header>
+<form onsubmit="return false">
+<input type="search" aria-label="도면 검색" placeholder="TGV, Cu, CM01, 접합 등">
+<select aria-label="분야"><option value="">모든 분야</option></select>
+<output></output>
+</form>
+<main></main>
+<script>
+const records=/*CATALOG*/
+const select=document.querySelector('select')
+const query=document.querySelector('input')
+for(const group of new Set(records.map(r=>r.group)))select.add(new Option(group,group))
+function render(){
+  const found=records.filter(r=>(!select.value||r.group===select.value)&&[r.title,r.state_id,r.datum_or_scope,r.group,r.references].join(' ').toLowerCase().includes(query.value.trim().toLowerCase()))
+  document.querySelector('output').textContent=found.length+' / '+records.length+'개 상태'
+  const main=document.querySelector('main')
+  main.replaceChildren()
+  for(const row of found){
+    const card=document.createElement('figure')
+    const file='figures/'+row.state_id
+    const label=document.createElement('b')
+    label.textContent=row.state_id+' · '+row.group
+    const image=new Image()
+    image.alt=row.title
+    image.loading='lazy'
+    image.src=file+'.svg'
+    const open=document.createElement('a')
+    open.href=image.src
+    open.append(image)
+    const desc=document.createElement('p')
+    desc.textContent=row.title
+    const scope=document.createElement('small')
+    scope.textContent=row.same_as?'동일 원본 · '+row.same_as:row.datum_or_scope
+    const links=document.createElement('figcaption')
+    for(const [name,href] of [['SVG',file+'.svg'],['PNG',file+'.png'],['근거','source/'+row.source_note]]){
+      const a=document.createElement('a')
+      a.href=href
+      a.textContent=name
+      if(name!=='근거')a.download=''
+      links.append(a)
+    }
+    card.append(label,open,desc,scope,links)
+    main.append(card)
+  }
+  if(!found.length)main.textContent='검색 조건에 맞는 도면이 없습니다.'
+}
+select.onchange=query.oninput=render
+render()
+</script>
+</html>

@@ -6,11 +6,23 @@
 
 홈 또는 6장 하단에서 **Coupon CSV 대조**(`#coupon`)를 연다. [가상 예시](content/book/coupon-example.csv)로 좌표 반전과 누락, 측정 구간을 확인한다. 로컬 입력은 승인된 비식별 CSV로 제한한다. [입력 규약과 판독 범위](docs/COUPON_REVIEW.md)
 
+## 장비 비교 실습과 통합 배포
+
+[실행 안내](review/START_HERE.html)에서 **장비 비교 실습**을 선택한다. 강의 홈과 각 장비 강의에서도 접근할 수 있다. 첫 사례는 Cu Plating이다. 0°에서 A3를 선택하고 180° 장비 기준으로 바꾸면 같은 설계 위치의 Stage 주소가 C1로 바뀐다. 같은 시편 좌표를 기준으로 돌려 놓으면 장비 B의 분포가 원래 모습으로 돌아간다. 하단에서 측정 단면을 선택하고 다음 시편에서 바꿀 조건을 TXT로 남긴다.
+
+[통합 시험과 재현 절차](docs/INTEGRATED_REVIEW.md) · [회전 지도](illustrations/comparison/manifest.json) · [측정 단면](illustrations/metrology/manifest.json)
+
 ## 1–10장 심화 강의
 
 홈의 **1–10장 심화 강의** 또는 전체 목차의 장별 심화 링크를 선택한다. 예를 들어 `#chapter/4/deep`에서는 SAP와 mSAP의 기저 Cu 제거 조건을 바꿔 보며 절연과 잔류 선폭을 함께 살펴본다. 각 장에 판서 계산 1개와 판독 사례 2개가 있다. 단면을 열어 본 뒤 **심화 강의로 돌아가기**로 복귀하고, 현재 설정과 두 사례를 TXT로 저장할 수 있다.
 
 [통합·검증 기록](docs/DEEP_REVIEW.md) · [심화 원고와 출처](content/book/seminars.ts) · [판서 계산](src/models/blackboard.ts)
+
+## 공정 장비 심화
+
+홈에서 **장비 심화 · Sputter부터 Bonding까지**를 선택한다. 4장은 Cu 도금과 노광, 5장은 Sputter와 CMP, 6장은 Bonding에 연결된다. 조건을 바꿔 시편 단면과 계산 결과를 비교하고, 경쟁 가설을 구분할 시험과 제조사에 요청할 측정 항목을 TXT로 저장한다.
+
+[장비 강의 검증 기록](docs/EQUIPMENT_REVIEW.md) · [원고와 출처](content/book/equipment.ts) · [EQ01–EQ05 명세](illustrations/equipment/manifest.json)
 
 ## M5 · 재료와 신뢰성
 

@@ -1,102 +1,119 @@
 [
   {
     "id": "M1-pcb-0",
+    "reference": "V0 B001",
     "version": "1.0.0",
     "file": "M1-pcb-0.svg",
     "title": "Core stock"
   },
   {
     "id": "M1-pcb-1",
+    "reference": "V0 B001/B006",
     "version": "1.0.0",
     "file": "M1-pcb-1.svg",
     "title": "Patterned Cu core"
   },
   {
     "id": "M1-pcb-2",
+    "reference": "V0 B002",
     "version": "1.0.0",
     "file": "M1-pcb-2.svg",
     "title": "Laminated dielectric"
   },
   {
     "id": "M1-pcb-3",
+    "reference": "V0 B003",
     "version": "1.0.0",
     "file": "M1-pcb-3.svg",
     "title": "Laser opening"
   },
   {
     "id": "M1-pcb-4",
+    "reference": "V0 B004",
     "version": "1.0.0",
     "file": "M1-pcb-4.svg",
     "title": "Conditioned surface"
   },
   {
     "id": "M1-pcb-5",
+    "reference": "V0 B005/B006",
     "version": "1.0.0",
     "file": "M1-pcb-5.svg",
     "title": "Patterned plated Cu"
   },
   {
     "id": "M1-pcb-6",
+    "reference": "V0 B002",
     "version": "1.0.0",
     "file": "M1-pcb-6.svg",
     "title": "Next build-up film"
   },
   {
     "id": "M1-fcbga-0",
+    "reference": "V0 B001",
     "version": "1.0.0",
     "file": "M1-fcbga-0.svg",
     "title": "Core stock"
   },
   {
     "id": "M1-fcbga-1",
+    "reference": "V0 B001/B006",
     "version": "1.0.0",
     "file": "M1-fcbga-1.svg",
     "title": "Patterned Cu core"
   },
   {
     "id": "M1-fcbga-2",
+    "reference": "V0 B002 \u00b7 https://www.ajinomoto.com/assets/innovation/pdf/ABF-presentation.pdf",
     "version": "1.0.0",
     "file": "M1-fcbga-2.svg",
     "title": "Laminated dielectric"
   },
   {
     "id": "M1-fcbga-3",
+    "reference": "V0 B003 \u00b7 https://www.ajinomoto.com/assets/innovation/pdf/ABF-presentation.pdf",
     "version": "1.0.0",
     "file": "M1-fcbga-3.svg",
     "title": "Laser opening"
   },
   {
     "id": "M1-fcbga-4",
+    "reference": "V0 B004 \u00b7 https://www.ajinomoto.com/assets/innovation/pdf/ABF-presentation.pdf",
     "version": "1.0.0",
     "file": "M1-fcbga-4.svg",
     "title": "Conditioned surface"
   },
   {
     "id": "M1-fcbga-5",
+    "reference": "V0 B005/B006 \u00b7 https://www.ajinomoto.com/assets/innovation/pdf/ABF-presentation.pdf",
     "version": "1.0.0",
     "file": "M1-fcbga-5.svg",
     "title": "Patterned plated Cu"
   },
   {
     "id": "M1-fcbga-6",
+    "reference": "V0 B002 \u00b7 https://www.ajinomoto.com/assets/innovation/pdf/ABF-presentation.pdf",
     "version": "1.0.0",
     "file": "M1-fcbga-6.svg",
     "title": "Next build-up film"
   },
   {
     "id": "M1-pth",
+    "reference": "Materials for Advanced Packaging, Ch. 7, p. 248",
     "version": "1.0.0",
     "file": "M1-pth.svg",
     "title": "PCB \u00b7 Plated through-hole"
   },
   {
     "id": "M1-blind",
+    "reference": "Materials for Advanced Packaging, Ch. 7, p. 248",
     "version": "1.0.0",
     "file": "M1-blind.svg",
     "title": "FC-BGA \u00b7 Blind microvia"
   },
   {
     "id": "M1-assembly",
+    "reference": "https://amkor.com/packaging/laminate/fcbga/",
     "version": "1.0.0",
     "file": "M1-assembly.svg",
     "title": "Die to board \u00b7 assembly context"

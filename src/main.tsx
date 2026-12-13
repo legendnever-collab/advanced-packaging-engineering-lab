@@ -23,9 +23,9 @@ function App(){
  useEffect(()=>{const deep=page==='chapter'&&hash.split('/')[2]==='deep'?document.getElementById('seminar'):null
  if(deep){deep.focus({preventScroll:true});deep.scrollIntoView({block:'start'})}
  else window.scrollTo(0,0)
- document.title=(page==="coupon"?"Coupon 측정값 대조":page==="chapter"&&Number(id)===10?drTitle:page==="chapter"&&Number(id)===9?doeTitle:page==="chapter"&&Number(id)===8?faTitle:page==="chapter"&&Number(id)===7?reliabilityTitle:page==="chapter"?chapters[Number(id)-1]?.title||"전체 목차":["book","contents"].includes(page)?"Chip에서 Board까지":current?.[1]||"Technical Glossary")+" · Packaging Lab"},[page,id,current,hash]);
+ document.title=(page==="compare"?"장비 비교 실습":page==="equipment"?"공정 장비 심화":page==="coupon"?"Coupon 측정값 대조":page==="chapter"&&Number(id)===10?drTitle:page==="chapter"&&Number(id)===9?doeTitle:page==="chapter"&&Number(id)===8?faTitle:page==="chapter"&&Number(id)===7?reliabilityTitle:page==="chapter"?chapters[Number(id)-1]?.title||"전체 목차":["book","contents"].includes(page)?"Chip에서 Board까지":current?.[1]||"Technical Glossary")+" · Packaging Lab"},[page,id,current,hash]);
  useEffect(()=>{const close=(e:KeyboardEvent)=>{if(e.key==="Escape")setMenu(false)};window.addEventListener("keydown",close);return()=>window.removeEventListener("keydown",close)},[]);
- if(["book","contents","chapter","coupon"].includes(page)) return <Book page={page} id={id}/>;
+ if(["book","contents","chapter","coupon","equipment","compare"].includes(page)) return <Book page={page} id={id}/>;
  let body;
  switch(page){
  case "bonding":body=<Bonding key={id} id={id}/>;break;
