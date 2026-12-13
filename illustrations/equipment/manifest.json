@@ -1,0 +1,7 @@
+{"revision":1,"source":"Frames.tsx","references":"../../content/book/equipment.ts","assets":[
+{"id":"EQ01","frames":["baseline","trial"],"datum":"Via entrance, one-sided 2D flux","refs":["sputter"]},
+{"id":"EQ02","frames":["baseline","trial"],"datum":"Seed top, equal exposed areas","refs":["plating"]},
+{"id":"EQ03","frames":["baseline","trial"],"datum":"Nominal image plane, positive edge height","refs":["exposure"]},
+{"id":"EQ04","frames":["baseline","trial"],"datum":"Remote field dielectric surface","refs":["cmp"]},
+{"id":"EQ05","frames":["baseline","trial"],"datum":"Stage plane at first contact, tilt exaggerated","refs":["bonding"]}],
+"validation":"Generic schematic. All drawings NTS. Labels and geometry checked for both preset conditions."}

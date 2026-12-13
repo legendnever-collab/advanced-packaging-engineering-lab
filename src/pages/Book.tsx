@@ -1,3 +1,7 @@
+import {Comparison} from './Comparison'
+import {Equipment} from './Equipment'
+import {equipment} from '../../content/book/equipment'
+import {machines} from '../models/equipment'
 import {seminars} from '../../content/book/seminars'
 import {Seminar,DeepLink} from './Seminar'
 import {Review} from './Review'
@@ -76,6 +80,7 @@ function Chapter({n}:{n:number}){
  <section className="book-resources"><h2>단면을 더 살펴보려면</h2><div>{chapter.links.map(([url,label])=><a href={'#'+url} key={url}>{label} →</a>)}</div>
  <details><summary>강의 근거와 적용 범위 · {chapter.refs.length}건</summary>{chapter.refs.map(key=>{const [label,scope,url]=sources[key];return <p key={key}><a href={url} target="_blank" rel="noreferrer">{label} →</a><br/>{scope}</p>})}<p>Published Data는 위 자료에서 확인한 구조와 공정에 한정한다. 단면과 모의 검사 결과는 Educational Example이다. 사례의 원인 후보는 Research Hypothesis이며, 근사식은 해당 가정에서만 쓰는 Engineering Estimation이다.</p></details>
  </section></article>
+ {n>=4&&<section className="book-resources"><h2>이 장의 공정 장비 심화</h2><div>{machines.filter(m=>equipment[m].chapter===n).map(m=><a key={m} href={'#equipment/'+m}>{equipment[m].name} · {equipment[m].title}</a>)}</div></section>}
  <Seminar n={n} view={revisit}/>
  {n>=4&&<Practical chapter={n}/>}
  <nav className="book-turn" aria-label="장간 이동"><a href={n>1?'#chapter/'+(n-1):'#book'}>← {n>1?'이전 장':'강의 홈'}</a><a href={n<7?'#chapter/'+(n+1):'#contents'}>{'다음 장 · '+contents[n].title} →</a></nav>
@@ -84,11 +89,12 @@ function Chapter({n}:{n:number}){
 
 export function Book({page,id}:{page:string;id:string}){
  const n=Number(id);
+ const machine=machines.find(m=>m===id)??"sputter";
  return <div className="book-shell"><header className="book-bar"><a href="#book" className="book-brand"><span aria-hidden="true">▤</span> APEL <small>Packaging Engineering Lab</small></a><nav><a href="#contents">목차</a><a href="#assembly">Explorer →</a></nav></header>
- {page==='coupon'?<Coupon/>:page==='chapter'&&n===10?<Review/>:page==='chapter'&&n===9?<Doe/>:page==='chapter'&&n===8?<Inspection/>:page==='chapter'&&n===7?<Reliability/>:page==='chapter'&&Number.isInteger(n)&&n>=1&&n<=6?<Chapter key={n} n={n}/>:page==='book'?<main className="book-home">
+ {page==='compare'?<Comparison key={machine} kind={machine}/>:page==='equipment'?<Equipment key={machine} kind={machine}/>:page==='coupon'?<Coupon/>:page==='chapter'&&n===10?<Review/>:page==='chapter'&&n===9?<Doe/>:page==='chapter'&&n===8?<Inspection/>:page==='chapter'&&n===7?<Reliability/>:page==='chapter'&&Number.isInteger(n)&&n>=1&&n<=6?<Chapter key={n} n={n}/>:page==='book'?<main className="book-home">
  <header className="book-cover"><div className="cover-copy"><span className="book-overline">Advanced Packaging · 시각 강의</span><h1>Chip에서 <br/><em>Board</em>까지</h1><p>Die Pad에서 PCB까지, 하나의 전기적 연결을 따라<br className="wide-only"/> 패키지의 구조와 공정을 읽는 열 장의 강의.</p><div className="cover-actions"><a href="#chapter/1">1장부터 바로 읽기 <span>→</span></a><a href="#contents">전체 목차</a></div></div>
  <div className="cover-art"><img src={cover} alt="Silicon die와 Flip-chip bump, Package substrate, BGA, PCB의 분해도"/></div></header>
- <a className="deep-start" href="#chapter/1/deep"><b>1–10장 심화 강의</b><span>계산 예제와 단면 판독을 이어서 읽기 →</span></a><aside className="glass-entry"><strong>실무 강의 · Glass Interposer</strong><a href="#chapter/4">04　공정과 장비</a><a href="#chapter/5">05　양면 RDL</a><a href="#chapter/6">06　접합과 검사</a><a href="#chapter/7">07　재료와 신뢰성</a><a href="#chapter/8">08　불량 분석</a><a href="#chapter/9">09　요인실험</a><a href="#chapter/10">10　통합 설계 검토</a><a href="#coupon">Coupon CSV 대조 →</a></aside><section className="home-contents"><h2>강의 목차</h2><Contents/></section>
- </main>:<main className="book-toc"><span className="book-overline">Chip에서 Board까지</span><h1>{page==='chapter'?'장을 찾을 수 없습니다':'전체 목차'}</h1><Contents/><div className="bb-index"><h2>심화 강의 바로가기</h2>{seminars.map((s,i)=><a key={s.heading} href={'#chapter/'+(i+1)+'/deep'}><b>{number(i+1)}</b>{s.heading}</a>)}</div><a className="cp-link" href="#coupon">6장 실습 · Coupon CSV 대조 →</a></main>}
+ <a className="deep-start" href="#chapter/1/deep"><b>1–10장 심화 강의</b><span>계산 예제와 단면 판독을 이어서 읽기 →</span></a><aside className="glass-entry"><strong>실무 강의 · Glass Interposer</strong><a href="#chapter/4">04　공정과 장비</a><a href="#chapter/5">05　양면 RDL</a><a href="#chapter/6">06　접합과 검사</a><a href="#chapter/7">07　재료와 신뢰성</a><a href="#chapter/8">08　불량 분석</a><a href="#chapter/9">09　요인실험</a><a href="#chapter/10">10　통합 설계 검토</a><a href="#equipment/sputter">장비 심화 · Sputter부터 Bonding까지 →</a><a href="#compare/plating">장비 비교 실습 · 회전 지도 →</a><a href="#coupon">Coupon CSV 대조 →</a></aside><section className="home-contents"><h2>강의 목차</h2><Contents/></section>
+ </main>:<main className="book-toc"><span className="book-overline">Chip에서 Board까지</span><h1>{page==='chapter'?'장을 찾을 수 없습니다':'전체 목차'}</h1><Contents/><a className="cp-link" href="#equipment/sputter">공정 장비 심화 · 장비 구조와 시편 단면 →</a><a className="cp-link" href="#compare/plating">장비 비교 실습 · 시편을 돌리면 편차도 따라갈까요? →</a><div className="bb-index"><h2>심화 강의 바로가기</h2>{seminars.map((s,i)=><a key={s.heading} href={'#chapter/'+(i+1)+'/deep'}><b>{number(i+1)}</b>{s.heading}</a>)}</div><a className="cp-link" href="#coupon">6장 실습 · Coupon CSV 대조 →</a></main>}
  <footer className="book-footer">Advanced Packaging Engineering Lab <a href="#book">강의 홈 ↑</a></footer></div>
 }

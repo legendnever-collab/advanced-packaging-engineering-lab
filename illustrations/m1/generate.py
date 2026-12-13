@@ -14,7 +14,17 @@ assets=[]
 def save(key,title,parts):
     svg=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 210" role="img" font-family="sans-serif" fill="#263e43"><title>{escape(title)}</title>'+rect(0,0,400,210,paper)+label(15,23,title)+''.join(parts)+label(15,198,'Educational section · Not to scale')+'</svg>'
     (root/f'{key}.svg').write_text(svg)
-    assets.append(dict(id=key,version='1.0.0',file=key+'.svg',title=title))
+    refs = {
+        'M1-assembly':'https://amkor.com/packaging/laminate/fcbga/',
+        'M1-pth':'Materials for Advanced Packaging, Ch. 7, p. 248',
+        'M1-blind':'Materials for Advanced Packaging, Ch. 7, p. 248'
+    }
+    if key not in refs:
+        stage=int(key[-1])
+        refs[key]=['V0 B001','V0 B001/B006','V0 B002','V0 B003','V0 B004','V0 B005/B006','V0 B002'][stage]
+        if 'fcbga' in key and stage>=2:
+            refs[key]+=' · https://www.ajinomoto.com/assets/innovation/pdf/ABF-presentation.pdf'
+    assets.append(dict(id=key,reference=refs[key],version='1.0.0',file=key+'.svg',title=title))
 for route in ('pcb','fcbga'):
     pcb=route=='pcb'
     for stage,title in enumerate(['Core stock','Patterned Cu core','Laminated dielectric','Laser opening','Conditioned surface','Patterned plated Cu','Next build-up film']):
